@@ -1174,36 +1174,110 @@ CITIES = {
         "wiki":"https://en.wikipedia.org/wiki/Laurens,_South_Carolina",
         "lat":34.499264,"lng":-82.018776,
         "response":"Just a call away",
-        "title":"Plumber in Laurens, SC | 24/7 Service | Plumbing Paramedic 911",
-        "description":"Licensed plumber serving Laurens, SC and Laurens County 24/7. Drain cleaning, water heaters, well pumps, leak detection, fixture install. Flat-rate. Call (864) 446-8911.",
+        "h1":"Plumbers in Laurens, SC",
+        "replace_core_faqs":True,
+        "title":"Plumbers in Laurens, SC | 24/7 Emergency | Plumbing Paramedic 911",
+        "description":"Plumbers in Laurens, SC, 24/7. Weekday diagnostic call $79, no mileage charge. Emergency, water heaters, well pumps. Also Clinton and Gray Court. (864) 446-8911.",
         "og":"/images/og/laurens-1200x630.jpg",
-        "intro":"Laurens is about an hour from our Abbeville shop, just up SC 252. We service Laurens city, Clinton, Cross Hill, Gray Court, and surrounding Laurens County for emergencies, scheduled work, and well-pump service on the more rural properties.",
+        "intro":"Plumbing Paramedic 911 is a licensed SC Master Plumber serving Laurens, Clinton, Gray Court, Cross Hill and the rest of Laurens County 24/7, dispatched from our Abbeville shop about an hour away, just up SC 252. The weekday service / diagnostic call is $79, evenings and weekends $99, and after midnight and holidays $158, with no mileage charge. We handle emergencies, drains, water heaters and the well-pump work common on rural Laurens County properties. Call (864) 446-8911.",
         "body":"""
-<h3>Local plumbing problems specific to Laurens</h3>
-<p>Laurens County has a mix of small-town residential and a lot of rural acreage. Many homes outside Laurens and Clinton city limits are on well water and septic systems. Our well-pump and pressure-tank work is heavily concentrated in this area. Inside the city, we see a similar pattern to Abbeville — older housing with galvanized or early copper supply, and cast-iron drains starting to corrode.</p>
-<p>Laurens also has Presbyterian College in Clinton, several manufacturing employers, and a strong agricultural footprint. We handle commercial plumbing for restaurants and retail along the I-26 corridor and Highway 76, including grease traps and backflow on irrigation systems.</p>
-<h3>Common services in Laurens</h3>
+<h2>Emergency plumber in Laurens, SC</h2>
+<p>Dispatch runs 24 hours a day, 365 days a year, including nights, weekends and holidays, and it covers Laurens, Clinton and Gray Court. Call <a href="tel:+18644468911">(864) 446-8911</a> for the current ETA. Active jobs and weather change it, so we would rather tell you the real number when you call than print one here.</p>
+<h3>What to do right now</h3>
 <ul>
-  <li><strong>Emergency dispatch</strong> — we are just a call away</li>
-  <li><strong>Well pump and pressure-tank replacement</strong> — heavy demand on rural properties</li>
-  <li><strong>Water heater repair and replacement</strong></li>
-  <li><strong>Drain cleaning, sewer line, and hydro jetting</strong></li>
-  <li><strong>Slab leak and wall leak detection</strong></li>
-  <li><strong>Backflow testing</strong> — for Laurens CPW</li>
-  <li><strong>Commercial plumbing</strong> — restaurants, retail, schools, churches</li>
-  <li><strong>Fixture installs</strong> — kitchens, bathrooms, laundry</li>
+  <li><strong>Water is actively damaging the home:</strong> close the fixture shutoff or the main water valve if you can reach it safely, then call.</li>
+  <li><strong>Sewage is backing up:</strong> stop using every toilet, sink, shower and appliance until the blockage is controlled.</li>
+  <li><strong>You smell gas:</strong> leave the building first, then call the gas utility or 911 from outside before arranging any plumbing repair.</li>
 </ul>
-<h3>About Laurens</h3>
+<h3>Emergency calls we take around Laurens</h3>
+<ul>
+  <li>Burst or spraying supply line, including older galvanized or early copper pipe in town</li>
+  <li>Water coming through a ceiling, wall or light fixture</li>
+  <li>Sewage backing up into a toilet, tub or floor drain</li>
+  <li>Water heater leaking onto a floor, into a closet or into a crawlspace</li>
+  <li>Whole house with no water or no pressure, including well-pump and pressure-tank failures on rural properties</li>
+  <li>Main shutoff will not close while a leak is running</li>
+</ul>
+<p>More detail is on our <a href="/services/24-7-emergency-plumbing/">24/7 emergency plumbing</a> page.</p>
+<h3>What an after-hours call costs in Laurens</h3>
+<p>The service / diagnostic call is <strong>$79 Monday–Friday 9 AM–5 PM</strong>, <strong>$99 evenings and weekends</strong>, and <strong>$158 after midnight and on holidays</strong>. There is no per-mile or distance surcharge to Laurens. The repair itself moves to the after-hours price too: clearing a sink, tub or shower drain is $245 during regular hours and $343 after hours. If the problem can safely wait for regular hours, we will tell you and book it at the lower price.</p>
+
+<h2>What plumbing in Laurens actually costs</h2>
+<div class="table-wrap"><table class="price-table">
+<thead><tr><th scope="col">Job</th><th scope="col">Mon–Fri, 9–5</th><th scope="col">After hours</th></tr></thead>
+<tbody>
+<tr><td class="job-cell">Clear a sink, tub or shower line</td><td class="price-cell" data-label="Regular hours">$245</td><td class="price-cell" data-label="After hours">$343</td></tr>
+<tr><td class="job-cell">40-gallon electric water heater installed</td><td class="price-cell" data-label="Regular hours">$1,800</td><td class="price-cell" data-label="After hours">$2,520</td></tr>
+<tr><td class="job-cell">50-gallon electric water heater installed</td><td class="price-cell" data-label="Regular hours">$2,065</td><td class="price-cell" data-label="After hours">$2,891</td></tr>
+<tr><td class="job-cell">Replace the well tank pressure switch</td><td class="price-cell" data-label="Regular hours">$165</td><td class="price-cell" data-label="After hours">$231</td></tr>
+</tbody></table></div>
+<p>These are the published flat rates we already charge in Abbeville and Greenwood, with no distance charge to Laurens. Each price is flat-rate under normal access conditions, and the service / diagnostic call is charged separately. You approve the written price before work begins. If access, code-required upgrades, equipment, materials or hidden conditions change the job, we stop, explain the difference and get your approval before going further. <a href="/membership/">VIP Diamond Plan</a> members pay 15% less on covered repairs in either column, and <a href="/financing/">in-house financing</a> is available on jobs over $500. Jobs not listed here, such as 65-, 75- and 80-gallon tanks, heat-pump heaters, hydro jetting and camera inspection, are quoted in writing. See the full <a href="/plumbing-prices-greenwood-sc/">published flat-rate price book</a> or our <a href="/pricing/">pricing page</a>.</p>
+
+<h2>Plumbing problems we see in Laurens and Laurens County</h2>
+<h3>In town: Laurens and Clinton</h3>
+<p>Inside the city limits we see the same pattern as Abbeville: older housing with galvanized or early copper supply, and cast-iron drains starting to corrode. Water heater and drain calls are routine. Municipal water is provided by Laurens Commission of Public Works (CPW), and we handle <a href="/services/backflow-prevention-testing/">backflow testing</a> for CPW customers.</p>
+<h3>Rural Laurens County, including Gray Court and Cross Hill</h3>
+<p>Laurens County has a lot of rural acreage, and many homes outside the Laurens and Clinton city limits are on well water and septic. Our <a href="/services/well-pump-repair/">well-pump</a> and pressure-tank work is heavily concentrated here, and same-day service is typical.</p>
+<p>The county also has Presbyterian College in Clinton, several manufacturing employers and a strong agricultural footprint. We handle <a href="/services/commercial-plumbing/">commercial plumbing</a> for restaurants and retail along the I-26 corridor and Highway 76, including grease traps and backflow on irrigation systems.</p>
+
+<h2>Towns we serve around Laurens</h2>
+<ul>
+  <li><strong>Laurens:</strong> inside the city limits and the surrounding neighborhoods, on CPW water.</li>
+  <li><strong>Clinton:</strong> in-town homes and businesses, and the area around Presbyterian College. Emergency calls in Clinton are dispatched 24/7.</li>
+  <li><strong>Gray Court:</strong> homes and farms, many on wells and septic, with the same 24/7 dispatch.</li>
+  <li><strong>Cross Hill:</strong> rural properties where well-pump and pressure-tank work is common.</li>
+  <li><strong>The rest of Laurens County:</strong> call us with your address and we will tell you what we can do.</li>
+</ul>
+<p>Not sure where we cover? See all of our <a href="/service-areas/">service areas</a>.</p>
+
+<h2>Common services in Laurens</h2>
+<ul>
+  <li><strong><a href="/services/24-7-emergency-plumbing/">Emergency dispatch</a></strong>, 24/7 across Laurens County</li>
+  <li><strong><a href="/services/well-pump-repair/">Well pump and pressure-tank repair and replacement</a></strong>, heavy demand on rural properties</li>
+  <li><strong><a href="/services/water-heater-repair-replacement/">Water heater repair and replacement</a></strong>: we stock 40-, 50-, 65-, 75- and 80-gallon tanks, and like-for-like tank replacement is usually same-day</li>
+  <li><strong><a href="/services/tankless-water-heater-installation-repair/">Tankless water heaters</a></strong>, usually scheduled within a few days</li>
+  <li><strong><a href="/services/drain-cleaning/">Drain cleaning, sewer line and hydro jetting</a></strong></li>
+  <li><strong><a href="/services/leak-detection/">Slab leak and wall leak detection</a></strong></li>
+  <li><strong><a href="/services/backflow-prevention-testing/">Backflow testing</a></strong> for Laurens CPW</li>
+  <li><strong><a href="/services/commercial-plumbing/">Commercial plumbing</a></strong>: restaurants, retail, schools, churches</li>
+  <li><strong><a href="/services/plumbing-fixture-installation-repair/">Fixture installs</a></strong>: kitchens, bathrooms, laundry</li>
+</ul>
+
+<h2>About Laurens</h2>
 <p>Laurens is the seat of Laurens County, with about 9,000 in the city and 65,000+ countywide. It's roughly 35 miles east of Abbeville. Municipal water is provided by Laurens Commission of Public Works; rural areas are typically on private wells.</p>
-<h3>Why Laurens homeowners call us</h3>
+
+<h2>Why Laurens homeowners call us</h2>
 <ul>
-  <li>We bring our full Abbeville/Greenwood capacity to Laurens — same parts, same response, same flat-rate pricing</li>
+  <li>Flat rates posted on the site, including the after-hours column, so the number is not a surprise at the door</li>
+  <li>No mileage charge to Laurens</li>
+  <li>24/7 dispatch, including nights, weekends and holidays</li>
   <li>SC Master Plumber license on every job</li>
-  <li>2-year warranty</li>
+  <li>Same parts, same response, same flat-rate pricing as Abbeville and Greenwood</li>
+  <li>2-year warranty on parts and labor</li>
   <li>In-house financing on jobs over $500</li>
-  <li>Military, senior, police, fire, EMS discounts</li>
+  <li>Military, senior, police, fire and EMS discounts</li>
 </ul>
-"""
+""",
+        "faqs":[
+            ("Do you offer 24/7 emergency plumbing service in Laurens, SC?",
+             "Yes. We dispatch to Laurens, Clinton, Gray Court and the rest of Laurens County 24 hours a day, 365 days a year. Call (864) 446-8911."),
+            ("How much do you charge to come out to Laurens, SC?",
+             "The service / diagnostic call is $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, and $158 after midnight or on holidays. There is no per-mile or distance surcharge. Repair work is priced separately and approved before it begins."),
+            ("Are you a licensed plumber for work in Laurens, SC?",
+             "Yes. Eric Callaway holds a South Carolina Master Plumber license, valid for residential and commercial work statewide, including Laurens and Laurens County."),
+            ("Do you replace water heaters same-day in Laurens?",
+             "In most cases, yes. We stock 40-, 50-, 65-, 75- and 80-gallon tank water heaters and can usually do a like-for-like tank replacement the same day. A 40-gallon electric heater installed is $1,800 during regular hours and $2,520 after hours. Tankless installations are usually scheduled within a few days. Call (864) 446-8911 and we will tell you what is available for your address."),
+            ("Do you fix well pumps in the Laurens area?",
+             "Yes. We service submersible and jet pumps, pressure tanks and pressure switches on rural properties around Laurens, Clinton, Gray Court and Cross Hill. Same-day service is typical."),
+            ("What's your warranty on plumbing work in Laurens?",
+             "Every repair and installation we do in Laurens carries a 2-year warranty on parts and labor. If anything fails within that window, we come back and fix it at no charge."),
+            ("How fast can you get to Laurens in an emergency?",
+             "Dispatch is 24/7, including weekends and holidays. Call (864) 446-8911 for the current ETA, because active jobs and weather change it."),
+            ("Does a repair cost more at night or on a weekend?",
+             "Yes. Evenings, weekends and holidays move both the service call and the repair price. For example, clearing a sink, tub or shower drain is $245 during regular hours and $343 after hours. If the job can safely wait for regular hours, we will say so and book it at the lower price."),
+            ("Do you serve Clinton, Gray Court and Cross Hill?",
+             "Yes. We serve Clinton, Gray Court and Cross Hill along with Laurens and the rest of Laurens County, with the same 24/7 dispatch, the same flat rates and no mileage charge."),
+        ],
     },
     "mccormick-sc": {
         "city":"McCormick","state":"South Carolina","abbr":"SC",
@@ -1367,6 +1441,8 @@ CITIES = {
 
 
 def city_faqs(c):
+    if c.get("replace_core_faqs"):
+        return list(c["faqs"])
     return [
         (f"Do you offer 24/7 emergency plumbing service in {c['city']}, {c['abbr']}?",
          f"Yes. Plumbing Paramedic 911 dispatches emergency plumbing service to {c['city']}, {c['abbr']} 24 hours a day, 365 days a year. We're just a call away \u2014 call (864) 446-8911 any time."),
@@ -1375,7 +1451,7 @@ def city_faqs(c):
         (f"Are you a licensed plumber for work in {c['city']}, {c['abbr']}?",
          f"Yes. Eric Callaway holds a South Carolina Master Plumber license, valid for residential and commercial work statewide including {c['city']} and the surrounding {c['state']} area."),
         (f"Do you replace water heaters same-day in {c['city']}?",
-         f"In most cases, yes. We stock 40-, 50-, 65-, 75-, and 80-gallon tank water heaters and can be at a {c['city']} home within {c['response']} for like-for-like replacement. Tankless installations are usually scheduled within a few days."),
+         f"In most cases, yes. We stock 40-, 50-, 65-, 75-, and 80-gallon tank water heaters and can usually do a like-for-like tank replacement the same day. Tankless installations are usually scheduled within a few days."),
         (f"Do you fix well pumps in the {c['city']} area?",
          f"Yes. We service submersible and jet well pumps, pressure tanks, and pressure switches across the {c['city']} area and rural surrounding properties. Same-day service is typical."),
         (f"What's your warranty on plumbing work in {c['city']}?",
@@ -1543,7 +1619,7 @@ def render_city_page(slug: str, c: dict) -> str:
     path = f"/service-areas/{slug}/"
     breadcrumb_items = [("Home","/"),("Service Areas","/service-areas/"),(f"{c['city']}, {c['abbr']}", path)]
     breadcrumb_h = breadcrumb_html(breadcrumb_items)
-    h1 = f"Plumber in {c['city']}, {c['abbr']}"
+    h1 = c.get("h1") or f"Plumber in {c['city']}, {c['abbr']}"
     extra = [
         {"@type":"WebPage","@id":BASE_URL+path+"#webpage","url":BASE_URL+path,"name":c["title"],"isPartOf":{"@id":BASE_URL+"/#website"},"about":{"@id":BASE_URL+"/#localbusiness"},"inLanguage":"en-US","speakable":{"@type":"SpeakableSpecification","cssSelector":[".speakable-headline",".speakable-summary",".speakable-phone"]}},
         {
