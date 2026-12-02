@@ -68,10 +68,10 @@ LAKE_AREA_MOBILE_LINKS = ('  <a href="/service-areas/iva-lake-secession-sc/">�
 LAKE_AREA_FOOTER_LINKS = ('<li><a href="/service-areas/iva-lake-secession-sc/">Iva &amp; Lake Secession, SC</a></li>' '<li><a href="/service-areas/savannah-lakes-village-sc/">Savannah Lakes Village, SC</a></li>')
 AREA_CARDS = '''\
 <a class="nav-card" href="/service-areas/iva-lake-secession-sc/"><h3>💧 Iva &amp; Lake Secession, SC</h3><p>Well pumps, lake homes and rural plumbing.</p><span class="arrow">Iva &amp; Lake Secession plumber →</span></a>
-<a class="nav-card" href="/service-areas/savannah-lakes-village-sc/"><h3>🏡 Savannah Lakes Village, SC</h3><p>Well pumps, lift pumps and second-home plumbing.</p><span class="arrow">Savannah Lakes Village plumber →</span></a>
+<a class="nav-card" href="/service-areas/savannah-lakes-village-sc/"><h3>🏡 Savannah Lakes Village, SC</h3><p>Water heaters, leaks and second-home plumbing.</p><span class="arrow">Savannah Lakes Village plumber →</span></a>
 '''
 WELL_PUMP_MARKET_BLOCK = '''\
-<section id="lake-area-well-pump-focus" class="section" style="padding-top:34px;padding-bottom:34px"><div class="container"><div style="background:var(--blue-xlt);border:1.5px solid #90CAF9;border-radius:var(--r2);padding:26px"><span class="label">Priority Well-Pump Markets</span><h2 style="font-size:1.45rem;margin:6px 0 10px">Lake Secession, Iva, McCormick &amp; Savannah Lakes Village</h2><p style="color:var(--ink2);margin-bottom:16px">Extra focus on lake and rural properties where a failed well pump or pressure system can shut the entire home down.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-blue btn-sm" href="/service-areas/iva-lake-secession-sc/">Iva &amp; Lake Secession →</a><a class="btn btn-blue btn-sm" href="/service-areas/savannah-lakes-village-sc/">Savannah Lakes Village →</a><a class="btn btn-blue btn-sm" href="/service-areas/mccormick-sc/">McCormick →</a></div></div></div></section>
+<section id="lake-area-well-pump-focus" class="section" style="padding-top:34px;padding-bottom:34px"><div class="container"><div style="background:var(--blue-xlt);border:1.5px solid #90CAF9;border-radius:var(--r2);padding:26px"><span class="label">Priority Well-Pump Markets</span><h2 style="font-size:1.45rem;margin:6px 0 10px">Lake Secession, Iva &amp; rural McCormick County</h2><p style="color:var(--ink2);margin-bottom:16px">Extra focus on lake and rural properties where a failed well pump or pressure system can shut the entire home down.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-blue btn-sm" href="/service-areas/iva-lake-secession-sc/">Iva &amp; Lake Secession →</a><a class="btn btn-blue btn-sm" href="/service-areas/mccormick-sc/">McCormick →</a></div></div></div></section>
 '''
 SUPER_SERVICE_SECTION = '''\
 <section id="complete-service-directory" class="section bg-alt">
@@ -200,7 +200,7 @@ def ensure_sitemap() -> None:
     sitemap = ROOT / "sitemap.xml"; text = sitemap.read_text(encoding="utf-8")
     urls = {
         "https://plumbingparamedic911.com/service-areas/iva-lake-secession-sc/": "2026-11-13",
-        "https://plumbingparamedic911.com/service-areas/savannah-lakes-village-sc/": "2026-11-13",
+        "https://plumbingparamedic911.com/service-areas/savannah-lakes-village-sc/": "2026-12-02",
         "https://plumbingparamedic911.com/specials/whole-home-repipe/": "2026-11-13",
         "https://plumbingparamedic911.com/specials/winterization/": "2026-11-12",
         "https://plumbingparamedic911.com/no-water-from-well/": "2026-11-25",
