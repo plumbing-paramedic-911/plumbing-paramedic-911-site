@@ -1290,7 +1290,7 @@ CITIES = {
         "intro":"McCormick is about 30 miles south of our Abbeville shop, on the way to the Georgia border and Lake Thurmond. A huge share of our McCormick calls are well-pump work and lakefront plumbing — homes off the grid, on well-and-septic, with seasonal occupancy patterns that create their own issues.",
         "body":"""
 <h3>Local plumbing problems specific to McCormick</h3>
-<p>McCormick County has Lake Thurmond on its southwestern edge and Sumter National Forest covering much of the rest. Most rural properties — and most lakefront homes — are on private well water and septic. The most common calls we get:</p>
+<p>McCormick County has Lake Thurmond on its southwestern edge and Sumter National Forest covering much of the rest. Many rural properties rely on private wells and septic systems. Homes in <a href="/service-areas/savannah-lakes-village-sc/">Savannah Lakes Village</a> have McCormick County water and sewer. Some common calls from rural properties:</p>
 <ul>
   <li><strong>Well pump failure</strong> — submersible pumps in 200+-foot wells eventually fail; we replace them with new equipment, pull, splice, and test in a single visit</li>
   <li><strong>Pressure tank failure</strong> — the diaphragm tank that maintains house pressure between pump cycles fails about every 10 years</li>
@@ -2242,6 +2242,7 @@ def render_winterization_promotion():
       <aside class="card" style="border:3px solid var(--green)">
         <div style="font-family:var(--ff-head);font-size:2.5rem;font-weight:900;color:var(--green-dk);text-align:center">$50 OFF</div>
         <h2 style="font-size:1.3rem;text-align:center;margin:8px 0 18px">Any residential winterization</h2>
+        <p>We also winterize lake homes in <a href="/service-areas/savannah-lakes-village-sc/">Savannah Lakes Village</a>.</p>
         <ul class="check-list"><li>Completed by December 31, 2026</li><li>Written flat-rate price before we start</li><li>One per property</li><li>SC Master Plumber on the job</li></ul>
         <a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-green btn-lg" style="width:100%;justify-content:center;margin-top:18px">Schedule Winterization</a>
       </aside>

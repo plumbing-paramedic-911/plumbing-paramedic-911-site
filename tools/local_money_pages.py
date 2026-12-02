@@ -134,7 +134,7 @@ MONEY_PAGES = {
             ("How much does well pump repair cost in McCormick, SC?", "The service / diagnostic call is $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, and $158 after midnight or on holidays. The repair price depends on what failed, well depth, pump size, drop pipe, wire, tank condition and access. We give the repair price before proceeding."),
             ("Does no water always mean the well pump is bad?", "No. A failed pressure switch, waterlogged pressure tank, broken wire, tripped control, leak, low well level or damaged drop pipe can also cause no-water symptoms. We test the system before recommending a pump replacement."),
             ("Can you replace the pressure tank without replacing the pump?", "Yes. If the pump is healthy and the pressure tank has a ruptured bladder or is waterlogged, the tank can be replaced as a separate repair. Rapid cycling is one of the most common signs of a tank problem."),
-            ("Do you service lake and rural properties around McCormick?", "Yes. McCormick County, Savannah Lakes Village and nearby rural/lake properties are priority well-pump markets for Plumbing Paramedic 911."),
+            ("Do you service lake and rural properties around McCormick?", "Yes. Rural McCormick County and nearby properties with private wells are priority well-pump markets for Plumbing Paramedic 911."),
             ("Can you come out if the well quits at night?", "Yes. Plumbing Paramedic 911 dispatches 24/7. After-hours, late-night and holiday service-call pricing is posted upfront on this page and on our pricing page."),
         ],
         "related": [
