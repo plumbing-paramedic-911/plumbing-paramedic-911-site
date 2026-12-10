@@ -148,6 +148,18 @@ test('funnel, sources, and repeat customers use office records without personal 
   assert.equal(step('booked'), 1);
   assert.equal(step('revenue'), 100);
   assert.equal(built.sources.find(s=>s.source==='google').visitors, 1);
+  const repeated=report.buildReport({
+    from:'2026-12-01T05:00:00.000Z', to:'2026-12-02T05:00:00.000Z',
+    events:[
+      {event_name:'page_view', visitor_id:'v1', page:'/', utm_source:'google', created_at:'2026-12-01T15:00:00.000Z', properties:{}},
+      {event_name:'page_view', visitor_id:'v1', page:'/pricing/', utm_source:'google', created_at:'2026-12-01T15:05:00.000Z', properties:{}}
+    ],
+    leads:[{id:'l-unknown', source:'website', status:'new', created_at:'2026-12-01T16:00:00.000Z', analytics_visitor_id:'missing-visit', customer_id:'c9', is_test:false}],
+    appointments:[], work_orders:[], invoices:[]
+  });
+  assert.equal(repeated.sources.find(s=>s.source==='google').visitors, 1);
+  assert.equal(repeated.campaigns.find(s=>s.source==='unknown').leads, 1);
+  assert.equal(repeated.campaigns.some(s=>s.source==='direct'), false);
   assert.equal(built.sources.find(s=>s.source==='facebook.com').visitors, 1);
   assert.equal(built.retention.repeatCustomers, 1);
   assert.equal(built.retention.repeatRevenue, 150);
@@ -175,6 +187,26 @@ test('sample preview is deterministic and renders escaped fictional charts',()=>
   assert.equal(built.experiments.reduce((sum,row)=>sum+row.exposures,0), 30);
   assert.equal(built.experiments.reduce((sum,row)=>sum+row.conversions,0), 6);
   assert.equal(JSON.stringify(built).includes('lead-spam'), false);
+  const morning=report.buildReport({
+    from:'2026-11-11T14:00:00.000Z', to:'2026-12-11T14:00:00.000Z',
+    events:[{event_name:'page_view', visitor_id:'v-morning', page:'/', created_at:'2026-12-11T13:00:00.000Z', properties:{}}],
+    leads:[], appointments:[], work_orders:[], invoices:[]
+  });
+  assert.equal(morning.traffic.at(-1).day, '2026-12-11');
+  assert.equal(morning.traffic.at(-1).views, 1);
+  const stray=report.buildReport({
+    from:'2026-12-01T05:00:00.000Z', to:'2026-12-02T05:00:00.000Z',
+    events:[
+      {event_name:'experiment_exposure', visitor_id:'v1', created_at:'2026-12-01T15:00:00.000Z', properties:{experiment:'hero', variant:'control'}},
+      {event_name:'experiment_conversion', visitor_id:'v1', created_at:'2026-12-01T16:00:00.000Z', properties:{experiment:'hero', variant:'control'}},
+      {event_name:'experiment_conversion', visitor_id:'v2', created_at:'2026-12-01T16:05:00.000Z', properties:{experiment:'hero', variant:'control'}}
+    ],
+    leads:[], appointments:[], work_orders:[], invoices:[]
+  });
+  assert.equal(stray.experiments.length, 1);
+  assert.equal(stray.experiments[0].exposures, 1);
+  assert.equal(stray.experiments[0].conversions, 1);
+  assert.ok(stray.experiments[0].rate<=1);
   const capped=report.buildReport({
     from:'2026-12-01T05:00:00.000Z', to:'2026-12-02T05:00:00.000Z',
     events:[], leads:[], appointments:[], work_orders:[],
@@ -210,6 +242,23 @@ test('public form forwards only the anonymous ids and the privacy page mentions 
   const privacy=fs.readFileSync(path.join(root,'tools/build.py'),'utf8');
   assert.match(privacy, /First-party analytics/);
   assert.match(privacy, /Do Not Track/);
+  assert.match(privacy, /\/js\/app\.js\?v=20261210-insights1/);
+  assert.equal(privacy.includes('20260923-crm2'), false);
+  function htmlFiles(dir, out=[]){
+    for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+      if(entry.name==='ops'||entry.name==='node_modules'||entry.name.startsWith('.')) continue;
+      const file=path.join(dir, entry.name);
+      if(entry.isDirectory()) htmlFiles(file, out);
+      else if(entry.name.endsWith('.html')) out.push(file);
+    }
+    return out;
+  }
+  for(const file of htmlFiles(root)){
+    const text=fs.readFileSync(file,'utf8');
+    if(!text.includes('/js/app.js')) continue;
+    assert.match(text, /\/js\/app\.js\?v=20261210-insights1/, file);
+    assert.equal(text.includes('/js/app.js"'), false, file);
+  }
   const page=fs.readFileSync(path.join(root,'privacy/index.html'),'utf8');
   assert.match(page, /First-party analytics/);
 });

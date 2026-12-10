@@ -7,9 +7,16 @@
   function inRange(iso, from, to){const t=new Date(iso).getTime(); return !Number.isNaN(t)&&t>=from.getTime()&&t<to.getTime()}
   function daysBetween(from, to){
     const keys=[], seen=new Set();
-    for(let t=from.getTime(); t<to.getTime()&&keys.length<400; t+=12*3600*1000){
+    const end=to.getTime();
+    for(let t=from.getTime(); t<end&&keys.length<400; t+=12*3600*1000){
       const key=dayKey(new Date(t).toISOString());
       if(!seen.has(key)){seen.add(key); keys.push(key)}
+    }
+    // A 12-hour step can stop the evening before today. Events this morning
+    // still belong on today's Eastern date.
+    if(end>from.getTime()){
+      const last=dayKey(new Date(end-1).toISOString());
+      if(!seen.has(last)&&keys.length<400) keys.push(last);
     }
     return keys;
   }
@@ -45,7 +52,10 @@
     const pages=new Map(), sources=new Map(), devices=new Map(), cities=new Map();
     views.forEach(e=>{
       tally(pages, e.page||'/');
-      tally(sources, sourceOf(e));
+      const source=sourceOf(e);
+      const row=sources.get(source)||{key:source, visitors:new Set()};
+      if(e.visitor_id) row.visitors.add(e.visitor_id);
+      sources.set(source, row);
       tally(devices, e.device||'desktop');
       if(e.city) tally(cities, e.city);
     });
@@ -57,7 +67,7 @@
     leads.forEach(l=>{
       if(!l.analytics_visitor_id) return;
       const view=firstView.get(l.analytics_visitor_id);
-      tally(campaigns, view?sourceOf(view):'direct');
+      tally(campaigns, view?sourceOf(view):'unknown');
     });
     let retention;
     if(input.retention&&typeof input.retention==='object'){
@@ -74,20 +84,25 @@
       retention={invoicedCustomers, repeatCustomers, repeatRate:invoicedCustomers?repeatCustomers/invoicedCustomers:0, repeatRevenue, firstRevenue};
     }
     const experiments=new Map();
-    events.filter(e=>e.event_name==='experiment_exposure'||e.event_name==='experiment_conversion').forEach(e=>{
+    events.filter(e=>e.event_name==='experiment_exposure').forEach(e=>{
       const props=e.properties||{};
-      if(!props.experiment||!props.variant) return;
+      if(!props.experiment||!props.variant||!e.visitor_id) return;
       const key=props.experiment+'|'+props.variant;
       const row=experiments.get(key)||{experiment:props.experiment, variant:props.variant, exposed:new Set(), converted:new Set()};
-      if(e.event_name==='experiment_exposure') row.exposed.add(e.visitor_id);
-      else row.converted.add(e.visitor_id);
+      row.exposed.add(e.visitor_id);
       experiments.set(key, row);
+    });
+    events.filter(e=>e.event_name==='experiment_conversion').forEach(e=>{
+      const props=e.properties||{};
+      if(!props.experiment||!props.variant||!e.visitor_id) return;
+      const row=experiments.get(props.experiment+'|'+props.variant);
+      if(row&&row.exposed.has(e.visitor_id)) row.converted.add(e.visitor_id);
     });
     return {
       from:from.toISOString(), to:to.toISOString(), truncated:!!input.truncated, invoicesTruncated:!!input.invoices_truncated,
       kpis:{visitors, leads:leads.length, booked, revenue, jobs:jobs.length},
       traffic, pages:top(pages, 8).map(r=>({page:r.key, views:r.count})),
-      sources:top(sources, 8).map(r=>({source:r.key, visitors:r.count})),
+      sources:[...sources.values()].map(r=>({source:r.key, visitors:r.visitors.size})).sort((a,b)=>b.visitors-a.visitors||a.source.localeCompare(b.source)).slice(0,8),
       devices:[...devices.values()].sort((a,b)=>b.count-a.count).map(r=>({device:r.key, views:r.count})),
       cities:top(cities, 8).map(r=>({city:r.key, views:r.count})),
       funnel:[
@@ -227,7 +242,7 @@
       <section class="panel"><div class="panel-head"><h3>Cities</h3><p class="insights-note">City names appear only when the host already sends one. Street addresses are not collected.</p></div>${report.cities.length?barList(report.cities,'city','views'):'<p class="empty">No city names in this range.</p>'}</section>
     </div>`;
   }
-  let client=null, days=30, sample=false, mounted=false;
+  let client=null, days=30, sample=false, mounted=false, requestSerial=0;
   function setPressed(){
     document.querySelectorAll('#insightsRange [data-days]').forEach(b=>b.setAttribute('aria-pressed', String(Number(b.dataset.days)===days&&!sample)));
     const preview=document.getElementById('insightsSample');
@@ -241,15 +256,19 @@
   async function refresh(){
     const host=document.getElementById('insightsBody');
     if(!host) return;
+    const serial=++requestSerial;
+    const requestedDays=days, requestedSample=sample;
     setPressed();
-    if(sample){host.innerHTML=render(buildReport(sampleInput(days, new Date().toISOString())),{sample:true}); return}
+    if(requestedSample){host.innerHTML=render(buildReport(sampleInput(requestedDays, new Date().toISOString())),{sample:true}); return}
     if(!client){host.innerHTML='<p class="empty">Sign in to load Insights.</p>'; return}
     host.innerHTML='<p class="muted">Loading insights…</p>';
     try{
-      const {data, error}=await client.rpc('insights_bundle',{p_days:days});
+      const {data, error}=await client.rpc('insights_bundle',{p_days:requestedDays});
+      if(serial!==requestSerial||requestedDays!==days||sample) return;
       if(error) throw error;
       host.innerHTML=render(buildReport(data||{}));
     }catch(error){
+      if(serial!==requestSerial) return;
       host.innerHTML=`<div class="msg error" role="alert">${esc(explain(error))}</div>`;
     }
   }
