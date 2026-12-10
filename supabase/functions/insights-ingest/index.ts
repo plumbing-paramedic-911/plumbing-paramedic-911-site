@@ -18,7 +18,7 @@ Deno.serve(async(req: Request) => {
   };
   const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), {status, headers});
   if(req.method === "OPTIONS") return reply({});
-  if(req.method === "GET") return reply({ok:true, service:"insights-ingest", version:1});
+  if(req.method === "GET") return reply({ok:true, service:"insights-ingest", version:2});
   if(req.method !== "POST") return reply({ok:false, error:"Method not allowed"}, 405);
   if(!origin || !origins.has(origin)) return reply({ok:false, error:"Origin not allowed"}, 403);
   try {
@@ -33,13 +33,16 @@ Deno.serve(async(req: Request) => {
     const sb = createClient(Deno.env.get("SUPABASE_URL")!, key, {auth:{persistSession:false, autoRefreshToken:false}});
     const {data:org, error:orgError} = await sb.from("organizations").select("id").eq("slug", batch.org).eq("active", true).maybeSingle();
     if(orgError || !org) return reply({ok:false, error:"Unknown organization"}, 404);
-    const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-    const ipHash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("insights|" + ip)))).map(v => v.toString(16).padStart(2, "0")).join("");
-    const {count, error:countError} = await sb.from("analytics_ingest_rate_limits").select("id", {count:"exact", head:true}).eq("ip_hash", ipHash).gte("created_at", new Date(Date.now() - 3600000).toISOString());
-    if(countError) throw countError;
-    if((count || 0) >= 120) return reply({ok:false, error:"Too many requests"}, 429);
-    const {error:rateError} = await sb.from("analytics_ingest_rate_limits").insert({ip_hash:ipHash});
-    if(rateError) throw rateError;
+    const counts = new Map<string, number>();
+    for(const event of batch.events) counts.set(event.visitor_id, (counts.get(event.visitor_id) || 0) + 1);
+    const visitors = [];
+    for(const [id, events] of counts){
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("insights-visitor|" + id));
+      visitors.push({hash:Array.from(new Uint8Array(digest)).map(v => v.toString(16).padStart(2, "0")).join(""), events});
+    }
+    const {data:allowed, error:budgetError} = await sb.rpc("insights_take_budget", {p_org:org.id, p_events:batch.events.length, p_visitors:visitors});
+    if(budgetError) throw budgetError;
+    if(allowed !== true) return reply({ok:false, error:"Too many requests"}, 429);
     const city = cityFromHeader(req.headers.get("cf-ipcity"));
     const rows = batch.events.map(event => ({...event, organization_id:org.id, city, lead_id:null}));
     const {error} = await sb.from("analytics_events").upsert(rows, {onConflict:"organization_id,event_id", ignoreDuplicates:true});

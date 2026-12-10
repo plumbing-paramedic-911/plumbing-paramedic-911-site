@@ -50,11 +50,13 @@ create index if not exists analytics_events_org_visitor_idx
 
 create table if not exists public.analytics_ingest_rate_limits (
   id bigint generated always as identity primary key,
-  ip_hash text not null,
-  created_at timestamptz not null default now()
+  bucket_key text not null,
+  events integer not null,
+  created_at timestamptz not null default now(),
+  constraint analytics_ingest_rate_limits_events_chk check (events between 1 and 20)
 );
-create index if not exists analytics_ingest_rate_limits_ip_created_idx
-  on public.analytics_ingest_rate_limits (ip_hash, created_at desc);
+create index if not exists analytics_ingest_rate_limits_bucket_created_idx
+  on public.analytics_ingest_rate_limits (bucket_key, created_at desc);
 
 alter table public.receptionist_intake
   add column if not exists analytics_visitor_id text,
@@ -66,7 +68,7 @@ alter table public.leads
 comment on table public.analytics_events is
   'First-party PP911 Insights events. No names, phones, emails, or street addresses.';
 comment on table public.analytics_ingest_rate_limits is
-  'Hashed-IP request counters for insights-ingest. Same pattern as website_lead_rate_limits. The raw IP is not stored.';
+  'Ingest budgets for insights-ingest. Keys are org and visitor-id hashes, never a client-supplied IP header.';
 
 alter table public.analytics_events enable row level security;
 alter table public.analytics_ingest_rate_limits enable row level security;
@@ -74,7 +76,6 @@ revoke all on public.analytics_events from anon, authenticated;
 revoke all on public.analytics_ingest_rate_limits from anon, authenticated;
 grant select on public.analytics_events to authenticated;
 grant select, insert on public.analytics_events to service_role;
-grant select, insert on public.analytics_ingest_rate_limits to service_role;
 
 -- Staff see one organization: their crm_users.organization_id, else their single
 -- organization_members row, else the only active organization. A later second
@@ -349,5 +350,70 @@ end $$;
 
 revoke all on function public.insights_bundle(integer) from public, anon;
 grant execute on function public.insights_bundle(integer) to authenticated;
+
+-- One transaction decides whether this batch may be stored. The cap does not
+-- read CF-Connecting-IP or X-Forwarded-For, because a direct caller can set both.
+-- 1,500 events an hour for the organization, and 60 an hour for one visitor.
+create or replace function public.insights_take_budget(p_org uuid, p_events integer, p_visitors jsonb)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  org_key text;
+  used integer;
+  item record;
+  visitor_hash text;
+  visitor_events integer;
+  visitor_used integer;
+  charged integer := 0;
+begin
+  if p_org is null or p_events is null or p_events < 1 or p_events > 20 then
+    return false;
+  end if;
+  if jsonb_typeof(p_visitors) is distinct from 'array'
+     or jsonb_array_length(p_visitors) < 1
+     or jsonb_array_length(p_visitors) > 20 then
+    return false;
+  end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('pp911-insights:' || p_org::text, 0));
+  org_key := 'org:' || p_org::text;
+  select coalesce(sum(events), 0) into used
+  from public.analytics_ingest_rate_limits
+  where bucket_key = org_key and created_at > pg_catalog.now() - interval '1 hour';
+  if used + p_events > 1500 then
+    return false;
+  end if;
+  for item in select jsonb_array_elements(p_visitors) as value loop
+    visitor_hash := item.value->>'hash';
+    visitor_events := (item.value->>'events')::integer;
+    if visitor_hash is null or visitor_hash !~ '^[0-9a-f]{64}$'
+       or visitor_events is null or visitor_events < 1 or visitor_events > 20 then
+      return false;
+    end if;
+    charged := charged + visitor_events;
+    select coalesce(sum(events), 0) into visitor_used
+    from public.analytics_ingest_rate_limits
+    where bucket_key = org_key || ':visitor:' || visitor_hash
+      and created_at > pg_catalog.now() - interval '1 hour';
+    if visitor_used + visitor_events > 60 then
+      return false;
+    end if;
+  end loop;
+  if charged <> p_events then
+    return false;
+  end if;
+  insert into public.analytics_ingest_rate_limits(bucket_key, events) values (org_key, p_events);
+  for item in select jsonb_array_elements(p_visitors) as value loop
+    insert into public.analytics_ingest_rate_limits(bucket_key, events)
+    values (org_key || ':visitor:' || (item.value->>'hash'), (item.value->>'events')::integer);
+  end loop;
+  return true;
+end $$;
+
+revoke all on function public.insights_take_budget(uuid, integer, jsonb) from public, anon, authenticated;
+grant execute on function public.insights_take_budget(uuid, integer, jsonb) to service_role;
 
 commit;

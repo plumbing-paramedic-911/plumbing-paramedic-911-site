@@ -85,6 +85,12 @@ test('tracker source does not set cookies or call a third-party collector',()=>{
   assert.equal(source.includes('document.cookie'), false);
   assert.equal(source.includes('googletagmanager'), false);
   assert.match(source, /wuwgvtjktppjueiykcww\.supabase\.co\/functions\/v1\/insights-ingest/);
+  const ingest=fs.readFileSync(path.join(root,'supabase/functions/insights-ingest/index.ts'),'utf8');
+  assert.equal(/x-forwarded-for|cf-connecting-ip/i.test(ingest), false);
+  assert.match(ingest, /insights_take_budget/);
+  const budget=fs.readFileSync(path.join(root,'docs/insights.sql'),'utf8');
+  assert.match(budget, /insights_take_budget/);
+  assert.equal(/cf-connecting-ip|x-forwarded-for/i.test(budget.slice(budget.indexOf('insights_take_budget'))), false);
   const csp=fs.readFileSync(path.join(root,'.htaccess'),'utf8');
   assert.match(csp, /wuwgvtjktppjueiykcww\.supabase\.co/);
 });

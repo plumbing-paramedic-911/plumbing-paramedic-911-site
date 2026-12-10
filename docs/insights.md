@@ -13,7 +13,7 @@ The public script is `/js/insights.js`. It is included by the production release
 - Page views, call clicks, contact clicks, form starts, successful form submits, pricing-calculator use, and views of specials, financing, and membership pages
 - UTM fields and the external referrer, without query strings
 - Device class: mobile, tablet, or desktop
-- City only when the request already carries a `cf-ipcity` header. The raw IP is hashed for rate limiting and is not stored.
+- City only when the request already carries a `cf-ipcity` header. The rate limit does not use the client IP.
 
 Do Not Track and Global Privacy Control skip the script entirely. Event properties allow only `form_id`, `surface`, `experiment`, `variant`, `page_kind`, and `link_kind`. Names, phones, emails, and street addresses are dropped in the browser and again in the ingest function.
 
@@ -36,7 +36,7 @@ Do these in order. Stop if a step fails. Do not deploy the website lead function
    curl -s https://wuwgvtjktppjueiykcww.supabase.co/functions/v1/insights-ingest
    ```
 
-   The response should be `{"ok":true,"service":"insights-ingest","version":1}`.
+   The response should be `{"ok":true,"service":"insights-ingest","version":2}`.
 3. Deploy the updated website lead function so form submits can store the visitor id:
 
    ```bash
@@ -49,7 +49,7 @@ Do these in order. Stop if a step fails. Do not deploy the website lead function
 
 Until step 2 is done, the public script fails silently and the marketing site keeps working. Until step 1 is done, the Insights tab explains that the SQL has not been applied.
 
-Rate limiting matches `website_lead_rate_limits`: one row per accepted request, counted by a SHA-256 of the IP, with a cap of 120 requests an hour. Rows older than a week can be deleted later. They are not required for the report.
+Rate limiting does not use `CF-Connecting-IP` or `X-Forwarded-For`. A caller can set those headers on a request to Supabase. `insights_take_budget` instead allows 1,500 events an hour for the organization and 60 an hour for one visitor id, in one database transaction. Rows older than a week can be deleted later. They are not required for the report.
 
 When a second organization exists, set `crm_users.organization_id` or add one active `organization_members` row for each staff login. Until a login is assigned, Insights refuses to pick an organization rather than mixing two companies. Today there is one active organization, so the current owner login works without that assignment.
 
