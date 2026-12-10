@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0D47A1">
   <title>PP911 Operations</title>
   <link rel="manifest" href="/ops/manifest.webmanifest">
-  <link rel="stylesheet" href="/ops/styles.css?v=20261028-pricebook1">
+  <link rel="stylesheet" href="/ops/styles.css?v=20261210-insights1">
 </head>
 <body>
   <div id="authView" class="center-wrap">
@@ -52,6 +52,7 @@
       <button data-view="pricing">Price Book</button>
       <button data-view="estimator">Estimates</button>
       <button data-view="invoices">Invoices</button>
+      <button data-view="insights">Insights</button>
     </nav>
 
     <main>
@@ -72,6 +73,18 @@
       <section id="pricing" class="view"><div class="page-head"><h2>Flat-rate price book</h2></div><div class="panel"><div id="pricingTable"></div></div></section>
       <section id="estimator" class="view"><div class="page-head"><div><h2>Estimates and calculators</h2><p class="muted">Price a job from the flat-rate book, size it with the field calculators, then print it or save it as a PDF. Nothing here is written to the database.</p></div><div class="row gap"><button class="btn secondary" data-est="reset">Clear</button><button class="btn primary" data-est="print">Print / Save PDF</button></div></div></section>
       <section id="invoices" class="view"><div class="page-head"><h2>Invoices</h2></div><div class="panel"><div id="invoicesTable"></div></div></section>
+      <section id="insights" class="view">
+        <div class="page-head">
+          <div><h2>Insights</h2><p class="muted">Website visits, where they came from, and how many became leads, booked jobs, and invoices.</p></div>
+          <div class="row gap" id="insightsRange">
+            <button type="button" class="btn secondary compact" data-days="7" aria-pressed="false">7 days</button>
+            <button type="button" class="btn secondary compact" data-days="30" aria-pressed="true">30 days</button>
+            <button type="button" class="btn secondary compact" data-days="90" aria-pressed="false">90 days</button>
+            <button type="button" class="btn secondary compact" id="insightsSample" aria-pressed="false">Preview sample data</button>
+          </div>
+        </div>
+        <div id="insightsBody"><p class="empty">Sign in to load Insights.</p></div>
+      </section>
     </main>
   </div>
 
@@ -83,7 +96,8 @@
   <script src="/ops/pricebook.js?v=20261028-pricebook1" defer></script>
   <script src="/ops/workflows.js?v=20261031-history1" defer></script>
   <script src="/ops/estimator.js?v=20261028-pricebook1" defer></script>
-  <script src="/ops/app.js?v=20261028-pricebook1" defer></script>
+  <script src="/ops/insights.js?v=20261210-insights1" defer></script>
+  <script src="/ops/app.js?v=20261210-insights1" defer></script>
 </body>
 </html>
 
