@@ -827,6 +827,45 @@ SERVICES = {
     },
 
     "water-filtration-softener-systems": {
+        "extra_section": """  <section class="section" id="waterdrop-products" aria-labelledby="waterdrop-heading">
+    <div class="container">
+      <h2 id="waterdrop-heading">Waterdrop systems and replacement filters</h2>
+      <p style="margin-bottom:20px">As an Amazon Associate I earn from qualifying purchases.</p>
+      <div class="nav-grid">
+        <a class="nav-card" href="https://www.amazon.com/dp/B0987FCQQW?tag=plumbparamedi-20" rel="sponsored">
+          <h3>Waterdrop G3P800</h3>
+          <p>800 GPD under-sink reverse osmosis system.</p>
+          <span class="arrow">View on Amazon →</span>
+        </a>
+        <a class="nav-card" href="https://www.amazon.com/dp/B07P1XFYJP?tag=plumbparamedi-20" rel="sponsored">
+          <h3>Waterdrop G3P600</h3>
+          <p>600 GPD under-sink reverse osmosis system.</p>
+          <span class="arrow">View on Amazon →</span>
+        </a>
+        <a class="nav-card" href="https://www.amazon.com/dp/B07NZSSBWC?tag=plumbparamedi-20" rel="sponsored">
+          <h3>G3-N1CF replacement filter</h3>
+          <p>6-month replacement cartridge for compatible Waterdrop G3 systems.</p>
+          <span class="arrow">View on Amazon →</span>
+        </a>
+        <a class="nav-card" href="https://www.amazon.com/dp/B07NXQ3S87?tag=plumbparamedi-20" rel="sponsored">
+          <h3>G3-N3CB replacement filter</h3>
+          <p>12-month replacement cartridge for compatible Waterdrop G3 systems.</p>
+          <span class="arrow">View on Amazon →</span>
+        </a>
+        <a class="nav-card" href="https://www.amazon.com/dp/B07WZDLNLY?tag=plumbparamedi-20" rel="sponsored">
+          <h3>G3 CF + CB filter pack</h3>
+          <p>Two G3-N1CF cartridges and one G3-N3CB cartridge.</p>
+          <span class="arrow">View on Amazon →</span>
+        </a>
+        <a class="nav-card" href="https://www.amazon.com/dp/B08DXYL81C?tag=plumbparamedi-20" rel="sponsored">
+          <h3>MNR35 remineralization filter</h3>
+          <p>Inline filter that adds minerals back to water after reverse osmosis. Check fit before ordering.</p>
+          <span class="arrow">View on Amazon →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+""",
         "title": "Water Filtration &amp; Softener Systems | Abbeville SC | Plumbing Paramedic 911",
         "description": "Whole-house water filtration and water softener installation in Abbeville, Greenwood, Anderson &amp; Upstate SC. Flat-rate pricing, 2-year warranty. Call (864) 446-8911.",
         "h1": "Water Filtration &amp; Softener Systems",
@@ -950,6 +989,7 @@ SERVICE_PAGE_TPL = """\
     </div>
   </section>
 
+{extra_section}
   <section class="section bg-alt">
     <div class="container" style="max-width:820px">
       <span class="label">Frequently Asked Questions</span>
@@ -1005,6 +1045,7 @@ def render_service_page(slug: str, s: dict) -> str:
         price_range=s["price_range"],
         price_note=s["price_note"],
         faqs_html=faq_html(s["faqs"]),
+        extra_section=s.get("extra_section", ""),
     )
     return h + n + body + FOOTER_HTML + "</body>\n</html>\n"
 
