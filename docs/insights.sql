@@ -235,6 +235,40 @@ begin
     'truncated',
       (select count(*) from public.analytics_events e
         where e.organization_id = org and e.created_at >= since) > event_cap,
+    -- Annual repeat-customer totals and the selected window's invoiced revenue are
+    -- counted here, before the invoice row cap, so a long history cannot turn a
+    -- repeat customer into a first-time customer.
+    'retention', coalesce((
+      select jsonb_build_object(
+        'invoicedCustomers', count(*),
+        'repeatCustomers', count(*) filter (where n >= 2),
+        'repeatRevenue', coalesce(sum(revenue) filter (where n >= 2), 0),
+        'firstRevenue', coalesce(sum(revenue) filter (where n < 2), 0)
+      )
+      from (
+        select i.customer_id, count(*) as n, coalesce(sum(i.total), 0) as revenue
+        from public.invoices i
+        where i.created_at >= year_start
+          and i.status not in ('void', 'draft')
+          and (i.organization_id = org or (single_org and i.organization_id is null))
+        group by i.customer_id
+      ) kept
+    ), jsonb_build_object('invoicedCustomers', 0, 'repeatCustomers', 0, 'repeatRevenue', 0, 'firstRevenue', 0)),
+    'window_revenue', coalesce((
+      select jsonb_build_object(
+        'total', coalesce(sum(i.total) filter (where i.status not in ('void', 'draft')), 0),
+        'count', count(*) filter (where i.status not in ('void', 'draft'))
+      )
+      from public.invoices i
+      where i.created_at >= since
+        and (i.organization_id = org or (single_org and i.organization_id is null))
+    ), jsonb_build_object('total', 0, 'count', 0)),
+    'invoices_truncated', (
+      select count(*) > row_cap
+      from public.invoices i
+      where i.created_at >= year_start
+        and (i.organization_id = org or (single_org and i.organization_id is null))
+    ),
     'events', coalesce((
       select jsonb_agg(jsonb_build_object(
         'event_name', s.event_name,

@@ -105,7 +105,18 @@
     var slug=safeSlug(org)||'plumbing-paramedic-911';
     return {org:slug, events:(events||[]).filter(Boolean).slice(0,20)};
   }
-  var api={EVENT_NAMES:EVENT_NAMES, PROP_KEYS:PROP_KEYS, privacyBlocked:privacyBlocked, safeSlug:safeSlug, cleanToken:cleanToken, cleanPage:cleanPage, cleanReferrer:cleanReferrer, allowProperties:allowProperties, deviceType:deviceType, assignVariant:assignVariant, buildEvent:buildEvent, buildBatch:buildBatch};
+  function eventsForClick(target){
+    target=target||{};
+    var names=[], href=String(target.href||''), path='';
+    if(target.inCalculator) names.push('calculator_use');
+    if(href.indexOf('tel:')===0) names.push('call_click');
+    else {
+      try{path=new URL(href, 'https://plumbingparamedic911.com').pathname}catch(e){path=''}
+      if(path==='/contact'||path==='/contact/') names.push('contact_click');
+    }
+    return names;
+  }
+  var api={EVENT_NAMES:EVENT_NAMES, PROP_KEYS:PROP_KEYS, privacyBlocked:privacyBlocked, safeSlug:safeSlug, cleanToken:cleanToken, cleanPage:cleanPage, cleanReferrer:cleanReferrer, allowProperties:allowProperties, deviceType:deviceType, assignVariant:assignVariant, buildEvent:buildEvent, buildBatch:buildBatch, eventsForClick:eventsForClick};
   if(typeof module==='object'&&module.exports){module.exports=api; return}
 
   var ENDPOINT='https://wuwgvtjktppjueiykcww.supabase.co/functions/v1/insights-ingest';
@@ -178,12 +189,12 @@
   document.addEventListener('click',function(event){
     var el=event.target&&event.target.closest?event.target.closest('a,button'):null;
     if(!el) return;
-    if(el.closest('.calc-wrapper')){if(!calcTracked){calcTracked=true; track('calculator_use',{surface:'pricing_calculator'})} return}
-    if(el.tagName==='A'){
-      var href=el.getAttribute('href')||'';
-      if(href.indexOf('tel:')===0){track('call_click',{link_kind:'phone'}); return}
-      try{var path=new URL(href, location.origin).pathname; if(path==='/contact'||path==='/contact/') track('contact_click',{link_kind:'contact'})}catch(e){}
-    }
+    var href=el.tagName==='A'?(el.getAttribute('href')||''):'';
+    eventsForClick({inCalculator:!!el.closest('.calc-wrapper'), href:href}).forEach(function(name){
+      if(name==='calculator_use'){if(calcTracked) return; calcTracked=true; track('calculator_use',{surface:'pricing_calculator'})}
+      else if(name==='call_click') track('call_click',{link_kind:'phone'});
+      else if(name==='contact_click') track('contact_click',{link_kind:'contact'});
+    });
   },true);
   document.addEventListener('focusin',function(event){
     var form=event.target&&event.target.closest?event.target.closest('form.lead-form'):null;

@@ -49,6 +49,13 @@ test('page view payload keeps campaign fields and drops contact details',()=>{
   assert.equal(batch.events.length,1);
 });
 
+test('a calculator call link counts as calculator use and a call',()=>{
+  assert.deepEqual(tracker.eventsForClick({inCalculator:true, href:'tel:+18644468911'}), ['calculator_use','call_click']);
+  assert.deepEqual(tracker.eventsForClick({inCalculator:true, href:'#estimate'}), ['calculator_use']);
+  assert.deepEqual(tracker.eventsForClick({inCalculator:false, href:'tel:+18644468911'}), ['call_click']);
+  assert.deepEqual(tracker.eventsForClick({inCalculator:false, href:'/contact/'}), ['contact_click']);
+});
+
 test('Do Not Track and Global Privacy Control produce no event',()=>{
   assert.equal(tracker.privacyBlocked({doNotTrack:'1'}, {}), true);
   assert.equal(tracker.privacyBlocked({}, {doNotTrack:'1'}), true);
@@ -162,6 +169,18 @@ test('sample preview is deterministic and renders escaped fictional charts',()=>
   assert.equal(built.experiments.reduce((sum,row)=>sum+row.exposures,0), 30);
   assert.equal(built.experiments.reduce((sum,row)=>sum+row.conversions,0), 6);
   assert.equal(JSON.stringify(built).includes('lead-spam'), false);
+  const capped=report.buildReport({
+    from:'2026-12-01T05:00:00.000Z', to:'2026-12-02T05:00:00.000Z',
+    events:[], leads:[], appointments:[], work_orders:[],
+    invoices:[{id:'newest', customer_id:'c1', status:'paid', total:100, created_at:'2026-12-01T18:00:00.000Z'}],
+    retention:{invoicedCustomers:1, repeatCustomers:1, repeatRevenue:250, firstRevenue:0},
+    window_revenue:{total:100, count:1},
+    invoices_truncated:true
+  });
+  assert.equal(capped.retention.repeatCustomers, 1);
+  assert.equal(capped.retention.repeatRevenue, 250);
+  assert.equal(capped.funnel.find(s=>s.key==='revenue').value, 100);
+  assert.match(report.render(capped), /still count every invoice/);
   const html=report.render(built,{sample:true});
   assert.match(html, /Sample data for layout preview/);
   assert.match(html, /\$690\.00/);

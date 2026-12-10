@@ -29,6 +29,7 @@
     const appointments=(input.appointments||[]).filter(a=>inRange(a.created_at, from, to)&&!['cancelled','no_show'].includes(a.status));
     const jobs=(input.work_orders||[]).filter(w=>inRange(w.created_at, from, to)&&w.status!=='cancelled');
     const windowInvoices=(input.invoices||[]).filter(i=>inRange(i.created_at, from, to)&&!['void','draft'].includes(i.status));
+    const suppliedRevenue=input.window_revenue&&typeof input.window_revenue==='object'?input.window_revenue:null;
     const views=events.filter(e=>e.event_name==='page_view');
     const visitors=unique(views, 'visitor_id');
     const calculator=unique(events.filter(e=>e.event_name==='calculator_use'), 'visitor_id');
@@ -36,7 +37,8 @@
     const linked=leads.filter(l=>l.analytics_visitor_id).length;
     const bookedIds=new Set(appointments.map(a=>a.lead_id).filter(Boolean));
     const booked=appointments.length+leads.filter(l=>l.status==='booked'&&!bookedIds.has(l.id)).length;
-    const revenue=windowInvoices.reduce((sum,row)=>sum+Number(row.total||0),0);
+    const revenue=suppliedRevenue?Number(suppliedRevenue.total)||0:windowInvoices.reduce((sum,row)=>sum+Number(row.total||0),0);
+    const invoiceCount=suppliedRevenue?Number(suppliedRevenue.count)||0:windowInvoices.length;
     const byDay=new Map();
     views.forEach(e=>{const key=dayKey(e.created_at); const row=byDay.get(key)||{day:key, views:0, visitors:new Set()}; row.views++; row.visitors.add(e.visitor_id); byDay.set(key, row)});
     const traffic=daysBetween(from, to).map(day=>{const row=byDay.get(day); return {day, views:row?row.views:0, visitors:row?row.visitors.size:0}});
@@ -57,12 +59,20 @@
       const view=firstView.get(l.analytics_visitor_id);
       tally(campaigns, view?sourceOf(view):'direct');
     });
-    const kept=(input.invoices||[]).filter(i=>!['void','draft'].includes(i.status));
-    const byCustomer=new Map();
-    kept.forEach(i=>{const row=byCustomer.get(i.customer_id)||{count:0, revenue:0}; row.count++; row.revenue+=Number(i.total||0); byCustomer.set(i.customer_id, row)});
-    let repeatCustomers=0, repeatRevenue=0, firstRevenue=0;
-    byCustomer.forEach(row=>{if(row.count>=2){repeatCustomers++; repeatRevenue+=row.revenue}else firstRevenue+=row.revenue});
-    const invoicedCustomers=byCustomer.size;
+    let retention;
+    if(input.retention&&typeof input.retention==='object'){
+      const customers=Number(input.retention.invoicedCustomers)||0;
+      const repeat=Number(input.retention.repeatCustomers)||0;
+      retention={invoicedCustomers:customers, repeatCustomers:repeat, repeatRate:customers?repeat/customers:0, repeatRevenue:Number(input.retention.repeatRevenue)||0, firstRevenue:Number(input.retention.firstRevenue)||0};
+    }else{
+      const kept=(input.invoices||[]).filter(i=>!['void','draft'].includes(i.status));
+      const byCustomer=new Map();
+      kept.forEach(i=>{const row=byCustomer.get(i.customer_id)||{count:0, revenue:0}; row.count++; row.revenue+=Number(i.total||0); byCustomer.set(i.customer_id, row)});
+      let repeatCustomers=0, repeatRevenue=0, firstRevenue=0;
+      byCustomer.forEach(row=>{if(row.count>=2){repeatCustomers++; repeatRevenue+=row.revenue}else firstRevenue+=row.revenue});
+      const invoicedCustomers=byCustomer.size;
+      retention={invoicedCustomers, repeatCustomers, repeatRate:invoicedCustomers?repeatCustomers/invoicedCustomers:0, repeatRevenue, firstRevenue};
+    }
     const experiments=new Map();
     events.filter(e=>e.event_name==='experiment_exposure'||e.event_name==='experiment_conversion').forEach(e=>{
       const props=e.properties||{};
@@ -74,7 +84,7 @@
       experiments.set(key, row);
     });
     return {
-      from:from.toISOString(), to:to.toISOString(), truncated:!!input.truncated,
+      from:from.toISOString(), to:to.toISOString(), truncated:!!input.truncated, invoicesTruncated:!!input.invoices_truncated,
       kpis:{visitors, leads:leads.length, booked, revenue, jobs:jobs.length},
       traffic, pages:top(pages, 8).map(r=>({page:r.key, views:r.count})),
       sources:top(sources, 8).map(r=>({source:r.key, visitors:r.count})),
@@ -86,11 +96,11 @@
         {key:'contact', label:'Call or form', value:contact, bar:contact, detail:'Visitors who called, opened contact, or used a form'},
         {key:'leads', label:'Leads', value:leads.length, bar:leads.length, detail:linked+' linked to a site visitor'},
         {key:'booked', label:'Booked jobs', value:booked, bar:booked, detail:'Appointments kept, plus booked leads with no appointment yet'},
-        {key:'revenue', label:'Invoiced revenue', value:revenue, bar:windowInvoices.length, format:'money', detail:windowInvoices.length+' invoices. Drafts and voids are excluded'}
+        {key:'revenue', label:'Invoiced revenue', value:revenue, bar:invoiceCount, format:'money', detail:invoiceCount+' invoices. Drafts and voids are excluded'}
       ],
       leadSources:[...leadSources.values()].sort((a,b)=>b.leads-a.leads),
       campaigns:top(campaigns, 8).map(r=>({source:r.key, leads:r.count})),
-      retention:{invoicedCustomers, repeatCustomers, repeatRate:invoicedCustomers?repeatCustomers/invoicedCustomers:0, repeatRevenue, firstRevenue},
+      retention,
       experiments:[...experiments.values()].map(r=>({experiment:r.experiment, variant:r.variant, exposures:r.exposed.size, conversions:r.converted.size, rate:r.exposed.size?r.converted.size/r.exposed.size:0})).sort((a,b)=>a.experiment.localeCompare(b.experiment)||a.variant.localeCompare(b.variant)),
       jobs:jobs.length
     };
@@ -181,7 +191,10 @@
   function render(report, options){
     options=options||{};
     const banner=options.sample?'<p class="insights-banner" role="status">Sample data for layout preview. These are not your customers or your invoices.</p>':'';
-    const note=report.truncated?'<p class="insights-note">This range was capped at the newest events. Narrow the dates if a total looks short.</p>':'';
+    const notes=[];
+    if(report.truncated) notes.push('This range was capped at the newest events. Narrow the dates if a total looks short.');
+    if(report.invoicesTruncated) notes.push('More than 2,000 invoices were in the last 12 months. Repeat-customer and invoiced totals still count every invoice; only the raw list is shortened.');
+    const note=notes.map(text=>`<p class="insights-note">${esc(text)}</p>`).join('');
     const rate=report.retention.repeatRate;
     return banner+note+`<div class="stats">
       <div class="stat"><div class="num">${esc(report.kpis.visitors)}</div><div class="label">Visitors</div></div>
