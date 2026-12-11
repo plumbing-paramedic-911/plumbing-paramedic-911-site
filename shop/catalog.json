@@ -1,0 +1,104 @@
+{
+  "instructions": "Add future products to the products array. Each product needs id, name, brand, category, summary, highlights, visual, and url. category must match a categories id (add a new category object to extend the filters). Use a verified https://www.amazon.com/dp/ASIN?tag=plumbparamedi-20 URL only when that exact ASIN is confirmed. Otherwise use an Amazon search URL that includes tag=plumbparamedi-20. Do not add prices. Then run: python3 tools/shop_page.py",
+  "affiliateTag": "plumbparamedi-20",
+  "disclosure": "As an Amazon Associate, Plumbing Paramedic 911 earns from qualifying purchases.",
+  "categories": [
+    {"id": "ro-systems", "label": "RO Systems"},
+    {"id": "replacement-filters", "label": "Replacement Filters"}
+  ],
+  "products": [
+    {
+      "id": "waterdrop-g3p800",
+      "name": "Waterdrop G3P800 Tankless RO System",
+      "brand": "Waterdrop",
+      "category": "ro-systems",
+      "featured": true,
+      "badge": "Top pick",
+      "visual": "system",
+      "summary": "800 GPD under-sink tankless reverse osmosis system. Eric's top pick when a home wants high-output drinking water without a storage tank in the cabinet.",
+      "highlights": [
+        "Tankless under-sink reverse osmosis",
+        "800 GPD model",
+        "Featured recommendation from Plumbing Paramedic 911"
+      ],
+      "url": "https://www.amazon.com/dp/B0987FCQQW?tag=plumbparamedi-20"
+    },
+    {
+      "id": "waterdrop-g3p600",
+      "name": "Waterdrop G3P600 Tankless RO System",
+      "brand": "Waterdrop",
+      "category": "ro-systems",
+      "featured": false,
+      "visual": "system",
+      "summary": "600 GPD under-sink tankless reverse osmosis system. A smaller-output tankless option in the same Waterdrop G3 family.",
+      "highlights": [
+        "Tankless under-sink reverse osmosis",
+        "600 GPD model",
+        "Same G3 family as the G3P800"
+      ],
+      "url": "https://www.amazon.com/dp/B07P1XFYJP?tag=plumbparamedi-20"
+    },
+    {
+      "id": "waterdrop-g3-n1cf",
+      "name": "Waterdrop G3-N1CF Replacement Filter",
+      "brand": "Waterdrop",
+      "category": "replacement-filters",
+      "featured": false,
+      "badge": "6-month",
+      "visual": "filter",
+      "summary": "6-month replacement cartridge for compatible Waterdrop G3 systems.",
+      "highlights": [
+        "Labeled as a 6-month G3 cartridge",
+        "For compatible Waterdrop G3 systems",
+        "Confirm the model on your system before ordering"
+      ],
+      "url": "https://www.amazon.com/s?k=Waterdrop+G3-N1CF+Replacement+Filter&tag=plumbparamedi-20"
+    },
+    {
+      "id": "waterdrop-g3-n3cb",
+      "name": "Waterdrop G3-N3CB Replacement Filter",
+      "brand": "Waterdrop",
+      "category": "replacement-filters",
+      "featured": false,
+      "badge": "12-month",
+      "visual": "filter",
+      "summary": "12-month replacement cartridge for compatible Waterdrop G3 systems.",
+      "highlights": [
+        "Labeled as a 12-month G3 cartridge",
+        "For compatible Waterdrop G3 systems",
+        "Confirm the model on your system before ordering"
+      ],
+      "url": "https://www.amazon.com/s?k=Waterdrop+G3-N3CB+Replacement+Filter&tag=plumbparamedi-20"
+    },
+    {
+      "id": "waterdrop-g3-combo",
+      "name": "Waterdrop G3 Filter Combo Pack (CF + CB)",
+      "brand": "Waterdrop",
+      "category": "replacement-filters",
+      "featured": false,
+      "visual": "combo",
+      "summary": "G3 filter combo pack with CF and CB cartridges: two G3-N1CF cartridges and one G3-N3CB cartridge.",
+      "highlights": [
+        "Two G3-N1CF cartridges",
+        "One G3-N3CB cartridge",
+        "For compatible Waterdrop G3 systems"
+      ],
+      "url": "https://www.amazon.com/s?k=Waterdrop+G3+Filter+Combo+Pack+CF+CB&tag=plumbparamedi-20"
+    },
+    {
+      "id": "waterdrop-mnr35",
+      "name": "Waterdrop MNR35 Remineralization Filter",
+      "brand": "Waterdrop",
+      "category": "replacement-filters",
+      "featured": false,
+      "visual": "mineral",
+      "summary": "Inline filter that adds minerals back to water after reverse osmosis. Check fit before ordering.",
+      "highlights": [
+        "Adds minerals back after reverse osmosis",
+        "Inline remineralization filter",
+        "Check fit for your system before ordering"
+      ],
+      "url": "https://www.amazon.com/s?k=Waterdrop+MNR35+Remineralization+Filter&tag=plumbparamedi-20"
+    }
+  ]
+}

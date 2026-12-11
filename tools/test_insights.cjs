@@ -54,6 +54,8 @@ test('a calculator call link counts as calculator use and a call',()=>{
   assert.deepEqual(tracker.eventsForClick({inCalculator:true, href:'#estimate'}), ['calculator_use']);
   assert.deepEqual(tracker.eventsForClick({inCalculator:false, href:'tel:+18644468911'}), ['call_click']);
   assert.deepEqual(tracker.eventsForClick({inCalculator:false, href:'/contact/'}), ['contact_click']);
+  assert.deepEqual(tracker.eventsForClick({href:'https://www.amazon.com/dp/B0987FCQQW?tag=plumbparamedi-20', rel:'sponsored noopener noreferrer', product:'waterdrop-g3p800'}), ['product_click']);
+  assert.deepEqual(tracker.eventsForClick({href:'tel:+18644468911', rel:'sponsored', product:'waterdrop-g3p800'}), ['call_click']);
 });
 
 test('Do Not Track and Global Privacy Control produce no event',()=>{

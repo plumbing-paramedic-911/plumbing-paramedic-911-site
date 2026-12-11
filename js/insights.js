@@ -4,7 +4,7 @@
  */
 (function(root){
   'use strict';
-  var EVENT_NAMES=['page_view','call_click','contact_click','form_start','form_submit','calculator_use','special_view','financing_view','membership_view','experiment_exposure','experiment_conversion'];
+  var EVENT_NAMES=['page_view','call_click','contact_click','form_start','form_submit','calculator_use','special_view','financing_view','membership_view','shop_view','product_click','experiment_exposure','experiment_conversion'];
   var PROP_KEYS=['form_id','surface','experiment','variant','page_kind','link_kind'];
   var UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   var EMAIL=/[^\s@]+@[^\s@]+\.[^\s@]+/;
@@ -107,12 +107,17 @@
   }
   function eventsForClick(target){
     target=target||{};
-    var names=[], href=String(target.href||''), path='';
+    var names=[], href=String(target.href||''), path='', rel=String(target.rel||''), host='';
     if(target.inCalculator) names.push('calculator_use');
     if(href.indexOf('tel:')===0) names.push('call_click');
     else {
-      try{path=new URL(href, 'https://plumbingparamedic911.com').pathname}catch(e){path=''}
+      try{
+        var url=new URL(href, 'https://plumbingparamedic911.com');
+        path=url.pathname;
+        host=url.hostname;
+      }catch(e){path='';host=''}
       if(path==='/contact'||path==='/contact/') names.push('contact_click');
+      if(target.product||rel.indexOf('sponsored')>=0||/(^|\.)amazon\.com$/i.test(host)) names.push('product_click');
     }
     return names;
   }
@@ -155,6 +160,13 @@
     var events=queue.splice(0,20);
     try{fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buildBatch(ORG,events)),keepalive:true,mode:'cors',credentials:'omit'}).catch(function(){})}catch(e){}
   }
+  function sendNow(name, properties){
+    var vid=visitorId(), sid=sessionId();
+    if(!vid||!sid) return;
+    var event=buildEvent(name, properties, Object.assign({event_id:crypto.randomUUID(), visitor_id:vid, session_id:sid}, context()), navigator);
+    if(!event) return;
+    try{fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buildBatch(ORG,[event])),keepalive:true,mode:'cors',credentials:'omit'}).catch(function(){})}catch(e){}
+  }
   function track(name, properties){
     var vid=visitorId(), sid=sessionId();
     if(!vid||!sid) return;
@@ -190,10 +202,12 @@
     var el=event.target&&event.target.closest?event.target.closest('a,button'):null;
     if(!el) return;
     var href=el.tagName==='A'?(el.getAttribute('href')||''):'';
-    eventsForClick({inCalculator:!!el.closest('.calc-wrapper'), href:href}).forEach(function(name){
+    var product=el.getAttribute('data-shop-product')||'';
+    eventsForClick({inCalculator:!!el.closest('.calc-wrapper'), href:href, rel:el.getAttribute('rel')||'', product:product}).forEach(function(name){
       if(name==='calculator_use'){if(calcTracked) return; calcTracked=true; track('calculator_use',{surface:'pricing_calculator'})}
       else if(name==='call_click') track('call_click',{link_kind:'phone'});
       else if(name==='contact_click') track('contact_click',{link_kind:'contact'});
+      else if(name==='product_click') sendNow('product_click',{surface:product||'amazon', link_kind:'amazon', page_kind:String(location.pathname||'').indexOf('/shop')===0?'shop':'affiliate'});
     });
   },true);
   document.addEventListener('focusin',function(event){
@@ -208,5 +222,6 @@
   if(location.pathname.indexOf('/specials/')===0) track('special_view',{page_kind:'special'});
   if(location.pathname.indexOf('/financing')===0) track('financing_view',{page_kind:'financing'});
   if(location.pathname.indexOf('/membership')===0) track('membership_view',{page_kind:'membership'});
+  if(location.pathname==='/shop'||location.pathname==='/shop/') sendNow('shop_view',{page_kind:'shop'});
   root.PP911Insights={privacyBlocked:function(){return false}, track:track, variant:variant, visitorId:visitorId, sessionId:sessionId, flush:flush};
 })(typeof window==='object'?window:globalThis);

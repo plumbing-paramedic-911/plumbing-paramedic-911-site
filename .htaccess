@@ -87,9 +87,12 @@ Options -Indexes
   # store query strings from an old shopping-cart plugin that is no longer part
   # of this site. Strip the query and send the request to a real page instead of
   # letting it resolve as an indexable duplicate.
+  # /shop/ is the equipment storefront. Deeper legacy /shop/* paths fold back
+  # to that page. Cart, checkout, account, and basket still go to pricing.
   RewriteCond %{QUERY_STRING} (^|&)(add-to-cart|remove_item|undo_item|added-to-cart)= [NC]
   RewriteRule ^(.*)$ /$1? [L,R=301]
-  RewriteRule ^(?:cart|checkout|my-account|shop|basket)(?:/.*)?$ /pricing/ [L,R=301,NC]
+  RewriteRule ^shop/.+ /shop/ [L,R=301,NC]
+  RewriteRule ^(?:cart|checkout|my-account|basket)(?:/.*)?$ /pricing/ [L,R=301,NC]
 
   # Stray staging/preview host paths that were indexed during the site build.
   RewriteRule ^site/[0-9a-f]{6,}/home/?$ / [L,R=301,NC]
