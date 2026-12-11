@@ -82,6 +82,8 @@ Options -Indexes
   RewriteRule ^terms(?:\.html)?/?$ /terms/ [L,R=301,NC]
   RewriteCond %{REQUEST_URI} [A-Z]
   RewriteRule ^guides(?:\.html)?/?$ /guides/ [L,R=301,NC]
+  RewriteCond %{REQUEST_URI} [A-Z]
+  RewriteRule ^shop(?:\.html)?/?$ /shop/ [L,R=301,NC]
 
   # Retired e-commerce plugin routes. Google indexed ?add-to-cart= and related
   # store query strings from an old shopping-cart plugin that is no longer part
