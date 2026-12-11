@@ -13,6 +13,7 @@ Private, installable owner dashboard for Plumbing Paramedic 911.
 - Flat-rate price book
 - Estimates and field calculators
 - Invoices
+- Insights (first-party website analytics, funnel, repeat customers, experiments)
 
 ## Backend
 Supabase project `wuwgvtjktppjueiykcww` is the system of record. Public website forms, AI receptionist workflows, dispatch, and the operations app are intended to converge on the canonical field-service tables: `customers`, `properties`, `leads`, `appointments`, `work_orders`, `estimates`, `invoices`, plus dispatch/call tables.
@@ -55,4 +56,8 @@ Printing uses the browser's own print dialog rather than a PDF library: no depen
 
 Estimate validation: `node --test tools/test_estimator.cjs` covers the pricing basis, the reconciliation, the discount cap, each calculator, and HTML escaping of customer-supplied text.
 
-Validation: `node --test tools/test_ops.cjs tools/test_ops_workflows.cjs tools/test_estimator.cjs`, production release build, internal links, redirects, desktop/mobile browser preview with fictional records, booking/job/invoice flow, and a simulated failed invoice query. Before live deployment also run a rollback-only database integration test under an authenticated staff role and a denied nonstaff role.
+## Insights
+
+The Insights tab reads `insights_bundle` after `docs/insights.sql` is applied. The public tracker is `/js/insights.js`. Turning it on is a manual Supabase step; adding the SQL file does not change production. Follow `docs/insights.md`. Preview sample data stays in the browser.
+
+Validation: `node --test tools/test_ops.cjs tools/test_ops_workflows.cjs tools/test_estimator.cjs tools/test_insights.cjs`, production release build, internal links, redirects, desktop/mobile browser preview with fictional records, booking/job/invoice flow, and a simulated failed invoice query. Before live deployment also run a rollback-only database integration test under an authenticated staff role and a denied nonstaff role.

@@ -241,6 +241,8 @@ def validate_release() -> None:
             if desc: desc_to_files.setdefault(desc, []).append(rel)
         if not re.search(r'<link\s+rel="canonical"\s+href="https://plumbingparamedic911\.com/', text, re.I): errors.append(f"{rel}: missing/non-canonical canonical URL")
         if "<h1" not in text.lower(): errors.append(f"{rel}: missing H1")
+        if not rel.startswith("ops/") and "</body>" in text and "/js/insights.js" not in text:
+            errors.append(f"{rel}: missing PP911 Insights tracker")
         if "schript" in text.lower(): errors.append(f"{rel}: contains broken 'schript' tag typo")
         for block in re.findall(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>', text, re.S | re.I):
             try: json.loads(block)
@@ -313,6 +315,20 @@ def ensure_hand_authored_business_schema(build) -> None:
         file.write_text(text, encoding="utf-8")
 
 
+INSIGHTS_SNIPPET = '<script src="/js/insights.js?v=20261210-insights1" defer></script>\n'
+
+def inject_insights_tracker() -> None:
+    """Public pages load the first-party tracker. /ops/ does not: it is the staff app."""
+    for file in ROOT.rglob("*.html"):
+        rel = file.relative_to(ROOT).as_posix()
+        if rel.startswith("ops/"):
+            continue
+        text = file.read_text(encoding="utf-8")
+        if "/js/insights.js" in text or "</body>" not in text:
+            continue
+        file.write_text(text.replace("</body>", INSIGHTS_SNIPPET + "</body>", 1), encoding="utf-8")
+
+
 def main() -> None:
     build = load_build_module(); money = load_money_module(); pricing_policy = load_pricing_policy_module(); super_site = load_super_site_module()
     super_site.apply(build, money)
@@ -331,6 +347,7 @@ def main() -> None:
     ensure_sitemap()
     super_site.ensure_metadata()
     super_site.validate_migration()
+    inject_insights_tracker()
     validate_release()
 
 
