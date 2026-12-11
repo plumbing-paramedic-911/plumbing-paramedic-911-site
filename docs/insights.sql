@@ -30,6 +30,7 @@ create table if not exists public.analytics_events (
   constraint analytics_events_name_chk check (event_name in (
     'page_view','call_click','contact_click','form_start','form_submit',
     'calculator_use','special_view','financing_view','membership_view',
+    'shop_view','product_click',
     'experiment_exposure','experiment_conversion'
   )),
   constraint analytics_events_device_chk check (device is null or device in ('mobile','tablet','desktop')),
@@ -415,5 +416,15 @@ end $$;
 
 revoke all on function public.insights_take_budget(uuid, integer, jsonb) from public, anon, authenticated;
 grant execute on function public.insights_take_budget(uuid, integer, jsonb) to service_role;
+
+-- Databases created before the equipment shop keep the old event check until this runs.
+alter table public.analytics_events drop constraint if exists analytics_events_name_chk;
+alter table public.analytics_events
+  add constraint analytics_events_name_chk check (event_name in (
+    'page_view','call_click','contact_click','form_start','form_submit',
+    'calculator_use','special_view','financing_view','membership_view',
+    'shop_view','product_click',
+    'experiment_exposure','experiment_conversion'
+  ));
 
 commit;

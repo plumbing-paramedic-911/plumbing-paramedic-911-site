@@ -2,7 +2,7 @@
  * an allowlisted analytics field. City and organization are added by the
  * function, never accepted from the browser.
  */
-export const EVENT_NAMES = ['page_view','call_click','contact_click','form_start','form_submit','calculator_use','special_view','financing_view','membership_view','experiment_exposure','experiment_conversion'];
+export const EVENT_NAMES = ['page_view','call_click','contact_click','form_start','form_submit','calculator_use','special_view','financing_view','membership_view','shop_view','product_click','experiment_exposure','experiment_conversion'];
 export const PROP_KEYS = ['form_id','surface','experiment','variant','page_kind','link_kind'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;

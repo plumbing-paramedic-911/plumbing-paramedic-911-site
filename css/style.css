@@ -284,6 +284,34 @@ footer h4{font-family:var(--ff-head);font-weight:800;font-size:.88rem;letter-spa
 .mascot-img-placeholder::after{content:'Image coming soon';display:block}
 .mascot-img-placeholder img{display:none}
 
+/* Equipment shop. Keep these base rules above the responsive blocks so the
+   media queries below can override columns and the featured-card layout. */
+.shop-disclosure{background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 18px;color:var(--ink2);font-size:.95rem;margin:0 0 28px}
+.shop-disclosure strong{color:var(--ink)}
+.shop-intro{display:grid;grid-template-columns:1.4fr .8fr;gap:28px;align-items:end;margin-bottom:22px}
+.shop-fit-note{background:var(--blue-xlt);border:1.5px solid #90CAF9;border-radius:var(--r);padding:16px 18px;color:var(--ink2);margin:0}
+.shop-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.shop-filter{font-family:var(--ff-head);font-weight:700;letter-spacing:.4px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+.shop-filter:hover,.shop-filter:focus-visible{border-color:var(--blue);color:var(--blue)}
+.shop-filter[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.shop-card{display:flex;flex-direction:column;height:100%;scroll-margin-top:88px}
+.shop-card[hidden]{display:none !important}
+.shop-card.is-featured{grid-column:1 / -1;flex-direction:row;gap:28px;align-items:center;border-color:var(--green);background:linear-gradient(180deg,#fff,var(--green-xlt))}
+.shop-visual{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--blue-xlt),#fff);border:1.5px solid #90CAF9;border-radius:var(--r);min-height:150px;margin-bottom:16px}
+.shop-card.is-featured .shop-visual{width:240px;flex:0 0 240px;margin:0}
+.shop-copy{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.shop-copy h3{margin:0}
+.shop-copy p{margin:0;color:var(--ink2)}
+.shop-copy .chip,.shop-copy .btn{align-self:flex-start}
+.shop-copy .btn{margin-top:8px}
+.shop-amazon-note{font-size:.82rem;color:var(--ink3)}
+.shop-install{max-width:820px;text-align:center}
+.shop-install .lead{margin:0 auto 22px}
+.shop-install-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.shop-install-links{margin-top:16px;color:var(--ink3)}
+.shop-install-links a{color:var(--blue);font-weight:700}
+
 @media(max-width:1024px){
   .mascot-inner{gap:40px}
   .grid-4{grid-template-columns:repeat(2,1fr)}
@@ -291,7 +319,15 @@ footer h4{font-family:var(--ff-head);font-weight:800;font-size:.88rem;letter-spa
   .footer-grid{grid-template-columns:1fr 1fr}
   .calc-service-grid{grid-template-columns:repeat(2,1fr)}
   .nav-grid{grid-template-columns:repeat(2,1fr)}
+  .shop-grid{grid-template-columns:1fr 1fr}
+  .shop-intro{grid-template-columns:1fr;align-items:start}
 }
+@media (max-width:1180px) and (min-width:769px){
+  .nav-links a{padding:7px 8px;font-size:.82rem}
+  .nav-phone{display:none}
+  .logo-text{font-size:.92rem}
+}
+
 @media(max-width:768px){
   .mascot-inner{grid-template-columns:1fr;gap:32px}
   .mascot-images{min-height:220px}
@@ -301,6 +337,9 @@ footer h4{font-family:var(--ff-head);font-weight:800;font-size:.88rem;letter-spa
   .stats-row{grid-template-columns:1fr 1fr}
   .grid-3,.grid-4,.grid-5{grid-template-columns:1fr}
   .nav-links,.nav-phone,.topbar-right{display:none}
+  .shop-intro,.shop-card.is-featured{display:flex;flex-direction:column;align-items:stretch}
+  .shop-grid{grid-template-columns:1fr}
+  .shop-card.is-featured .shop-visual{width:100%;flex-basis:auto}
   .hamburger{display:flex}
   .calc-tabs{overflow-x:auto}
   .calc-body{padding:20px}
