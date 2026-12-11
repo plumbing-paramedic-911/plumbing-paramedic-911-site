@@ -244,7 +244,7 @@ test('public form forwards only the anonymous ids and the privacy page mentions 
   const privacy=fs.readFileSync(path.join(root,'tools/build.py'),'utf8');
   assert.match(privacy, /First-party analytics/);
   assert.match(privacy, /Do Not Track/);
-  assert.match(privacy, /\/js\/app\.js\?v=20261210-insights1/);
+  assert.match(privacy, /\/js\/app\.js\?v=20261211-shop1/);
   assert.equal(privacy.includes('20260923-crm2'), false);
   function htmlFiles(dir, out=[]){
     for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
@@ -258,7 +258,7 @@ test('public form forwards only the anonymous ids and the privacy page mentions 
   for(const file of htmlFiles(root)){
     const text=fs.readFileSync(file,'utf8');
     if(!text.includes('/js/app.js')) continue;
-    assert.match(text, /\/js\/app\.js\?v=20261210-insights1/, file);
+    assert.match(text, /\/js\/app\.js\?v=20261211-shop1/, file);
     assert.equal(text.includes('/js/app.js"'), false, file);
   }
   const page=fs.readFileSync(path.join(root,'privacy/index.html'),'utf8');

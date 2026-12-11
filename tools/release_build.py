@@ -316,7 +316,7 @@ def ensure_hand_authored_business_schema(build) -> None:
         file.write_text(text, encoding="utf-8")
 
 
-INSIGHTS_SNIPPET = '<script src="/js/insights.js?v=20261210-insights1" defer></script>\n'
+INSIGHTS_SNIPPET = '<script src="/js/insights.js?v=20261211-shop1" defer></script>\n'
 
 def inject_insights_tracker() -> None:
     """Public pages load the first-party tracker. /ops/ does not: it is the staff app."""

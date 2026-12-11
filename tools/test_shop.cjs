@@ -38,7 +38,7 @@ test('shop page is generated from the catalog and keeps the affiliate disclosure
   assert.match(page, /<h1[^>]*>Master Plumber-Recommended Equipment<\/h1>/);
   assert.match(page, /href="\/contact\/"/);
   assert.match(page, /href="tel:\+18644468911"/);
-  assert.match(page, /\/js\/insights\.js\?v=20261210-insights1/);
+  assert.match(page, /\/js\/insights\.js\?v=20261211-shop1/);
   assert.match(page, /\/js\/shop\.js\?v=20261211-shop1/);
   assert.equal((page.match(/<h1[\s>]/g)||[]).length, 1);
   assert.equal(page.includes('$'), false);

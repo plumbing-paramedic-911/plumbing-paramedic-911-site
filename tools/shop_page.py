@@ -26,7 +26,7 @@ VERIFIED_PRODUCT_URLS = {
 }
 VISUALS = {"system", "filter", "combo", "mineral"}
 SHOP_SCRIPT = '<script src="/js/shop.js?v=20261211-shop1" defer></script>'
-APP_SCRIPT = '<script src="/js/app.js?v=20261210-insights1" defer></script>'
+APP_SCRIPT = '<script src="/js/app.js?v=20261211-shop1" defer></script>'
 
 FAQS = [
     (
