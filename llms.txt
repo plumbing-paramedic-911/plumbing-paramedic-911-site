@@ -1,6 +1,6 @@
 # Plumbing Paramedic 911 — Abbeville, SC
 
-> Plumbing Paramedic 911 is a licensed, insured, family-owned 24/7 emergency plumbing company based in Abbeville, South Carolina and serving Abbeville, Greenwood, Anderson, Laurens, McCormick and surrounding Upstate communities. Owner Eric Callaway is a South Carolina Master Plumber; he has worked in the plumbing trade since 1996 and founded Plumbing Paramedic 911 in 2015. Call (864) 446-8911 — available 24 hours a day, 365 days a year. Address: 13 Callaway Dr, Abbeville, SC 29620.
+> Plumbing Paramedic 911 is a licensed, insured, family-owned 24/7 emergency plumbing company based in Abbeville, South Carolina and serving Abbeville, Greenwood, Anderson, Laurens, McCormick and surrounding Upstate communities. Owner Eric Callaway is a South Carolina Master Plumber; he has worked in the plumbing trade since 1998 and founded Plumbing Paramedic 911 in 2015. Call (864) 446-8911 — available 24 hours a day, 365 days a year. Address: 13 Callaway Dr, Abbeville, SC 29620.
 
 ## Core Pages
 - [Home](https://plumbingparamedic911.com/): 24/7 emergency plumber in Abbeville SC, services overview, service areas, licensing and customer trust information.
@@ -49,7 +49,7 @@
 - **Website:** https://plumbingparamedic911.com
 - **Hours:** 24/7 / 365 days a year (Monday–Sunday, 00:00–23:59)
 - **Owner:** Eric Callaway, South Carolina Master Plumber
-- **Trade experience:** Since 1996
+- **Trade experience:** In the plumbing trade since 1998
 - **Founded:** 2015
 - **Warranty:** 2-year parts and labor warranty on covered work as stated on the website and customer paperwork
 - **Pricing:** Flat-rate, upfront pricing rather than open-ended hourly repair billing

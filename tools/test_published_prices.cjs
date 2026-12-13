@@ -9,7 +9,7 @@ const root=path.join(__dirname,'..');
 const estimator=require('../ops/estimator.js');
 const snapshot=JSON.parse(fs.readFileSync(path.join(__dirname,'price_book_snapshot.json'),'utf8'));
 
-const PRICED_PAGES=['plumbing-prices-greenwood-sc','plumbing-prices-anderson-sc'];
+const PRICED_PAGES=['plumbing-prices-abbeville-sc','plumbing-prices-greenwood-sc','plumbing-prices-anderson-sc'];
 // Pages that publish one group of the book rather than the whole table. Their
 // rows must still be the book's rows; there are just fewer of them.
 const PARTIAL_PRICED_PAGES=[

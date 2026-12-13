@@ -59,7 +59,7 @@ CRITICAL_TITLE_PATHS = {
     "water-heater-repair-abbeville-sc/index.html", "water-heater-repair-greenwood-sc/index.html", "water-heater-repair-anderson-sc/index.html",
     "emergency-plumber-abbeville-sc/index.html", "drain-cleaning-abbeville-sc/index.html",
     "emergency-plumber-anderson-sc/index.html", "drain-cleaning-anderson-sc/index.html",
-    "plumbing-prices-greenwood-sc/index.html", "plumbing-prices-anderson-sc/index.html",
+    "plumbing-prices-abbeville-sc/index.html", "plumbing-prices-greenwood-sc/index.html", "plumbing-prices-anderson-sc/index.html",
     "specials/winterization/index.html",
     "sewer-line-repair-abbeville-sc/index.html", "emergency-plumber-greenwood-sc/index.html",
 }
