@@ -110,7 +110,7 @@ FOOTER_HTML = """\
     <div class="footer-grid">
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><svg width="36" height="36" viewBox="0 0 42 42" fill="none" aria-hidden="true"><polygon points="21,1 27,8 36,8 36,17 42,21 36,25 36,34 27,34 21,41 15,34 6,34 6,25 0,21 6,17 6,8 15,8" fill="#1565C0"/><rect x="18" y="10" width="6" height="22" rx="1.5" fill="white"/><rect x="10" y="18" width="22" height="6" rx="1.5" fill="white"/></svg><strong style="color:white;font-family:var(--ff-head);font-size:1.05rem">PLUMBING PARAMEDIC 911</strong></div>
-        <p class="footer-brand-desc">SC Master Plumber serving Abbeville, Greenwood, Anderson &amp; Upstate South Carolina since 2015. In the trade since 1996. 24/7 emergency dispatch, upfront flat-rate pricing and job-specific written warranty terms.</p>
+        <p class="footer-brand-desc">SC Master Plumber serving Abbeville, Greenwood, Anderson &amp; Upstate South Carolina since 2015. In the plumbing trade since 1998. 24/7 emergency dispatch, upfront flat-rate pricing and job-specific written warranty terms.</p>
         <div class="footer-phone"><a href="tel:+18644468911">📞 (864) 446-8911</a></div>
         <div class="footer-tagline">When emergencies happen, we respond.</div>
         <address class="footer-addr">13 Callaway Dr<br>Abbeville, SC 29620<br><a href="mailto:plumbingparamedic911@gmail.com" style="color:rgba(255,255,255,.6)">plumbingparamedic911@gmail.com</a></address>
@@ -1083,7 +1083,7 @@ CITIES = {
 <h3>Why Abbeville homeowners call us first</h3>
 <ul>
   <li>We're local — based at 13 Callaway Dr, not driving in from another county</li>
-  <li>Eric Callaway is a licensed SC Master Plumber with 30 years in the trade</li>
+  <li>Eric Callaway is a licensed SC Master Plumber with 25+ years in the plumbing trade</li>
   <li>BBB A+ rated, 30+ Google reviews</li>
   <li>Flat-rate pricing — no hourly surprises</li>
   <li>2-year warranty on every job</li>
@@ -1728,7 +1728,7 @@ def render_mccormick_well_pump_page() -> str:
       <nav class="city-breadcrumb" aria-label="Breadcrumb">{breadcrumb_html(crumbs)}</nav>
       <div class="chip chip-live" style="margin-bottom:14px">● 24/7 No-Water Dispatch</div>
       <h1 class="speakable-headline" style="color:white">Well Pump &amp; Pressure Tank Repair in McCormick, SC</h1>
-      <p class="lead lead-white speakable-summary" style="max-width:720px;margin-bottom:28px">No water, low pressure, rapid cycling or a failed deep-well pump? Eric Callaway, a South Carolina Master Plumber in the trade since 1996, services McCormick County well systems—including deep submersible installations around 360 feet.</p>
+      <p class="lead lead-white speakable-summary" style="max-width:720px;margin-bottom:28px">No water, low pressure, rapid cycling or a failed deep-well pump? Eric Callaway, a South Carolina Master Plumber in the plumbing trade since 1998, services McCormick County well systems—including deep submersible installations around 360 feet.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="tel:+18644468911" class="btn btn-green btn-xl speakable-phone">📞 Call (864) 446-8911</a><a href="/contact/" class="btn btn-outline-white btn-xl">Request Service Online →</a></div>
     </div>
   </section>
@@ -1767,7 +1767,7 @@ def render_mccormick_well_pump_page() -> str:
           </ul>
           <a href="/pricing/" class="btn btn-blue" style="width:100%;justify-content:center">See Pricing Details →</a>
         </div>
-        <div class="card" style="margin-top:20px"><h3>Why homeowners call us</h3><ul><li>SC Master Plumber</li><li>In the trade since 1996</li><li>24/7 emergency dispatch</li><li>2-year labor warranty</li><li>Upfront flat-rate quote</li></ul></div>
+        <div class="card" style="margin-top:20px"><h3>Why homeowners call us</h3><ul><li>SC Master Plumber</li><li>In the plumbing trade since 1998</li><li>24/7 emergency dispatch</li><li>2-year labor warranty</li><li>Upfront flat-rate quote</li></ul></div>
       </aside>
     </div>
   </section>
@@ -1860,7 +1860,7 @@ def render_areas_hub():
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">{breadcrumb_html(breadcrumb_items)}</nav>
       <h1 class="speakable-headline">Service Areas Across Upstate South Carolina</h1>
-      <p class="speakable-summary">Eight cities, one phone number. Based at 13 Callaway Dr in Abbeville — we dispatch to every city below 24/7.</p>
+      <p class="speakable-summary">Ten communities, one phone number. Based at 13 Callaway Dr in Abbeville — we dispatch to every city below 24/7.</p>
     </div>
   </section>
   <section class="section">
@@ -1887,7 +1887,7 @@ def render_areas_hub():
 def render_about():
     path = "/about/"
     title = "About Eric Callaway, SC Master Plumber | Plumbing Paramedic 911"
-    description = "Plumbing Paramedic 911 owner Eric Callaway is a South Carolina Master Plumber with 30 years in the trade. Family-owned, founded 2015, A+ BBB. Abbeville SC. Call (864) 446-8911."
+    description = "Plumbing Paramedic 911 owner Eric Callaway is a South Carolina Master Plumber with 25+ years in the plumbing trade. Family-owned, founded 2015, A+ BBB. Abbeville SC. Call (864) 446-8911."
     breadcrumb_items = [("Home","/"),("About", path)]
     extra = [
         {"@type":"AboutPage","@id":BASE_URL+path+"#webpage","url":BASE_URL+path,"name":"About Plumbing Paramedic 911","isPartOf":{"@id":BASE_URL+"/#website"},"about":{"@id":BASE_URL+"/#localbusiness"},"mainEntity":{"@id":BASE_URL+"/#eric-callaway"},"inLanguage":"en-US"},
@@ -1901,7 +1901,7 @@ def render_about():
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">{breadcrumb_html(breadcrumb_items)}</nav>
       <h1 class="speakable-headline">About Plumbing Paramedic 911</h1>
-      <p class="speakable-summary">Family-owned. SC Master Plumber-led. 30 years in the trade. Headquartered in Abbeville, South Carolina.</p>
+      <p class="speakable-summary">Family-owned. SC Master Plumber-led. 25+ years in the plumbing trade. Headquartered in Abbeville, South Carolina.</p>
     </div>
   </section>
   <section class="section">
@@ -1910,12 +1910,12 @@ def render_about():
         <span class="label">Our Story</span>
         <h2>Eric Callaway, SC Master Plumber</h2>
         <div class="divider"></div>
-        <p>Eric Callaway started in the plumbing trade in 1996 — apprenticing, learning the craft, eventually earning his South Carolina Master Plumber license. In 2015, he founded Plumbing Paramedic 911 in Abbeville. The shop has been at 13 Callaway Drive ever since.</p>
+        <p>Eric Callaway started in the plumbing trade in 1998 — apprenticing, learning the craft, eventually earning his South Carolina Master Plumber license. In 2015, he founded Plumbing Paramedic 911 in Abbeville. The shop has been at 13 Callaway Drive ever since.</p>
         <p>The "911" in the name is intentional. From day one, the company has been organized around the idea that plumbing emergencies don't wait — and a real human, with real licensure, should be on the other end of the phone when something goes wrong at 2 AM. There's no answering service. You call (864) 446-8911 and you reach someone who can dispatch.</p>
         <h3>What we believe</h3>
         <ul>
           <li><strong>Pricing should be transparent before we arrive.</strong> The traditional plumbing industry asks you to take it on faith — wait for a truck to show up, then wait for a verbal quote. We publish flat-rate prices online and confirm them in writing before any work begins.</li>
-          <li><strong>Diagnostic shouldn't be a separate line item.</strong> We don't charge a "trip fee" on top of the repair. The quoted price is what you pay.</li>
+          <li><strong>The service call is posted, not hidden.</strong> The service / diagnostic call is $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, and $158 after midnight or on holidays, with no mileage or distance charge on top. The repair price is quoted in writing and approved before work begins.</li>
           <li><strong>Quality should be warrantied.</strong> Every repair and installation carries a 2-year warranty on parts and labor. If it's not right, we come back and fix it at no charge.</li>
           <li><strong>Honesty about scope.</strong> If we find something hidden mid-job (extra leak behind a wall, rotted subfloor, a second issue upstream), we stop, explain, and re-quote before continuing.</li>
         </ul>
@@ -1980,7 +1980,6 @@ def render_contact():
           {map_embed(GBP_MAP_EMBED, "Plumbing Paramedic 911 — 13 Callaway Dr, Abbeville, SC 29620 on Google Maps")}
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
             <a href="{GBP_MAPS_URL}" target="_blank" rel="noopener" class="btn btn-blue btn-sm">View Our Google Business Profile</a>
-            <a href="{GBP_DIRECTIONS_URL}" target="_blank" rel="noopener" class="btn btn-blue btn-sm">Get Directions</a>
             <a href="{GBP_MAPS_URL}" target="_blank" rel="noopener" class="btn btn-green btn-sm">Review Us on Google</a>
           </div>
         </div>
@@ -2169,7 +2168,7 @@ def render_repipe_page():
       <aside class="card" style="border:3px solid var(--green)">
         <div style="font-family:var(--ff-head);font-size:2rem;font-weight:900;color:var(--green-dk);text-align:center">$3,499-$8,999</div>
         <h2 style="font-size:1.3rem;text-align:center;margin:8px 0 18px">Published range, whole-home water-supply repipe</h2>
-        <ul class="check-list"><li>Written flat-rate price before work</li><li>On-site assessment first, no phone guesses</li><li>2-year warranty on our work</li><li>SC Master Plumber, in the trade since 1996</li></ul>
+        <ul class="check-list"><li>Written flat-rate price before work</li><li>On-site assessment first, no phone guesses</li><li>2-year warranty on our work</li><li>SC Master Plumber, in the plumbing trade since 1998</li></ul>
         <a href="/contact/?service=whole-home-repipe" class="btn btn-green btn-lg" style="width:100%;justify-content:center;margin-top:18px">Request Your Quote</a>
       </aside>
     </div>
@@ -2549,7 +2548,7 @@ def render_pricing():
           <div class="calc-trust-item"><div class="calc-trust-icon">⏱️</div><span class="calc-trust-label">No Hourly Billing</span><span class="calc-trust-sub">Repair price approved before work begins</span></div>
           <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Parts &amp; Labor Warranty</span><span class="calc-trust-sub">Many contractors only cover labor for 30–90 days</span></div>
           <div class="calc-trust-item"><div class="calc-trust-icon">🏦</div><span class="calc-trust-label">Financing Over $500</span><span class="calc-trust-sub">Replace it right instead of patching it</span></div>
-          <div class="calc-trust-item"><div class="calc-trust-icon">🎖️</div><span class="calc-trust-label">SC Master Plumber</span><span class="calc-trust-sub">In the trade since 1996</span></div>
+          <div class="calc-trust-item"><div class="calc-trust-icon">🎖️</div><span class="calc-trust-label">SC Master Plumber</span><span class="calc-trust-sub">In the plumbing trade since 1998</span></div>
         </div>
         <p style="font-size:.85rem;color:var(--ink3);margin-top:14px">Service / diagnostic call: $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, $158 after midnight or on holidays.</p>
       </div>
@@ -2581,7 +2580,7 @@ def render_faq():
         ("What plumbing services does Plumbing Paramedic 911 offer?",
          "Drain cleaning, water heater repair and replacement, leak detection, fixture installation and repair, well pump repair, backflow prevention testing, commercial plumbing, and 24/7 emergency plumbing for residential and commercial customers."),
         ("Are you a licensed Master Plumber in South Carolina?",
-         "Yes. Owner Eric Callaway is a licensed South Carolina Master Plumber. He has worked in the plumbing trade since 1996 and founded Plumbing Paramedic 911 in 2015."),
+         "Yes. Owner Eric Callaway is a licensed South Carolina Master Plumber. He has worked in the plumbing trade since 1998 and founded Plumbing Paramedic 911 in 2015."),
         ("How much does an emergency plumber cost in Abbeville SC?",
          "Plumbing Paramedic 911 gives free up-front estimates before any work begins. Standard service visits are quoted at flat-rate prices; emergency dispatch fees apply for after-hours calls. Call (864) 446-8911 for a no-obligation quote."),
         ("Do you test backflow preventers in South Carolina?",
@@ -2669,7 +2668,7 @@ def render_reviews():
         ("What happens if I am not happy with the work?",
          "Call (864) 446-8911 and ask for Eric. You will reach the person who did the work or sent the technician, not a dispatcher in another state. We would rather fix it than read about it."),
         ("Who actually shows up?",
-         "Eric Callaway is a South Carolina Master Plumber and has been in the trade since 1996, running Plumbing Paramedic 911 since 2015. The licence, the warranty and the phone number all belong to the same person."),
+         "Eric Callaway is a South Carolina Master Plumber and has been in the plumbing trade since 1998, running Plumbing Paramedic 911 since 2015. The licence, the warranty and the phone number all belong to the same person."),
     ]
     extra = [
         {"@type":"WebPage","@id":BASE_URL+path+"#webpage","url":BASE_URL+path,"name":"Reviews","isPartOf":{"@id":BASE_URL+"/#website"},"about":{"@id":BASE_URL+"/#localbusiness"},"inLanguage":"en-US","speakable":{"@type":"SpeakableSpecification","cssSelector":[".speakable-headline",".speakable-summary"]}},
@@ -2711,7 +2710,7 @@ def render_reviews():
       <div class="grid-2" style="gap:24px;max-width:960px;margin:0 auto">
         <div class="card"><h3 style="margin:0 0 8px">A written price first</h3><p style="margin:0">You see the number and approve it before work starts. If the job changes, we stop and explain before going further \u2014 not afterwards on the invoice.</p></div>
         <div class="card"><h3 style="margin:0 0 8px">A 2-year warranty</h3><p style="margin:0">Parts and labour, on repairs and installations. If it fails inside two years we come back and fix it at no charge.</p></div>
-        <div class="card"><h3 style="margin:0 0 8px">A licensed Master Plumber</h3><p style="margin:0">Eric Callaway, SC Master Plumber, in the trade since 1996. The licence and the phone number belong to the same person.</p></div>
+        <div class="card"><h3 style="margin:0 0 8px">A licensed Master Plumber</h3><p style="margin:0">Eric Callaway, SC Master Plumber, in the plumbing trade since 1998. The licence and the phone number belong to the same person.</p></div>
         <div class="card"><h3 style="margin:0 0 8px">Published prices</h3><p style="margin:0">Our flat rates are <a href="/pricing/">on the website</a>, including the after-hours column. You can check the number before you call.</p></div>
       </div>
     </div>

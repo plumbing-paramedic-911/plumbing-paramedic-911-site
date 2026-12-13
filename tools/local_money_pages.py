@@ -30,6 +30,8 @@ LASTMODS = {
     "drain-cleaning-anderson-sc": "2026-11-13",
     "plumbing-prices-greenwood-sc": "2026-11-13",
     "plumbing-prices-anderson-sc": "2026-11-13",
+    # New page, 2026-12-13.
+    "plumbing-prices-abbeville-sc": "2026-12-13",
     # Gained the after-hours repair-price answer in #47.
     "emergency-plumber-abbeville-sc": "2026-11-13",
     # Rewritten from a 933-word repair page to a replacement page with the
@@ -1074,6 +1076,70 @@ MONEY_PAGES = {
         ],
         "price_table": price_book_snapshot(),
     },
+    "plumbing-prices-abbeville-sc": {
+        "title": "Plumbing Prices Abbeville SC | Plumbing Paramedic 911",
+        "description": "Real flat-rate plumbing prices for Abbeville SC: drain cleaning from $225, camera inspection $395, water heater installs from $1,800. Service call $79 weekdays. Call (864) 446-8911.",
+        "h1": "Plumbing Prices in Abbeville, SC",
+        "badge": "● Published Flat-Rate Prices — Not Estimates",
+        "city": "Abbeville",
+        "area_type": "City",
+        "service_type": "Plumbing",
+        "parent_service": "/pricing/",
+        "parent_service_name": "Pricing",
+        "city_page": "/service-areas/abbeville-sc/",
+        "city_page_name": "Abbeville, SC",
+        "guide": "/guides/sc-homeowner-plumbing-survival-guide/",
+        "guide_name": "SC Homeowner Plumbing Survival Guide",
+        "og": "/images/og/abbeville-1200x630.jpg",
+        "intro": "These are the actual flat-rate prices from our price book — the same numbers the technician quotes at your door in Abbeville, not a range we work out later. Both the regular-hours and the after-hours price are published for every job. The service / diagnostic call is separate: $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, $158 after midnight or on holidays.",
+        "answer": "In Abbeville, clearing a toilet with an auger is $225 during regular hours and $315 evenings, weekends and holidays. Clearing a sink, tub or shower line is $245 regular hours, $343 after hours. A 40-gallon electric water heater installed is $1,800 regular hours, $2,520 after hours. Replacing a well tank pressure switch is $165, or $231 after hours. Each price is flat-rate for the job under normal access conditions, VIP Diamond Plan members pay 15% less, and the service / diagnostic call is charged separately at $79 weekdays, $99 after hours and weekends, or $158 after midnight and on holidays.",
+        "local_context": """
+<p>Abbeville is home base, so these are the same prices every other town on our map pays — there is no distance or mileage charge anywhere in our service area, and Abbeville is no exception.</p>
+<p>Inside town, the jobs that come up most are drains and water heaters in older houses, where access under the floor or behind a finished wall is what decides the final scope. Out in the county — toward Due West, Calhoun Falls, Lowndesville and Antreville — a lot of homes run on private wells, which is why the well pump and pressure tank prices below are on this page at all.</p>
+<p>Anything not listed here, such as a sewer line replacement or a repipe, is quoted in writing after we look at it, before any work starts.</p>
+""",
+        "symptoms": [
+            "You want a number before you book, not after",
+            "A drain keeps clogging and you want to know what the camera costs",
+            "You are deciding between repairing and replacing a water heater",
+            "Your well is short-cycling or the pressure switch is acting up",
+            "You want to know what the VIP Diamond Plan actually saves",
+            "You were told “it depends” and never got a figure",
+        ],
+        "checks": [
+            "Flat-rate means the price is the price for that job, not an hourly meter",
+            "Both columns are published, so you can see the after-hours price before you call",
+            "The service / diagnostic call is separate and is posted before you book",
+            "Prices assume normal access — we say so up front when a job does not qualify",
+            "You approve the written price before any work begins",
+            "If we find a second problem, it gets its own price before we touch it",
+            "VIP Diamond Plan members take 15% off covered repairs in either column",
+        ],
+        "price_drivers": [
+            "Access — an open crawlspace prices differently than a finished ceiling or a slab",
+            "Drain pipe material and internal condition, which decides cable vs jetting vs replacement",
+            "Well depth and pump type on rural properties",
+            "Code-required upgrades triggered by replacing an old appliance",
+            "Time of dispatch — evenings, weekends and holidays move both the service call and the repair price",
+        ],
+        "faqs": [
+            ("How much does a plumber charge in Abbeville, SC?", "The service / diagnostic call is $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, and $158 after midnight or on holidays. Repair work is flat-rate on top of that. During regular hours, clearing a drain is $225–$325, a drain camera inspection is $395, and a 40-gallon electric water heater installed is $1,800."),
+            ("How much is drain cleaning in Abbeville?", "A toilet auger is $225. A sink, lavatory, tub or shower line is $245, or $289 for a difficult lavatory arm. Electric hydro jetting of a branch or main drain is $325. Clearing the main sewer line with the hydro jet up to 100 feet is $595."),
+            ("What does a water heater replacement cost in Abbeville?", "A 40-gallon electric heater installed is $1,800 and a 40-gallon gas heater is $1,945 during regular hours. A 50-gallon electric is $2,065 and a 50-gallon gas is $2,095. The after-hours column for each is published in the table on this page."),
+            ("What does well pump work cost in Abbeville County?", "Replacing a well tank pressure switch is $165. Replacing a 22-gallon well tank is $795 and a 35-gallon tank is $895. Replacing a submersible pump you supply is $795. Each has a published after-hours price in the table."),
+            ("Do you charge by the hour?", "No. Every repair on this page is flat-rate, so the price does not change if the job runs long. What does change the price is when we come out: evenings, weekends and holidays are priced from the after-hours column, which is published here too."),
+            ("Why is the after-hours price higher?", "Because the work costs us more to do at 11 PM on a Saturday than at 10 AM on a Tuesday, and we would rather publish that than bury it. The after-hours column applies in the same window that moves the service call from $79 to $99 or $158: evenings, weekends and holidays. If the job can safely wait until regular hours, we will tell you so."),
+            ("What does the VIP Diamond Plan save me?", "Members take 15% off covered repairs in either column. On an $1,800 water heater that is $270 off; on a $395 camera inspection it is $59. Discounts apply to covered work and cannot be combined with another promotion on the same service."),
+            ("Will the price change once you are here?", "Not for the job quoted. It changes only if the scope changes — different access, a failed part we could not see, or a code-required upgrade. If that happens we stop, explain it, and give you a new written price before continuing."),
+        ],
+        "related": [
+            ("\U0001f4b0", "Price Estimator", "/pricing/", "Build a planning estimate for your own job."),
+            ("\U0001f4cd", "Abbeville Plumbing", "/service-areas/abbeville-sc/", "Every Plumbing Paramedic 911 service in Abbeville."),
+            ("\U0001f6bf", "Drain Cleaning Abbeville", "/drain-cleaning-abbeville-sc/", "What we do about a clog that keeps coming back."),
+            ("\U0001f48e", "VIP Diamond Plan", "/membership/", "What the member column costs and covers."),
+        ],
+        "price_table": price_book_snapshot(),
+    },
 }
 
 LINK_TARGETS = {
@@ -1085,8 +1151,8 @@ LINK_TARGETS = {
     "service-areas/iva-lake-secession-sc/index.html": ["well-pump-repair-iva-lake-secession-sc"],
     "service-areas/greenwood-sc/index.html": ["drain-cleaning-greenwood-sc", "water-heater-repair-greenwood-sc", "plumbing-prices-greenwood-sc", "water-quality-greenwood-sc"],
     "service-areas/anderson-sc/index.html": ["water-heater-repair-anderson-sc", "emergency-plumber-anderson-sc", "drain-cleaning-anderson-sc", "plumbing-prices-anderson-sc", "water-quality-anderson-sc"],
-    "service-areas/abbeville-sc/index.html": ["emergency-plumber-abbeville-sc", "drain-cleaning-abbeville-sc", "water-heater-repair-abbeville-sc", "sewer-line-repair-abbeville-sc"],
-    "pricing/index.html": ["plumbing-prices-greenwood-sc", "plumbing-prices-anderson-sc"],
+    "service-areas/abbeville-sc/index.html": ["emergency-plumber-abbeville-sc", "drain-cleaning-abbeville-sc", "water-heater-repair-abbeville-sc", "sewer-line-repair-abbeville-sc", "plumbing-prices-abbeville-sc"],
+    "pricing/index.html": ["plumbing-prices-abbeville-sc", "plumbing-prices-greenwood-sc", "plumbing-prices-anderson-sc"],
     "service-areas/calhoun-falls-sc/index.html": ["water-quality-calhoun-falls-sc"],
     "services/water-filtration-softener-systems/index.html": ["water-quality-calhoun-falls-sc", "water-quality-anderson-sc", "water-quality-greenwood-sc"],
     "services/index.html": list(MONEY_PAGES.keys()),
@@ -1358,7 +1424,9 @@ def write_pages(build) -> None:
 
 def money_link_section(slugs: list[str]) -> str:
     cards = []
-    for slug in slugs:
+    # A target can be listed twice when two generators add the same page;
+    # show each card once.
+    for slug in dict.fromkeys(slugs):
         p = MONEY_PAGES[slug]
         cards.append(
             f'<a class="nav-card" href="/{slug}/"><h3>{p["h1"]}</h3>'
