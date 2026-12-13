@@ -193,7 +193,12 @@ CASES = [
     ("/site/f4d507af/", "", "/"),
     ("/cart/", "", "/pricing/"),
     ("/checkout/", "", "/pricing/"),
-    ("/shop/", "", "/pricing/"),
+    ("/shop/", "", "/shop/"),
+    ("/shop.html", "", "/shop/"),
+    ("/Shop/", "", "/shop/"),
+    ("/SHOP", "", "/shop/"),
+    ("/Shop.html", "", "/shop/"),
+    ("/shop/legacy-product/", "", "/shop/"),
     ("/", "add-to-cart=1234", "/"),
     ("/pricing/", "add-to-cart=99", "/pricing/"),
     ("/sitemap_index.xml", "", "/sitemap.xml"),
@@ -218,7 +223,7 @@ CASES = [
 ]
 
 NO_REDIRECT = {"/", "/about/", "/services/", "/services/drain-cleaning/",
-               "/service-areas/anderson-sc/", "/sitemap.xml", "/robots.txt",
+               "/service-areas/anderson-sc/", "/shop/", "/sitemap.xml", "/robots.txt",
                "/404.html", "/llms.txt", "/css/style.css"}
 
 
