@@ -62,6 +62,7 @@ NAV_HTML = """\
         <li class="has-dropdown"><a href="/services/"{SERVICES_ACTIVE}>Services ▾</a><div class="dropdown"><a href="/services/24-7-emergency-plumbing/">🚨 Emergency Plumbing</a><a href="/services/drain-cleaning/">🚿 Drain Cleaning</a><a href="/services/water-heater-repair-replacement/">🔥 Water Heater Services</a><a href="/services/tankless-water-heater-installation-repair/">🔥 Tankless Water Heaters</a><a href="/services/leak-detection/">💦 Leak Detection</a><a href="/services/slab-leak-repair/">💦 Slab Leak Repair</a><a href="/services/plumbing-fixture-installation-repair/">🚰 Fixture Install &amp; Repair</a><a href="/services/water-filtration-softener-systems/">💧 Water Filtration &amp; Softeners</a><a href="/services/well-pump-repair/">💧 Well Pump Repair</a><a href="/services/backflow-prevention-testing/">🛡️ Backflow Testing</a><a href="/services/commercial-plumbing/">🏢 Commercial Plumbing</a></div></li>
         <li class="has-dropdown"><a href="/service-areas/"{AREAS_ACTIVE}>Service Areas ▾</a><div class="dropdown"><a href="/service-areas/abbeville-sc/">📍 Abbeville, SC</a><a href="/service-areas/greenwood-sc/">📍 Greenwood, SC</a><a href="/service-areas/anderson-sc/">📍 Anderson, SC</a><a href="/service-areas/laurens-sc/">📍 Laurens, SC</a><a href="/service-areas/mccormick-sc/">📍 McCormick, SC</a><a href="/service-areas/ninety-six-sc/">📍 Ninety Six, SC</a><a href="/service-areas/calhoun-falls-sc/">📍 Calhoun Falls, SC</a><a href="/service-areas/due-west-sc/">📍 Due West, SC</a></div></li>
         <li><a href="/pricing/"{PRICING_ACTIVE}>💰 Pricing</a></li>
+        <li><a href="/shop/"{SHOP_ACTIVE}>Shop</a></li>
         <li><a href="/about/"{ABOUT_ACTIVE}>About</a></li>
         <li><a href="/contact/"{CONTACT_ACTIVE}>Contact</a></li>
       </ul>
@@ -96,6 +97,7 @@ NAV_HTML = """\
   <a href="/service-areas/due-west-sc/">📍 Due West, SC</a>
   <span class="mobile-section-label">More</span>
   <a href="/pricing/">💰 Pricing Calculator</a>
+  <a href="/shop/">🛒 Shop</a>
   <a href="/about/">👤 About</a>
   <a href="/contact/">✉ Contact</a>
   <a href="tel:+18644468911" class="btn btn-green" style="margin-top:8px;justify-content:center">📞 Call (864) 446-8911</a>
@@ -115,7 +117,7 @@ FOOTER_HTML = """\
       </div>
       <div><h4>Services</h4><ul class="footer-links"><li><a href="/services/24-7-emergency-plumbing/">Emergency Plumbing</a></li><li><a href="/services/drain-cleaning/">Drain Cleaning</a></li><li><a href="/services/water-heater-repair-replacement/">Water Heater Services</a></li><li><a href="/services/tankless-water-heater-installation-repair/">Tankless Water Heaters</a></li><li><a href="/services/leak-detection/">Leak Detection</a></li><li><a href="/services/slab-leak-repair/">Slab Leak Repair</a></li><li><a href="/services/plumbing-fixture-installation-repair/">Fixture Install &amp; Repair</a></li><li><a href="/services/water-filtration-softener-systems/">Water Filtration &amp; Softeners</a></li><li><a href="/services/well-pump-repair/">Well Pump Repair</a></li><li><a href="/services/backflow-prevention-testing/">Backflow Testing</a></li><li><a href="/services/commercial-plumbing/">Commercial Plumbing</a></li></ul></div>
       <div><h4>Service Areas</h4><ul class="footer-links"><li><a href="/service-areas/abbeville-sc/">Abbeville, SC</a></li><li><a href="/service-areas/greenwood-sc/">Greenwood, SC</a></li><li><a href="/service-areas/anderson-sc/">Anderson, SC</a></li><li><a href="/service-areas/laurens-sc/">Laurens, SC</a></li><li><a href="/service-areas/mccormick-sc/">McCormick, SC</a></li><li><a href="/service-areas/ninety-six-sc/">Ninety Six, SC</a></li><li><a href="/service-areas/calhoun-falls-sc/">Calhoun Falls, SC</a></li><li><a href="/service-areas/due-west-sc/">Due West, SC</a></li></ul></div>
-      <div><h4>Company</h4><ul class="footer-links"><li><a href="/about/">About Eric Callaway</a></li><li><a href="/pricing/">Pricing Calculator</a></li><li><a href="/financing/">Financing</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+      <div><h4>Company</h4><ul class="footer-links"><li><a href="/about/">About Eric Callaway</a></li><li><a href="/pricing/">Pricing Calculator</a></li><li><a href="/shop/">Shop</a></li><li><a href="/financing/">Financing</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
     </div>
     <div class="footer-bottom">
       <div>© <span id="y">2026</span> Plumbing Paramedic 911, LLC · SC Master Plumber · Licensed &amp; Insured</div>
@@ -124,12 +126,13 @@ FOOTER_HTML = """\
   </div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-<script src="/js/app.js?v=20260923-crm2" defer></script>
+<script src="/js/insights.js?v=20261211-shop1" defer></script>
+<script src="/js/app.js?v=20261211-shop1" defer></script>
 """
 
 
 def nav(active: str | None = None) -> str:
-    flags = {k: '' for k in ['HOME_ACTIVE','SERVICES_ACTIVE','AREAS_ACTIVE','PRICING_ACTIVE','ABOUT_ACTIVE','CONTACT_ACTIVE']}
+    flags = {k: '' for k in ['HOME_ACTIVE','SERVICES_ACTIVE','AREAS_ACTIVE','PRICING_ACTIVE','SHOP_ACTIVE','ABOUT_ACTIVE','CONTACT_ACTIVE']}
     if active:
         key = active.upper() + '_ACTIVE'
         if key in flags:
@@ -202,7 +205,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v=20261211-shop1">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 {jsonld}
@@ -827,6 +830,46 @@ SERVICES = {
     },
 
     "water-filtration-softener-systems": {
+        "extra_section": """  <section class="section" id="waterdrop-products" aria-labelledby="waterdrop-heading">
+    <div class="container">
+      <h2 id="waterdrop-heading">Waterdrop systems and replacement filters</h2>
+      <p style="margin-bottom:20px">As an Amazon Associate, Plumbing Paramedic 911 earns from qualifying purchases. Eric's current recommendations, with live Amazon pricing, are in the equipment shop.</p>
+      <div class="nav-grid">
+        <a class="nav-card" href="/shop/#waterdrop-g3p800">
+          <h3>Waterdrop G3P800</h3>
+          <p>800 GPD under-sink reverse osmosis system.</p>
+          <span class="arrow">See in the shop →</span>
+        </a>
+        <a class="nav-card" href="/shop/#waterdrop-g3p600">
+          <h3>Waterdrop G3P600</h3>
+          <p>600 GPD under-sink reverse osmosis system.</p>
+          <span class="arrow">See in the shop →</span>
+        </a>
+        <a class="nav-card" href="/shop/#waterdrop-g3-n1cf">
+          <h3>G3-N1CF replacement filter</h3>
+          <p>6-month replacement cartridge for compatible Waterdrop G3 systems.</p>
+          <span class="arrow">See in the shop →</span>
+        </a>
+        <a class="nav-card" href="/shop/#waterdrop-g3-n3cb">
+          <h3>G3-N3CB replacement filter</h3>
+          <p>12-month replacement cartridge for compatible Waterdrop G3 systems.</p>
+          <span class="arrow">See in the shop →</span>
+        </a>
+        <a class="nav-card" href="/shop/#waterdrop-g3-combo">
+          <h3>G3 CF + CB filter pack</h3>
+          <p>Two G3-N1CF cartridges and one G3-N3CB cartridge.</p>
+          <span class="arrow">See in the shop →</span>
+        </a>
+        <a class="nav-card" href="/shop/#waterdrop-mnr35">
+          <h3>MNR35 remineralization filter</h3>
+          <p>Inline filter that adds minerals back to water after reverse osmosis. Check fit before ordering.</p>
+          <span class="arrow">See in the shop →</span>
+        </a>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-blue" href="/shop/">Browse the equipment shop →</a></p>
+    </div>
+  </section>
+""",
         "title": "Water Filtration &amp; Softener Systems | Abbeville SC | Plumbing Paramedic 911",
         "description": "Whole-house water filtration and water softener installation in Abbeville, Greenwood, Anderson &amp; Upstate SC. Flat-rate pricing, 2-year warranty. Call (864) 446-8911.",
         "h1": "Water Filtration &amp; Softener Systems",
@@ -950,6 +993,7 @@ SERVICE_PAGE_TPL = """\
     </div>
   </section>
 
+{extra_section}
   <section class="section bg-alt">
     <div class="container" style="max-width:820px">
       <span class="label">Frequently Asked Questions</span>
@@ -1005,6 +1049,7 @@ def render_service_page(slug: str, s: dict) -> str:
         price_range=s["price_range"],
         price_note=s["price_note"],
         faqs_html=faq_html(s["faqs"]),
+        extra_section=s.get("extra_section", ""),
     )
     return h + n + body + FOOTER_HTML + "</body>\n</html>\n"
 
@@ -2846,7 +2891,7 @@ def main():
     write("financing/index.html", render_financing())
     # Legal
     privacy_body = """\
-<p><em>Last updated: May 2026</em></p>
+<p><em>Last updated: December 2026</em></p>
 <p>Plumbing Paramedic 911, LLC ("we," "us," or "our") respects your privacy. This Privacy Policy explains how we collect, use, and protect information when you visit plumbingparamedic911.com or use our plumbing services.</p>
 <h3>Information we collect</h3>
 <ul>
@@ -2854,7 +2899,8 @@ def main():
   <li><strong>Service records</strong> — what work we performed, parts used, dates, and warranty information</li>
   <li><strong>Payment information</strong> — for jobs paid by card or financed, processed by our payment processor</li>
   <li><strong>Site analytics</strong> — through Google Analytics 4: pages viewed, time on site, browser type, approximate location. No personally identifying information is collected in this stream.</li>
-  <li><strong>Cookies</strong> — limited cookies for analytics and form functionality. No advertising cookies.</li>
+  <li><strong>First-party analytics</strong> — PP911 Insights, our own analytics, records pages viewed, clicks on call and contact actions, recommended-equipment links, pricing-calculator use, and campaign parameters such as a utm source. It stores an anonymous visitor id in local storage on this site. It does not use a cookie, and it does not record your name, phone number, email, or street address. If your browser sends Do Not Track or Global Privacy Control, this recording does not run. A city name is saved only when our host already supplies one. We do not look up a precise location.</li>
+  <li><strong>Cookies</strong> — Google Analytics may set its own cookies. PP911 Insights does not use cookies. We do not use advertising cookies.</li>
 </ul>
 <h3>How we use information</h3>
 <ul>
@@ -2870,7 +2916,7 @@ def main():
   <li>We do not send you marketing emails unless you explicitly request them</li>
 </ul>
 <h3>Third parties</h3>
-<p>Google Analytics 4 collects anonymous site usage data. Our payment processor handles card transactions. Both are governed by their own privacy policies.</p>
+<p>Google Analytics 4 collects anonymous site usage data and is governed by Google's privacy policy. PP911 Insights is separate: those events stay in our own database and are not sold. Our payment processor handles card transactions under its own privacy policy.</p>
 <h3>Your rights</h3>
 <p>You may request a copy of any personal information we hold about you, request correction, or request deletion, by emailing <a href="mailto:plumbingparamedic911@gmail.com">plumbingparamedic911@gmail.com</a> or calling (864) 446-8911.</p>
 <h3>Contact</h3>

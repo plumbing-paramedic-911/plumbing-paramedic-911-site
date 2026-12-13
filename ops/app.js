@@ -47,7 +47,10 @@ async function refreshAll(){
   // The estimator builds its own view once the workflow shell has injected the
   // notice bar and mobile nav it reports through.
   estimator ||= window.PP911Estimator?.create(sb);
-  return workspace.refresh();
+  window.PP911InsightsDash?.mount(sb);
+  const pending=[workspace.refresh()];
+  if(window.PP911InsightsDash) pending.push(window.PP911InsightsDash.refresh().catch(()=>{}));
+  return Promise.all(pending);
 }
 async function saveForm(formId,buttonId,modalId,action){
   const form=$(formId),button=$(buttonId);

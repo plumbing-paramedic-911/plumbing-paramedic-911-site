@@ -472,3 +472,15 @@ details summary { cursor:pointer; color:var(--blue); margin-top:8px; }
   .sheet-sign div { flex:1; padding-top:4px; border-top:1px solid #000; }
   .sheet-foot { margin-top:18px; font-size:9.5px; text-align:center; color:#555; }
 }
+
+/* Insights */
+.insights-banner { background:var(--amber-tint); color:#6d4a00; border:1px solid #f0d48a; border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:12px; font-weight:600; }
+.insights-note { color:var(--ink-3); font-size:13px; margin:4px 0 0; }
+.insights-chart { width:100%; height:auto; display:block; }
+.funnel-row, .bar-row { margin:0 0 12px; }
+.bar-meta { display:flex; justify-content:space-between; gap:12px; font-size:14px; margin-bottom:4px; }
+.bar-meta span, .funnel-row .bar-meta span { color:var(--ink-2); font-variant-numeric:tabular-nums; }
+.funnel-track { height:10px; background:#e8eef6; border-radius:99px; overflow:hidden; }
+.funnel-bar { height:100%; background:#0d47a1; border-radius:99px; }
+#insightsRange { flex-wrap:wrap; }
+#insightsRange button[aria-pressed="true"] { background:var(--blue); color:#fff; border-color:var(--blue); }

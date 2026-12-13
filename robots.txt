@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
-# Retired shopping-cart routes are 301-redirected in .htaccess rather than
-# blocked here: a blocked URL can never have its redirect crawled, so it
-# would stay in the index as a dead result.
+# Retired cart, checkout, account, and basket routes are 301-redirected in
+# .htaccess rather than blocked here: a blocked URL can never have its
+# redirect crawled, so it would stay in the index as a dead result.
+# /shop/ is the public equipment storefront and is allowed.
 
 # Core search engines
 User-agent: Googlebot
