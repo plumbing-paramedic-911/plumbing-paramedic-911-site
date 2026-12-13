@@ -94,6 +94,42 @@ jobs:
             sleep $((attempt * 15))
           done
 
+      # Cloudflare serves cached copies of the HTML pages (Cache Rule in the
+      # Cloudflare dashboard) so slow or overloaded shared hosting does not
+      # return 504s to visitors or Googlebot. After every upload, purge that
+      # cache so the live verification below and all visitors see the new
+      # release. Skips with a warning until both secrets are configured.
+      - name: Purge Cloudflare cache
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ZONE_ID}" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ZONE_ID not set; skipping Cloudflare cache purge."
+            exit 0
+          fi
+          zone_id="$(printf '%s' "${CLOUDFLARE_ZONE_ID}" | tr -d '[:space:]')"
+          for attempt in 1 2 3; do
+            response="$(curl --silent --show-error --max-time 30 \
+              --request POST \
+              --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              --header 'Content-Type: application/json' \
+              --data '{"purge_everything":true}' \
+              "https://api.cloudflare.com/client/v4/zones/${zone_id}/purge_cache" || true)"
+            if printf '%s' "${response}" | grep -Eq '"success"[[:space:]]*:[[:space:]]*true'; then
+              echo "Cloudflare cache purged on attempt ${attempt}."
+              # Give Cloudflare's edge a moment before live verification.
+              sleep 10
+              exit 0
+            fi
+            echo "Cloudflare purge attempt ${attempt} failed."
+            printf '%s\n' "${response}" | grep -oE '"message"[[:space:]]*:[[:space:]]*"[^"]*"' || true
+            sleep $((attempt * 10))
+          done
+          echo "::error::Cloudflare cache purge failed after 3 attempts; live site may show the previous release."
+          exit 1
+
       - name: Verify live production
         env:
           BASE_URL: https://plumbingparamedic911.com

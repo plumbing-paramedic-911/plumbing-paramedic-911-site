@@ -124,7 +124,7 @@
     const to=new Date(nowIso||'2026-12-11T05:00:00.000Z');
     const from=new Date(to.getTime()-(Number(days)||30)*86400000);
     const stamp=offset=>new Date(to.getTime()-offset*86400000).toISOString();
-    const events=[], pages=['/','/pricing/','/contact/','/services/drain-cleaning/','/specials/whole-home-repipe/','/financing/','/membership/'];
+    const events=[], pages=['/','/pricing/','/contact/','/services/drain-cleaning/','/specials/whole-home-repipe/','/financing/','/membership/','/shop/'];
     for(let i=0;i<30;i++){
       const id='vis-'+i, offset=[1,5,9][i%3], page=pages[i%pages.length];
       const utm=i%4===0?'google':i%4===1?'facebook':'';
@@ -133,6 +133,8 @@
       if(page.startsWith('/specials')) events.push(base('special_view',{page_kind:'special'}));
       if(page.startsWith('/financing')) events.push(base('financing_view',{page_kind:'financing'}));
       if(page.startsWith('/membership')) events.push(base('membership_view',{page_kind:'membership'}));
+      if(page.startsWith('/shop')) events.push(base('shop_view',{page_kind:'shop'}));
+      if(page.startsWith('/shop')) events.push(base('product_click',{surface:'waterdrop-g3p800', link_kind:'amazon', page_kind:'shop'}));
       if(i<10) events.push(base('calculator_use',{surface:'pricing_calculator'}));
       if(i<6) events.push(base(i%2?'call_click':'form_submit', i%2?{link_kind:'phone'}:{form_id:'contact'}));
       const variant=apiAssign(id);
