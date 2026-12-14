@@ -2899,7 +2899,7 @@ def main():
   <li><strong>Payment information</strong> — for jobs paid by card or financed, processed by our payment processor</li>
   <li><strong>Site analytics</strong> — through Google Analytics 4: pages viewed, time on site, browser type, approximate location. No personally identifying information is collected in this stream.</li>
   <li><strong>First-party analytics</strong> — PP911 Insights, our own analytics, records pages viewed, clicks on call and contact actions, recommended-equipment links, pricing-calculator use, and campaign parameters such as a utm source. It stores an anonymous visitor id in local storage on this site. It does not use a cookie, and it does not record your name, phone number, email, or street address. If your browser sends Do Not Track or Global Privacy Control, this recording does not run. A city name is saved only when our host already supplies one. We do not look up a precise location.</li>
-  <li><strong>Cookies</strong> — Google Analytics may set its own cookies. PP911 Insights does not use cookies. We do not use advertising cookies.</li>
+  <li><strong>Cookies</strong> — Google Analytics and Microsoft Clarity are optional and load only when you allow analytics using the Privacy choices controls. Analytics cookies may then be set. Declining optional analytics does not affect service requests or booking. PP911 Insights does not use cookies and respects Do Not Track and Global Privacy Control. Advertising consent remains disabled.</li>
 </ul>
 <h3>How we use information</h3>
 <ul>
@@ -2915,7 +2915,7 @@ def main():
   <li>We do not send you marketing emails unless you explicitly request them</li>
 </ul>
 <h3>Third parties</h3>
-<p>Google Analytics 4 collects anonymous site usage data and is governed by Google's privacy policy. PP911 Insights is separate: those events stay in our own database and are not sold. Our payment processor handles card transactions under its own privacy policy.</p>
+<p>If you allow optional analytics, Google Analytics 4 measures site usage, and Microsoft Clarity measures interactions such as clicks, scrolling and session playback. These tools are governed by their respective privacy policies. You can change your choice at any time with Privacy choices in the footer. PP911 Insights is separate: those events stay in our own database and are not sold. Our payment processor handles card transactions under its own privacy policy.</p>
 <h3>Your rights</h3>
 <p>You may request a copy of any personal information we hold about you, request correction, or request deletion, by emailing <a href="mailto:plumbingparamedic911@gmail.com">plumbingparamedic911@gmail.com</a> or calling (864) 446-8911.</p>
 <h3>Contact</h3>

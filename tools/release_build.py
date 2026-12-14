@@ -350,6 +350,7 @@ def main() -> None:
     super_site.ensure_metadata()
     super_site.validate_migration()
     inject_insights_tracker()
+    load_module(ROOT / "tools" / "analytics_consent.py", "pp911_analytics_consent").apply(ROOT)
     validate_release()
 
 
