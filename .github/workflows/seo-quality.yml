@@ -44,6 +44,9 @@ jobs:
       - name: Check Operations startup, authentication and estimate math
         run: node --test tools/test_ops.cjs tools/test_ops_workflows.cjs tools/test_estimator.cjs tools/test_published_prices.cjs tools/test_offer_dates.cjs tools/test_local_seo.cjs tools/test_insights.cjs tools/test_shop.cjs
 
+      - name: Check privacy-first analytics consent
+        run: node --test tools/test_analytics_consent.cjs
+
       - name: Check Darla Vapi receptionist configuration
         run: |
           node --check integrations/vapi/create-darla-assistant.mjs
