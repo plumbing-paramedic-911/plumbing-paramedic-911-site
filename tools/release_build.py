@@ -358,6 +358,9 @@ def publish_water_guide(build) -> None:
 <p><strong>On a private well?</strong> If you see orange streaks in the toilet along with white crust on the showerhead, check for more than hardness. Test for iron, manganese and pH. Iron and manganese can foul TAC media and may need separate treatment.</p>
 <p><strong>On city water?</strong> Ask your utility for the hardness level or test at the tap. If chlorine taste is your main concern, ask about carbon filtration. A scale conditioner won’t address that complaint.</p>
 <p><strong>Have a tankless heater?</strong> Check the manufacturer’s water quality limits and maintenance instructions. A conditioner won’t necessarily meet a specified hardness limit. Size equipment for the water you use when multiple fixtures run together.</p>
+<section class="card" style="margin-top:2em"><h2>What we recommend for city water</h2>
+<p>If scale is your main concern and you want to skip the salt tank, our pick is the Kind E-2000. Check your water quality and peak flow against the model’s limits before ordering.</p>
+<a class="btn btn-green" href="/shop/#kind-e2000">See where to buy the Kind E-2000</a></section>
 <section class="card" style="margin-top:2em"><h2>Tell us what you’re seeing</h2>
 <p>Call Plumbing Paramedic 911 in Abbeville, SC. Tell us whether you’re on a well or city water, where the buildup shows up and what you’ve tried. Have a water test handy? We can talk through the numbers with you.</p>
 <a class="btn btn-green" href="tel:+18644468911">Call (864) 446-8911</a>
