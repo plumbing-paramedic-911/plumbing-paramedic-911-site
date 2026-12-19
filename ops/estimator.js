@@ -143,12 +143,37 @@ function priceFor(line,opts){
   return line.memOt==null?round2(stdOt*(1-MEMBER_RATE)):round2(num(line.memOt));
 }
 const lineTotal=(line,opts)=>round2(num(line.qty)*priceFor(line,opts));
+const OPTION_LEVELS=['standard','good','better','best','addon'];
+function normalizeOption(value){return OPTION_LEVELS.includes(value)?value:'standard';}
+function linesForOption(lines, option){
+  const chosen=normalizeOption(option);
+  return (lines||[]).filter(line=>{
+    const level=normalizeOption(line.option_level||line.optionLevel);
+    if(level==='standard'||level==='addon')return true;
+    if(chosen==='standard')return false;
+    return level===chosen;
+  });
+}
+function optionTotals(est, option){
+  return totals({...est, lines:linesForOption(est.lines, option||est.optionLevel||est.option_level||'standard')});
+}
+function estimateItemsPayload(est){
+  const opts={member:!!est.member,afterHours:!!est.afterHours};
+  return (est.lines||[]).map(line=>({
+    description:line.name, quantity:num(line.qty)||1, unit_price:priceFor(line,opts),
+    line_total:lineTotal(line,opts), option_level:normalizeOption(line.option_level||line.optionLevel),
+    taxable:line.taxable!==false, sku:line.code||line.sku||'', unit:line.unit||'each',
+    kind:line.kind==='fee'?'fee':(line.source==='calculator'||String(line.code||'').startsWith('CALC-')?'calculator':(line.code?'service':'custom')),
+    price_book_item_id:line.priceBookId||line.price_book_item_id||null
+  }));
+}
 
 /* Total an estimate. Every figure the printed sheet shows is derived here, so
    the arithmetic a customer can check on paper is the arithmetic on screen:
    standard subtotal + after-hours adjustment - plan savings = charged subtotal. */
 function totals(est){
   const opts={member:!!est.member,afterHours:!!est.afterHours};
+  est={...est, lines:est.lines||[]};
   const normal={member:false,afterHours:false};
   const sameHours={member:false,afterHours:opts.afterHours};
   let listSubtotal=0,afterHoursAdjustment=0,planSavings=0,subtotal=0,taxableBase=0;
@@ -255,6 +280,7 @@ function sheetHTML(est,t){
     ${row('Estimated total',money(t.total),'grand')}
     ${t.deposit>0?row(`Deposit to schedule (${t.depositPercent}%)`,money(t.deposit)):''}
   </div>
+  ${est.optionLevel&&est.optionLevel!=='standard'?`<div class="sheet-notes"><strong>Selected option — </strong>${esc(est.optionLevel)}</div>`:''}
   ${est.notes?`<div class="sheet-notes"><strong>Notes</strong><div>${esc(est.notes)}</div></div>`:''}
   <div class="sheet-terms"><strong>Terms — </strong>${esc(terms(est))}</div>
   <div class="sheet-sign"><div>Customer signature</div><div>Date</div></div>
@@ -271,13 +297,19 @@ function create(sb){
 
   const est={customerName:'',customerPhone:'',customerAddress:'',customerCity:'',customerPostal:'',
     title:'',member:false,afterHours:false,lines:[],manualDiscount:0,taxRate:0,depositPercent:0,
-    validDays:30,notes:'',number:estimateNumber(),issuedOn:Date.now()};
+    validDays:30,notes:'',number:estimateNumber(),issuedOn:Date.now(),
+    customerId:'',propertyId:'',workOrderId:'',optionLevel:'standard',savedId:null};
   let prices=null,pricesError='',loading=false,nextId=1;
+  let customers=[],properties=[],jobs=[],saved=[],savedError='';
 
   view.insertAdjacentHTML('beforeend',`
     <div class="panel">
       <div class="panel-head"><h3>Customer and pricing basis</h3></div>
       <div class="grid2 form-grid">
+        <label>Saved customer<select data-est-field="customerId"><option value="">Choose a customer to save</option></select></label>
+        <label>Property<select data-est-field="propertyId"><option value="">Choose a property</option></select></label>
+        <label>Work order<select data-est-field="workOrderId"><option value="">Optional work order</option></select></label>
+        <label>Presented option<select data-est-field="optionLevel"><option value="standard">Standard</option><option value="good">Good</option><option value="better">Better</option><option value="best">Best</option></select></label>
         <label>Customer name<input data-est-field="customerName" autocomplete="off"></label>
         <label>Phone<input data-est-field="customerPhone" type="tel" autocomplete="off"></label>
         <label>Service address<input data-est-field="customerAddress" autocomplete="off"></label>
@@ -362,9 +394,18 @@ function create(sb){
       <div id="estimatorLines"></div>
       <div id="estimatorTotals"></div>
       <label>Notes for the customer<textarea data-est-field="notes" rows="3" placeholder="Anything the customer should read before approving the work."></textarea></label>
+      <div class="row gap top-space">
+        <button type="button" class="btn primary" data-est="save">Save estimate</button>
+        <button type="button" class="btn secondary" data-est="approve">Record approval</button>
+        <button type="button" class="btn secondary" data-est="convert">Convert approved estimate to invoice</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Saved estimates</h3></div>
+      <div id="estimatorSaved"><p class="muted">Saved estimates load with this tab.</p></div>
     </div>`);
 
-  const pricesHost=$('#estimatorPrices'),linesHost=$('#estimatorLines'),totalsHost=$('#estimatorTotals');
+  const pricesHost=$('#estimatorPrices'),linesHost=$('#estimatorLines'),totalsHost=$('#estimatorTotals'),savedHost=$('#estimatorSaved');
   const field=name=>view.querySelector(`[data-est-field="${name}"]`);
   const notice=(text,error=false)=>{const n=document.querySelector('#opsNotice');if(n){n.textContent=text;n.className='msg'+(error?' error':'');}};
 
@@ -374,7 +415,7 @@ function create(sb){
   }
 
   function readFields(){
-    for(const name of ['customerName','customerPhone','customerAddress','customerCity','customerPostal','title','notes']){
+    for(const name of ['customerName','customerPhone','customerAddress','customerCity','customerPostal','title','notes','customerId','propertyId','workOrderId','optionLevel']){
       const el=field(name);if(el)est[name]=el.value;
     }
     for(const name of ['manualDiscount','taxRate','depositPercent','validDays']){
@@ -423,7 +464,7 @@ function create(sb){
     linesHost.innerHTML=`<div class="table-wrap"><table class="data-table"><thead><tr>
       <th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Rate</th><th scope="col">Amount</th><th scope="col">Taxable</th><th scope="col">Remove</th>
       </tr></thead><tbody>${est.lines.map(l=>`<tr data-line="${l.id}">
-        <td data-label="Description">${esc(l.name)}${l.code?`<div class="sheet-code">${esc(l.code)}</div>`:''}${l.kind==='fee'?'<div class="sheet-code">Flat fee — no plan discount</div>':''}</td>
+        <td data-label="Description">${esc(l.name)}${l.code?`<div class="sheet-code">${esc(l.code)}</div>`:''}${l.kind==='fee'?'<div class="sheet-code">Flat fee — no plan discount</div>':''}<div class="sheet-code">${esc(normalizeOption(l.option_level))}</div></td>
         <td data-label="Qty"><input class="qty" type="number" min="0" max="999" step="0.5" value="${esc(num(l.qty))}" data-est-qty="${l.id}" aria-label="Quantity for ${esc(l.name)}"></td>
         <td data-label="Rate">${money(priceFor(l,opts))}</td>
         <td data-label="Amount" data-amount="${l.id}">${money(lineTotal(l,opts))}</td>
@@ -434,7 +475,9 @@ function create(sb){
   }
 
   function renderTotals(){
-    const t=totals(est);
+    const t=optionTotals(est, est.optionLevel);
+    const tiers=est.lines.some(l=>['good','better','best'].includes(normalizeOption(l.option_level)))
+      ?['good','better','best'].map(level=>[level, optionTotals(est, level)]):[];
     const row=(label,value,cls='')=>`<div class="${cls}"><span>${esc(label)}</span><span>${esc(value)}</span></div>`;
     totalsHost.innerHTML=`<div class="est-totals">
       ${row('Subtotal at standard pricing',money(t.listSubtotal))}
@@ -444,7 +487,7 @@ function create(sb){
       ${t.tax>0?row(`Sales tax (${t.taxRate}%)`,money(t.tax)):''}
       ${row('Estimated total',money(t.total),'grand')}
       ${t.deposit>0?row(`Deposit to schedule (${t.depositPercent}%)`,money(t.deposit)):''}
-    </div>`;
+    </div>${tiers.length?`<div class="est-totals">${tiers.map(([level,row])=>row.total?`<div><span>${esc(level)} option</span><span>${money(row.total)}</span></div>`:'').join('')}</div>`:''}`;
   }
 
   async function loadPrices(){
@@ -465,18 +508,125 @@ function create(sb){
     est.number=estimateNumber();est.issuedOn=Date.now();
     let sheet=document.querySelector('#estimateSheet');
     if(!sheet){sheet=document.createElement('div');sheet.id='estimateSheet';sheet.className='print-sheet';document.body.append(sheet);}
-    sheet.innerHTML=sheetHTML(est);
+    sheet.innerHTML=sheetHTML({...est, lines:linesForOption(est.lines, est.optionLevel)}, optionTotals(est, est.optionLevel));
     const previous=document.title;
     document.title=`${est.number}-${est.customerName.trim().replace(/[^\w]+/g,'-')}`;
     window.print();
     setTimeout(()=>{document.title=previous;},800);
     renderLines();
-    notice(`Estimate ${est.number} sent to the print dialog. Choose "Save as PDF" to keep a copy. Nothing was saved to the database.`);
+    notice(`Estimate ${est.number} sent to the print dialog. Choose "Save as PDF" to keep a copy.`);
+  }
+
+  function fillSelect(name, choices, value){
+    const el=field(name); if(!el)return;
+    el.innerHTML=choices.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');
+    el.value=value||'';
+  }
+  function syncCustomerFields(){
+    const customer=customers.find(c=>c.id===est.customerId);
+    if(customer){
+      est.customerName=`${customer.first_name||''} ${customer.last_name||''}`.trim();
+      est.customerPhone=customer.phone||'';
+      field('customerName').value=est.customerName;
+      field('customerPhone').value=est.customerPhone;
+    }
+    const property=properties.find(p=>p.id===est.propertyId);
+    if(property){
+      est.customerAddress=property.address_line1||'';
+      est.customerCity=property.city||'';
+      est.customerPostal=property.postal_code||'';
+      field('customerAddress').value=est.customerAddress;
+      field('customerCity').value=est.customerCity;
+      field('customerPostal').value=est.customerPostal;
+    }
+  }
+  function renderLinks(){
+    fillSelect('customerId', [['','Choose a customer to save'],...customers.map(c=>[c.id,`${c.first_name||''} ${c.last_name||''}`.trim()||c.phone])], est.customerId);
+    fillSelect('propertyId', [['','Choose a property'],...properties.filter(p=>!est.customerId||p.customer_id===est.customerId).map(p=>[p.id,`${p.address_line1}, ${p.city}`])], est.propertyId);
+    fillSelect('workOrderId', [['','Optional work order'],...jobs.filter(j=>!est.customerId||j.customer_id===est.customerId).map(j=>[j.id,`Job #${j.work_order_number}`])], est.workOrderId);
+    if(field('optionLevel')) field('optionLevel').value=est.optionLevel||'standard';
+  }
+  function renderSaved(){
+    if(!savedHost)return;
+    if(savedError){savedHost.innerHTML=`<div class="msg error">${esc(savedError)}</div>`;return;}
+    if(!saved.length){savedHost.innerHTML='<p class="empty">No saved estimates yet.</p>';return;}
+    savedHost.innerHTML=`<div class="table-wrap"><table class="data-table"><thead><tr><th>Estimate</th><th>Customer</th><th>Status</th><th>Option</th><th>Total</th><th>Actions</th></tr></thead><tbody>${saved.map(row=>{
+      const customer=customers.find(c=>c.id===row.customer_id);
+      const name=customer?`${customer.first_name||''} ${customer.last_name||''}`.trim():'Customer';
+      return `<tr><td data-label="Estimate">${esc(row.estimate_number||row.id.slice(0,8))}<div class="sheet-code">${esc(row.title||'Estimate')}</div></td><td data-label="Customer">${esc(name)}</td><td data-label="Status">${esc(row.status)}</td><td data-label="Option">${esc(row.approved_option_level||row.option_level||'standard')}</td><td data-label="Total">${money(row.total)}</td><td data-label="Actions"><button type="button" class="btn secondary compact" data-est="open-saved" data-id="${esc(row.id)}">Open</button></td></tr>`;
+    }).join('')}</tbody></table></div>`;
+  }
+  async function loadLinks(){
+    try{
+      const [c,p,j,e]=await Promise.all([
+        sb.from('customers').select('id,first_name,last_name,phone,email,active').order('id'),
+        sb.from('properties').select('id,customer_id,address_line1,city,postal_code').order('id'),
+        sb.from('work_orders').select('id,work_order_number,customer_id,property_id,status').order('id'),
+        sb.from('estimates').select('*').order('created_at',{ascending:false})
+      ]);
+      if(c.error)throw c.error; if(p.error)throw p.error; if(j.error)throw j.error; if(e.error)throw e.error;
+      customers=(c.data||[]).filter(x=>x.active!==false);
+      properties=p.data||[]; jobs=j.data||[]; saved=e.data||[]; savedError='';
+      renderLinks(); renderSaved();
+    }catch(err){savedError=err.message||'Saved estimates could not load. Apply docs/ops-field-service.sql if this is a new column.'; renderSaved();}
+  }
+  async function saveEstimate(){
+    readFields(); serviceCallLine();
+    if(!est.customerId)throw new Error('Choose a saved customer before writing the estimate to the database.');
+    if(!est.lines.length)throw new Error('Add at least one line item before saving an estimate.');
+    const t=optionTotals(est, est.optionLevel);
+    const {data,error}=await sb.rpc('ops_save_estimate',{
+      p_estimate_id:est.savedId, p_customer_id:est.customerId, p_property_id:est.propertyId||null,
+      p_work_order_id:est.workOrderId||null, p_title:est.title, p_option_level:est.optionLevel||'standard',
+      p_member:est.member, p_after_hours:est.afterHours, p_tax_rate:est.taxRate, p_manual_discount:t.manualDiscount,
+      p_deposit_percent:est.depositPercent, p_notes:est.notes, p_subtotal:t.subtotal, p_tax:t.tax, p_total:t.total,
+      p_items:estimateItemsPayload({...est, lines:est.lines})
+    });
+    if(error)throw error;
+    est.savedId=data; await loadLinks();
+    notice('Estimate saved to the customer record.');
+  }
+  async function approveEstimate(){
+    if(!est.savedId)throw new Error('Save the estimate before recording approval.');
+    const t=optionTotals(est, est.optionLevel);
+    const {error}=await sb.rpc('ops_approve_estimate',{
+      p_estimate_id:est.savedId, p_option_level:est.optionLevel||'standard', p_signature_path:null,
+      p_subtotal:t.subtotal, p_tax:t.tax, p_total:t.total
+    });
+    if(error)throw error;
+    await loadLinks();
+    notice(`Estimate approved as ${est.optionLevel||'standard'}.`);
+  }
+  async function convertEstimate(){
+    if(!est.savedId)throw new Error('Save and approve the estimate before converting it.');
+    const {error}=await sb.rpc('ops_convert_estimate_to_invoice',{p_estimate_id:est.savedId, p_due:null});
+    if(error)throw error;
+    notice('Approved estimate converted to an itemized invoice.');
+  }
+  async function openSaved(id){
+    const row=saved.find(x=>x.id===id); if(!row)throw new Error('Estimate not found.');
+    const {data,error}=await sb.from('estimate_items').select('*').eq('estimate_id',id).order('sort_order');
+    if(error)throw error;
+    est.savedId=row.id; est.customerId=row.customer_id||''; est.propertyId=row.property_id||'';
+    est.workOrderId=row.work_order_id||''; est.optionLevel=row.approved_option_level||row.option_level||'standard';
+    est.title=row.title||''; est.notes=row.notes||row.customer_notes||''; est.member=!!row.member;
+    est.afterHours=!!row.after_hours; est.taxRate=num(row.tax_rate); est.manualDiscount=num(row.manual_discount);
+    est.depositPercent=num(row.deposit_percent); est.number=row.estimate_number||est.number;
+    est.lines=(data||[]).map(item=>({id:nextId++, name:item.description, qty:num(item.quantity), std:num(item.unit_price),
+      code:item.sku||'', taxable:item.taxable!==false, option_level:normalizeOption(item.option_level),
+      kind:item.kind||'service', priceBookId:item.price_book_item_id}));
+    field('title').value=est.title; field('notes').value=est.notes; field('member').checked=est.member;
+    field('afterHours').checked=est.afterHours; field('taxRate').value=String(est.taxRate);
+    field('manualDiscount').value=String(est.manualDiscount); field('depositPercent').value=String(est.depositPercent);
+    syncCustomerFields(); renderLinks(); renderLines();
+    notice('Saved estimate loaded.');
   }
 
   function reset(){
     est.lines=[];est.notes='';est.member=false;est.afterHours=false;
     for(const name of ['customerName','customerPhone','customerAddress','customerCity','customerPostal','title','notes'])field(name).value='';
+    est.customerId='';est.propertyId='';est.workOrderId='';est.optionLevel='standard';est.savedId=null;
+    renderLinks();
     field('member').checked=false;field('afterHours').checked=false;field('serviceCall').value='';
     field('manualDiscount').value='0';field('taxRate').value='0';field('depositPercent').value='0';field('validDays').value='30';
     readFields();renderLines();notice('Estimate cleared.');
@@ -487,7 +637,8 @@ function create(sb){
     if(!name)return;
     const price=Number(prompt('Price for one unit ($)','0'));
     if(!Number.isFinite(price)||price<0)throw new Error('Enter a price of zero or more for the custom line.');
-    addLine({name,std:round2(price),code:'',unit:'each'});
+    const option=normalizeOption((prompt('Option level: standard, good, better, best, or addon','standard')||'standard').toLowerCase());
+    addLine({name,std:round2(price),code:'',unit:'each',option_level:option});
   }
 
   const calculators={
@@ -532,13 +683,18 @@ function create(sb){
       if(action==='print')print();
       else if(action==='reset')reset();
       else if(action==='custom')custom();
+      else if(action==='save')await saveEstimate();
+      else if(action==='approve')await approveEstimate();
+      else if(action==='convert')await convertEstimate();
+      else if(action==='open-saved')await openSaved(button.dataset.id);
       else if(action==='reload-prices'){prices=null;await loadPrices();}
       else if(action==='remove'){est.lines=est.lines.filter(l=>String(l.id)!==button.dataset.id);renderLines();}
       else if(action==='add-price'){
         const item=(prices||[]).find(p=>String(p.id)===button.dataset.sku);
         if(!item)throw new Error('That service is no longer in the loaded price book. Refresh and try again.');
-        addLine({code:item.sku||'',name:item.service_name,std:item.standard_price,mem:item.member_price,
-          stdOt:item.standard_ot_price,memOt:item.member_ot_price,taxable:item.taxable!==false});
+            addLine({code:item.sku||'',name:item.service_name,std:item.standard_price,mem:item.member_price,
+          stdOt:item.standard_ot_price,memOt:item.member_ot_price,taxable:item.taxable!==false,
+          option_level:normalizeOption(item.option_level),priceBookId:item.id});
       }
     }catch(err){notice(err.message||'That action could not be completed.',true);}
     finally{button.disabled=false;}
@@ -576,21 +732,31 @@ function create(sb){
     }
     if(t.name==='material'&&t.form&&t.form.dataset.estCalc==='pipe')return syncDiameters(t.form);
     if(t.dataset.estField==='serviceCall'){readFields();serviceCallLine();return renderLines();}
+    if(t.dataset.estField==='customerId'||t.dataset.estField==='propertyId'||t.dataset.estField==='workOrderId'){
+      readFields();
+      if(t.dataset.estField==='workOrderId'){
+        const job=jobs.find(j=>j.id===est.workOrderId);
+        if(job){est.customerId=job.customer_id;est.propertyId=job.property_id||est.propertyId;}
+      }
+      if(t.dataset.estField==='customerId'){est.propertyId='';est.workOrderId='';}
+      syncCustomerFields(); renderLinks(); renderLines(); return;
+    }
     if(t.dataset.estField&&t.dataset.estField!=='notes'){readFields();renderLines();}
   });
 
-  document.querySelectorAll('#tabs button, #mobileView').forEach(el=>el.addEventListener('change',()=>{if(el.value==='estimator')loadPrices();}));
-  document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='estimator')loadPrices();}));
+  document.querySelectorAll('#tabs button, #mobileView').forEach(el=>el.addEventListener('change',()=>{if(el.value==='estimator'){loadPrices();loadLinks();}}));
+  document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='estimator'){loadPrices();loadLinks();}}));
 
   syncDiameters(view.querySelector('[data-est-calc="pipe"]'));
   for(const key of Object.keys(calculators)){
     try{runCalculator(view.querySelector(`[data-est-calc="${key}"]`),false);}catch(e){/* defaults are valid; a bad default is not worth a notice */}
   }
   renderLines();
-  return {loadPrices,print,state:est};
+  return {loadPrices,loadLinks,print,state:est};
 }
 
 const api={create,sheetHTML,totals,priceFor,lineTotal,pipeSizes,estimatePipeRun,estimateTrench,sizeWaterHeater,estimateRepipe,
-  estimateNumber,terms,round2,money,esc,MEMBER_RATE,OT_FACTOR,MEMBER_PLAN,SERVICE_CALLS,PIPE_RATES,DIFFICULTY,BUSINESS};
+  estimateNumber,terms,round2,money,esc,MEMBER_RATE,OT_FACTOR,MEMBER_PLAN,SERVICE_CALLS,PIPE_RATES,DIFFICULTY,BUSINESS,
+  OPTION_LEVELS,normalizeOption,linesForOption,optionTotals,estimateItemsPayload};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PP911Estimator=api;
 })(typeof window==='undefined'?globalThis:window);
