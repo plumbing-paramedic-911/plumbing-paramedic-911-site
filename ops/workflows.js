@@ -233,12 +233,20 @@ function create(sb){
       <h3>Estimates</h3>${estimates.map(e=>`<p>${esc(e.estimate_number||e.id.slice(0,8))} · ${esc(e.status)} · ${money(e.total)}</p>`).join('')||'<p class="muted">No estimates.</p>'}
       <h3>Invoices</h3>${invoices.map(i=>`<p>#${esc(i.invoice_number)} · ${esc(i.status)} · ${money(i.total)}</p>`).join('')||'<p class="muted">No invoices.</p>'}`;
   }
+  const pendingSigns={};
   function captureFieldDrafts(){
-    const notes={}, signs={};
+    const notes={}, signs={...pendingSigns};
     if(!document.querySelectorAll)return {notes,signs};
-    document.querySelectorAll('[data-job-notes]').forEach(el=>{notes[el.dataset.jobNotes]=el.value;});
+    document.querySelectorAll('[data-job-notes]').forEach(el=>{
+      if(el.value!==el.defaultValue)notes[el.dataset.jobNotes]=el.value;
+    });
     document.querySelectorAll('canvas[data-sign]').forEach(canvas=>{
-      try{if(root.PP911FieldKit&&!root.PP911FieldKit.signatureBlank(canvas))signs[canvas.dataset.sign]=canvas.toDataURL('image/png');}catch(e){}
+      try{
+        if(root.PP911FieldKit&&!root.PP911FieldKit.signatureBlank(canvas)){
+          signs[canvas.dataset.sign]=canvas.toDataURL('image/png');
+          pendingSigns[canvas.dataset.sign]=signs[canvas.dataset.sign];
+        }
+      }catch(e){}
     });
     return {notes,signs};
   }
@@ -247,7 +255,10 @@ function create(sb){
     document.querySelectorAll('[data-job-notes]').forEach(el=>{if(drafts.notes[el.dataset.jobNotes]!=null)el.value=drafts.notes[el.dataset.jobNotes];});
     document.querySelectorAll('canvas[data-sign]').forEach(canvas=>{
       const src=drafts.signs[canvas.dataset.sign]; if(!src)return;
-      const img=new Image(); img.onload=()=>{canvas.getContext('2d').drawImage(img,0,0);}; img.src=src;
+      pendingSigns[canvas.dataset.sign]=src;
+      const img=new Image();
+      img.onload=()=>{if(canvas.isConnected)canvas.getContext('2d').drawImage(img,0,0);};
+      img.src=src;
     });
   }
   function renderField(){
@@ -313,7 +324,7 @@ function create(sb){
     $('#workflowFields textarea').required=true;
   }
   function invoiceLineEditor(items){
-    const rows=(items&&items.length?items:[{description:'',quantity:1,unit_price:0}]).map((line,i)=>`<div class="grid2 form-grid invoice-line"><label>Description<input name="desc_${i}" value="${esc(line.description||'')}" required></label><label>Qty<input name="qty_${i}" type="number" min="0.01" step="0.01" value="${esc(line.quantity||1)}" required></label><label>Rate<input name="rate_${i}" type="number" min="0" step="0.01" value="${esc(line.unit_price||0)}" required></label></div>`).join('');
+    const rows=(items&&items.length?items:[{description:'',quantity:1,unit_price:0}]).map((line,i)=>`<div class="grid2 form-grid invoice-line"><label>Description<input name="desc_${i}" value="${esc(line.description||'')}" required></label><label>Qty<input name="qty_${i}" type="number" min="0.01" step="0.01" value="${esc(line.quantity||1)}" required></label><label>Rate<input name="rate_${i}" type="number" step="0.01" value="${esc(line.unit_price||0)}" required></label></div>`).join('');
     return rows+'<p class="muted">Add more lines after saving if needed. Totals come from these lines plus tax.</p>';
   }
   function collectInvoiceItems(f){
@@ -352,7 +363,7 @@ function create(sb){
       const startLocal=root.PP911Schedule?(()=>{const p=root.PP911Schedule.parts(a.scheduled_start);return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;})():'';
       const minutes=a.scheduled_end?Math.max(15,Math.round((new Date(a.scheduled_end)-new Date(a.scheduled_start))/60000)):60;
       open('Reschedule appointment',input('start','Appointment start (Eastern)',startLocal,'datetime-local','required')+input('minutes','Duration in minutes',minutes,'number','required min="15" max="480" step="15"')+select('staff','Assigned staff',staffOptions(),a.assigned_to||''),async f=>{
-        const start=easternISO(f.start); if(!start)throw new Error('That Eastern time does not exist or is ambiguous because of daylight saving time. Choose another time.');
+        const start=f.start===startLocal?a.scheduled_start:easternISO(f.start); if(!start)throw new Error('That Eastern time does not exist or is ambiguous because of daylight saving time. Choose another time.');
         await rpc('ops_reschedule_appointment',{p_appointment_id:id,p_start:start,p_minutes:Number(f.minutes),p_staff_id:f.staff||null});
         return 'Appointment rescheduled.';
       },'Reschedule');
@@ -370,7 +381,7 @@ function create(sb){
       $('#workflowFields textarea').required=false; return;
     }
     if(action==='invoice-new'||action==='invoice-edit'){
-      requireData(['customers','jobs','invoiceItems']);
+      requireData(action==='invoice-edit'?['customers','jobs','invoiceItems']:['customers','jobs']);
       const inv=action==='invoice-edit'?state.invoices.find(i=>i.id===id):null;
       const items=inv?invoiceItems(inv.id):[{description:'Service',quantity:1,unit_price:0}];
       open(inv?'Edit invoice #'+inv.invoice_number:'New itemized invoice',
@@ -386,10 +397,12 @@ function create(sb){
     if(action==='dispatch-ack'){await rpc('ops_update_dispatch',{p_ticket_id:id,p_status:'accepted',p_responder_id:null,p_notes:null,p_clear_responder:false});await refresh();info('Dispatch ticket acknowledged.');return;}
     if(action==='dispatch-assign'||action==='dispatch-update'){
       const ticket=state.dispatch.find(d=>d.id===id);
-      const responders=[['','Unassigned'],...(state.responders||[]).filter(r=>r.active).map(r=>[r.id,r.name])];
+      if(errors.responders)throw new Error('Responders could not load. Refresh before changing a dispatch assignment.');
+      const current=ticket.current_responder_id||'';
+      const responders=[['','Unassigned'],...(state.responders||[]).filter(r=>r.active||r.id===current).map(r=>[r.id,r.active?r.name:`${r.name} (inactive)`])];
       open(action==='dispatch-assign'?'Assign dispatch responder':'Update dispatch ticket',
-        select('status','Status',['new','dispatching','waiting_for_ack','accepted','dispatched','completed','cancelled','failed'].map(v=>[v,v]),ticket.status)+select('responder','Responder',responders,ticket.current_responder_id||'')+textarea('notes','Dispatch notes',ticket.access_notes||''),
-        async f=>{await rpc('ops_update_dispatch',{p_ticket_id:id,p_status:f.status,p_responder_id:f.responder||null,p_notes:f.notes,p_clear_responder:!f.responder});return 'Dispatch ticket updated.';});
+        select('status','Status',['new','dispatching','waiting_for_ack','accepted','dispatched','completed','cancelled','failed'].map(v=>[v,v]),ticket.status)+select('responder','Responder',responders,current)+textarea('notes','Dispatch notes',ticket.access_notes||''),
+        async f=>{await rpc('ops_update_dispatch',{p_ticket_id:id,p_status:f.status,p_responder_id:f.responder||null,p_notes:f.notes,p_clear_responder:!f.responder&&!!current});return 'Dispatch ticket updated.';});
       $('#workflowFields textarea').required=false; return;
     }
     if(action==='responder-new'||action==='responder-edit'){
@@ -419,16 +432,20 @@ function create(sb){
       await rpc('ops_save_job_notes',{p_job_id:id,p_diagnosis:notes?notes.value:job.diagnosis,p_work:job.work_performed});
       await refresh(); info('Job notes saved.'); return;
     }
-    if(action==='sign-clear'){const canvas=document.querySelector(`canvas[data-sign="${id}"]`); if(canvas)canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height); return;}
+    if(action==='sign-clear'){const canvas=document.querySelector(`canvas[data-sign="${id}"]`); if(canvas)canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height); delete pendingSigns[id]; return;}
     if(action==='sign-save'){
       const canvas=document.querySelector(`canvas[data-sign="${id}"]`);
       if(!canvas)throw new Error('Signature pad is not ready.');
+      if(root.PP911FieldKit&&root.PP911FieldKit.signatureBlank(canvas)&&pendingSigns[id]){
+        await new Promise((resolve,reject)=>{const img=new Image(); img.onload=()=>{canvas.getContext('2d').drawImage(img,0,0); resolve();}; img.onerror=reject; img.src=pendingSigns[id];});
+      }
       if(root.PP911FieldKit&&root.PP911FieldKit.signatureBlank(canvas))throw new Error('Ask the customer to sign before saving.');
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
       const path=`${id}/signature-${Date.now()}.png`;
       const {error}=await sb.storage.from('job-files').upload(path, blob, {contentType:'image/png', upsert:true});
       if(error)throw error;
       await rpc('ops_save_job_signature',{p_job_id:id,p_path:path});
+      delete pendingSigns[id];
       await refresh(); info('Customer signature saved.'); return;
     }
     if(action==='retry'){delete state[id];await refresh();return;}
@@ -485,7 +502,7 @@ function create(sb){
   document.body.addEventListener('click',e=>{
     if(e.target.id!=='addInvoiceLine')return;
     const fields=$('#workflowFields'); const count=fields.querySelectorAll('.invoice-line').length;
-    fields.insertAdjacentHTML('beforeend',`<div class="grid2 form-grid invoice-line"><label>Description<input name="desc_${count}" required></label><label>Qty<input name="qty_${count}" type="number" min="0.01" step="0.01" value="1" required></label><label>Rate<input name="rate_${count}" type="number" min="0" step="0.01" value="0" required></label></div>`);
+    fields.insertAdjacentHTML('beforeend',`<div class="grid2 form-grid invoice-line"><label>Description<input name="desc_${count}" required></label><label>Qty<input name="qty_${count}" type="number" min="0.01" step="0.01" value="1" required></label><label>Rate<input name="rate_${count}" type="number" step="0.01" value="0" required></label></div>`);
   });
   setInterval(()=>{if(!document.hidden&&!document.querySelector('dialog[open]')&&!$('#appView').classList.contains('hidden'))refresh();},60000);
   return {refresh,info};

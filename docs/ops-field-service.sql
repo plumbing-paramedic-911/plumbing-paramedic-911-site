@@ -400,8 +400,9 @@ begin
   if est.work_order_id is not null then
     select id into v_invoice_id from public.invoices where work_order_id=est.work_order_id and status<>'void' order by created_at limit 1;
     if v_invoice_id is not null then
-      if (select status from public.invoices where id=v_invoice_id) <> 'draft' then
-        return v_invoice_id;
+      if (select status from public.invoices where id=v_invoice_id) <> 'draft'
+         or (select estimate_id from public.invoices where id=v_invoice_id) is not null then
+        raise exception 'This job already has an invoice. Open that invoice instead of converting again';
       end if;
       delete from public.invoice_items where public.invoice_items.invoice_id=v_invoice_id;
       update public.invoices set estimate_id=est.id, title=coalesce(nullif(trim(est.title),''), title),
@@ -522,7 +523,7 @@ begin
       v_invoice_id,
       trim(item->>'description'),
       greatest(coalesce((item->>'quantity')::numeric,1), 0.01),
-      greatest(coalesce((item->>'unit_price')::numeric,0), 0),
+      coalesce((item->>'unit_price')::numeric,0),
       round(coalesce((item->>'line_total')::numeric, coalesce((item->>'quantity')::numeric,1)*coalesce((item->>'unit_price')::numeric,0)),2),
       idx,
       coalesce((item->>'taxable')::boolean, true),
