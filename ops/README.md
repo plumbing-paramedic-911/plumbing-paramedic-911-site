@@ -13,6 +13,8 @@ Private, installable owner dashboard for Plumbing Paramedic 911.
 - Flat-rate price book
 - Estimates and field calculators
 - Invoices
+- Technician field jobs
+- Staff management
 - Insights (first-party website analytics, funnel, repeat customers, experiments)
 
 ## Backend
@@ -38,13 +40,27 @@ The Dashboard shows urgent and emergency leads awaiting acknowledgment. On-scree
 
 Booking an active lead atomically links/reuses its customer and property, creates an appointment and job, and marks the lead booked. Repeated submissions return the existing booking. Assigned staff overlap is checked during booking. Eastern-time conversion rejects ambiguous or nonexistent daylight-saving times. Booking safely replaces an `Unknown Caller` customer name when the linked lead supplies a known name. Existing named customers are preserved.
 
-Jobs support technician, status, diagnosis and work notes. Technician changes also update the linked appointment and check for scheduling conflicts. Appointment statuses remain separately editable. Draft invoices are created from jobs with validated subtotal and tax; repeats return the existing non-void invoice. This release does not send invoices or collect payments.
+Jobs support technician, status, diagnosis and work notes. Technician changes also update the linked appointment and check for scheduling conflicts. Appointment statuses remain separately editable. Draft invoices are created from jobs with validated subtotal and tax; repeats return the existing non-void invoice.
+
+## Field-service money loop and technician workflow
+
+Apply `docs/ops-field-service.sql` to the production database **before** merging/deploying this UI. Adding the file to the repository does not change Supabase. The migration is idempotent. It adds estimate/customer links, Good/Better/Best option fields, invoice line and payment grants, QuickBooks/Square ID columns, commercial/NTS work-order fields, dispatch update grants, a private `job-files` storage bucket, and staff-only RPCs. Anonymous callers cannot execute the new RPCs or read CRM tables.
+
+Saved estimates write `estimates` and `estimate_items`, linked to a customer, property, and optional work order. Existing `standard` price-book rows stay valid; Good / Better / Best lines can be mixed on one estimate. Approval records the chosen tier, timestamp, and optional signature path. One click converts an approved estimate into an itemized invoice.
+
+Invoices store lines in `invoice_items`. Payments record in `billing_payments` and update balance plus status (`draft`, `sent`, `partial`, `paid`, `void`). Staff can edit, print, mark sent, record cash/check/card/Square/QuickBooks payments, and void unpaid invoices.
+
+Schedule keeps the list view and adds Day/Week boards filterable by technician, plus rescheduling. Existing customers can be booked without creating a lead first. Customer detail shows properties, leads, jobs, estimates, and invoices.
+
+The Field tab is the truck view: assigned/today’s jobs, En Route / On Site / Completed, notes, linked estimate and invoice, photo upload to `job-files`, and HTML5 signature capture saved to `work_orders.customer_signature_path`.
+
+Dispatch tickets can be acknowledged, assigned, and updated. Owners and admins manage staff through `set_staff_access`. A technician such as Blake Callaway creates a login on `/ops/`, then an owner activates the account.
 
 Search is available on Leads, Customers, and Price Book. Active lists exclude test records and spam-only customers without deleting them; All records restores visibility. The customer editor flags possible phone duplicates. Data is paged rather than silently truncated at 50/100 records; a section reports an error above the 20,000-record safety limit. A failed query leaves other sections usable and provides a retry button.
 
 ## Estimates and field calculators
 
-The Estimates tab builds a customer-ready estimate and prints it. It writes nothing to the database: the estimate lives in the page until it is printed, so a mis-typed line cannot reach a customer record, and the `estimates` table keeps its current meaning until line-item storage is designed for it.
+The Estimates tab builds a customer-ready estimate, prints it, and can save it to `estimates` / `estimate_items` after `docs/ops-field-service.sql` is applied.
 
 Lines come from three places: the production price book (searched from `price_book_items`, loaded the first time the tab is opened), the field calculators, or a custom line.
 
@@ -60,4 +76,4 @@ Estimate validation: `node --test tools/test_estimator.cjs` covers the pricing b
 
 The Insights tab reads `insights_bundle` after `docs/insights.sql` is applied. The public tracker is `/js/insights.js`. Turning it on is a manual Supabase step; adding the SQL file does not change production. Follow `docs/insights.md`. Preview sample data stays in the browser.
 
-Validation: `node --test tools/test_ops.cjs tools/test_ops_workflows.cjs tools/test_estimator.cjs tools/test_insights.cjs`, production release build, internal links, redirects, desktop/mobile browser preview with fictional records, booking/job/invoice flow, and a simulated failed invoice query. Before live deployment also run a rollback-only database integration test under an authenticated staff role and a denied nonstaff role.
+Validation: `node --test tools/test_ops.cjs tools/test_ops_workflows.cjs tools/test_estimator.cjs tools/test_ops_field_service.cjs tools/test_insights.cjs`, production release build, internal links, redirects, desktop/mobile browser preview with fictional records, booking/job/invoice flow, and a simulated failed invoice query. Before live deployment also run a rollback-only database integration test under an authenticated staff role and a denied nonstaff role.
