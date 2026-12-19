@@ -751,7 +751,7 @@ begin
     raise exception 'Choose a valid dispatch status';
   end if;
   if p_responder_id is not null then
-    perform 1 from public.dispatch_responders where id=p_responder_id and active;
+    perform 1 from public.dispatch_responders where id=p_responder_id and (active or id=t.current_responder_id);
     if not found then raise exception 'Choose an active dispatch responder'; end if;
   end if;
   update public.dispatch_tickets set

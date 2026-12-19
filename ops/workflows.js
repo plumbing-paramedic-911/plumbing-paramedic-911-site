@@ -257,7 +257,7 @@ function create(sb){
       const src=drafts.signs[canvas.dataset.sign]; if(!src)return;
       pendingSigns[canvas.dataset.sign]=src;
       const img=new Image();
-      img.onload=()=>{if(canvas.isConnected)canvas.getContext('2d').drawImage(img,0,0);};
+      img.onload=()=>{if(canvas.isConnected&&pendingSigns[canvas.dataset.sign]===src)canvas.getContext('2d').drawImage(img,0,0);};
       img.src=src;
     });
   }
@@ -437,7 +437,8 @@ function create(sb){
       const canvas=document.querySelector(`canvas[data-sign="${id}"]`);
       if(!canvas)throw new Error('Signature pad is not ready.');
       if(root.PP911FieldKit&&root.PP911FieldKit.signatureBlank(canvas)&&pendingSigns[id]){
-        await new Promise((resolve,reject)=>{const img=new Image(); img.onload=()=>{canvas.getContext('2d').drawImage(img,0,0); resolve();}; img.onerror=reject; img.src=pendingSigns[id];});
+        const src=pendingSigns[id];
+        await new Promise((resolve,reject)=>{const img=new Image(); img.onload=()=>{if(pendingSigns[id]===src)canvas.getContext('2d').drawImage(img,0,0); resolve();}; img.onerror=reject; img.src=src;});
       }
       if(root.PP911FieldKit&&root.PP911FieldKit.signatureBlank(canvas))throw new Error('Ask the customer to sign before saving.');
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
