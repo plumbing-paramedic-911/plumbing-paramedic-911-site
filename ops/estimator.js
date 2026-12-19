@@ -134,7 +134,7 @@ function estimateRepipe(opts){
    discounted or upcharged. */
 function priceFor(line,opts){
   const std=round2(num(line.std));
-  if(line.kind==='fee')return std;
+  if(line.locked||line.kind==='fee')return std;
   const member=!!(opts&&opts.member), afterHours=!!(opts&&opts.afterHours);
   const stdOt=line.stdOt==null?round2(std*OT_FACTOR):round2(num(line.stdOt));
   if(!member)return afterHours?stdOt:std;
@@ -159,8 +159,8 @@ function optionTotals(est, option){
 }
 function estimateItemsPayload(est){
   const opts={member:!!est.member,afterHours:!!est.afterHours};
-  return (est.lines||[]).map(line=>({
-    description:line.name, quantity:num(line.qty)||1, unit_price:priceFor(line,opts),
+  return (est.lines||[]).filter(line=>num(line.qty)>0).map(line=>({
+    description:line.name, quantity:num(line.qty), unit_price:priceFor(line,opts),
     line_total:lineTotal(line,opts), option_level:normalizeOption(line.option_level||line.optionLevel),
     taxable:line.taxable!==false, sku:line.code||line.sku||'', unit:line.unit||'each',
     kind:line.kind==='fee'?'fee':(line.source==='calculator'||String(line.code||'').startsWith('CALC-')?'calculator':(line.code?'service':'custom')),
@@ -298,7 +298,7 @@ function create(sb){
   const est={customerName:'',customerPhone:'',customerAddress:'',customerCity:'',customerPostal:'',
     title:'',member:false,afterHours:false,lines:[],manualDiscount:0,taxRate:0,depositPercent:0,
     validDays:30,notes:'',number:estimateNumber(),issuedOn:Date.now(),
-    customerId:'',propertyId:'',workOrderId:'',optionLevel:'standard',savedId:null};
+    customerId:'',propertyId:'',workOrderId:'',optionLevel:'standard',savedId:null,savedStatus:null};
   let prices=null,pricesError='',loading=false,nextId=1;
   let customers=[],properties=[],jobs=[],saved=[],savedError='';
 
@@ -556,17 +556,28 @@ function create(sb){
       return `<tr><td data-label="Estimate">${esc(row.estimate_number||row.id.slice(0,8))}<div class="sheet-code">${esc(row.title||'Estimate')}</div></td><td data-label="Customer">${esc(name)}</td><td data-label="Status">${esc(row.status)}</td><td data-label="Option">${esc(row.approved_option_level||row.option_level||'standard')}</td><td data-label="Total">${money(row.total)}</td><td data-label="Actions"><button type="button" class="btn secondary compact" data-est="open-saved" data-id="${esc(row.id)}">Open</button></td></tr>`;
     }).join('')}</tbody></table></div>`;
   }
+  async function loadAll(table, columns, order){
+    const rows=[];
+    for(let from=0;from<20000;from+=500){
+      let query=sb.from(table).select(columns).range(from,from+499);
+      if(order) query=query.order(order,{ascending:order!=='created_at'});
+      const {data,error}=await query;
+      if(error)throw error;
+      rows.push(...(data||[]));
+      if((data||[]).length<500)return rows;
+    }
+    throw new Error('This list exceeds 20,000 records.');
+  }
   async function loadLinks(){
     try{
       const [c,p,j,e]=await Promise.all([
-        sb.from('customers').select('id,first_name,last_name,phone,email,active').order('id'),
-        sb.from('properties').select('id,customer_id,address_line1,city,postal_code').order('id'),
-        sb.from('work_orders').select('id,work_order_number,customer_id,property_id,status').order('id'),
-        sb.from('estimates').select('*').order('created_at',{ascending:false})
+        loadAll('customers','id,first_name,last_name,phone,email,active','id'),
+        loadAll('properties','id,customer_id,address_line1,city,postal_code','id'),
+        loadAll('work_orders','id,work_order_number,customer_id,property_id,status','id'),
+        loadAll('estimates','*','created_at')
       ]);
-      if(c.error)throw c.error; if(p.error)throw p.error; if(j.error)throw j.error; if(e.error)throw e.error;
-      customers=(c.data||[]).filter(x=>x.active!==false);
-      properties=p.data||[]; jobs=j.data||[]; saved=e.data||[]; savedError='';
+      customers=c.filter(x=>x.active!==false);
+      properties=p; jobs=j; saved=e; savedError='';
       renderLinks(); renderSaved();
     }catch(err){savedError=err.message||'Saved estimates could not load. Apply docs/ops-field-service.sql if this is a new column.'; renderSaved();}
   }
@@ -574,19 +585,22 @@ function create(sb){
     readFields(); serviceCallLine();
     if(!est.customerId)throw new Error('Choose a saved customer before writing the estimate to the database.');
     if(!est.lines.length)throw new Error('Add at least one line item before saving an estimate.');
+    const items=estimateItemsPayload({...est, lines:est.lines});
+    if(!items.length)throw new Error('Each saved line needs a quantity greater than zero.');
     const t=optionTotals(est, est.optionLevel);
     const {data,error}=await sb.rpc('ops_save_estimate',{
       p_estimate_id:est.savedId, p_customer_id:est.customerId, p_property_id:est.propertyId||null,
       p_work_order_id:est.workOrderId||null, p_title:est.title, p_option_level:est.optionLevel||'standard',
       p_member:est.member, p_after_hours:est.afterHours, p_tax_rate:est.taxRate, p_manual_discount:t.manualDiscount,
       p_deposit_percent:est.depositPercent, p_notes:est.notes, p_subtotal:t.subtotal, p_tax:t.tax, p_total:t.total,
-      p_items:estimateItemsPayload({...est, lines:est.lines})
+      p_items:items
     });
     if(error)throw error;
-    est.savedId=data; await loadLinks();
+    est.savedId=data; est.savedStatus='draft'; await loadLinks();
     notice('Estimate saved to the customer record.');
   }
   async function approveEstimate(){
+    if(est.savedStatus!=='approved')await saveEstimate();
     if(!est.savedId)throw new Error('Save the estimate before recording approval.');
     const t=optionTotals(est, est.optionLevel);
     const {error}=await sb.rpc('ops_approve_estimate',{
@@ -594,6 +608,7 @@ function create(sb){
       p_subtotal:t.subtotal, p_tax:t.tax, p_total:t.total
     });
     if(error)throw error;
+    est.savedStatus='approved';
     await loadLinks();
     notice(`Estimate approved as ${est.optionLevel||'standard'}.`);
   }
@@ -607,14 +622,14 @@ function create(sb){
     const row=saved.find(x=>x.id===id); if(!row)throw new Error('Estimate not found.');
     const {data,error}=await sb.from('estimate_items').select('*').eq('estimate_id',id).order('sort_order');
     if(error)throw error;
-    est.savedId=row.id; est.customerId=row.customer_id||''; est.propertyId=row.property_id||'';
+    est.savedId=row.id; est.savedStatus=row.status||'draft'; est.customerId=row.customer_id||''; est.propertyId=row.property_id||'';
     est.workOrderId=row.work_order_id||''; est.optionLevel=row.approved_option_level||row.option_level||'standard';
     est.title=row.title||''; est.notes=row.notes||row.customer_notes||''; est.member=!!row.member;
     est.afterHours=!!row.after_hours; est.taxRate=num(row.tax_rate); est.manualDiscount=num(row.manual_discount);
     est.depositPercent=num(row.deposit_percent); est.number=row.estimate_number||est.number;
     est.lines=(data||[]).map(item=>({id:nextId++, name:item.description, qty:num(item.quantity), std:num(item.unit_price),
       code:item.sku||'', taxable:item.taxable!==false, option_level:normalizeOption(item.option_level),
-      kind:item.kind||'service', priceBookId:item.price_book_item_id}));
+      kind:item.kind||'service', priceBookId:item.price_book_item_id, locked:true}));
     field('title').value=est.title; field('notes').value=est.notes; field('member').checked=est.member;
     field('afterHours').checked=est.afterHours; field('taxRate').value=String(est.taxRate);
     field('manualDiscount').value=String(est.manualDiscount); field('depositPercent').value=String(est.depositPercent);
@@ -625,7 +640,7 @@ function create(sb){
   function reset(){
     est.lines=[];est.notes='';est.member=false;est.afterHours=false;
     for(const name of ['customerName','customerPhone','customerAddress','customerCity','customerPostal','title','notes'])field(name).value='';
-    est.customerId='';est.propertyId='';est.workOrderId='';est.optionLevel='standard';est.savedId=null;
+    est.customerId='';est.propertyId='';est.workOrderId='';est.optionLevel='standard';est.savedId=null;est.savedStatus=null;
     renderLinks();
     field('member').checked=false;field('afterHours').checked=false;field('serviceCall').value='';
     field('manualDiscount').value='0';field('taxRate').value='0';field('depositPercent').value='0';field('validDays').value='30';

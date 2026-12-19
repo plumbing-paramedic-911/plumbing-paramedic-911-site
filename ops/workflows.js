@@ -139,6 +139,7 @@ function create(sb){
         return [esc(r.record_kind),esc(label),r.review_required?'Needs review':(r.record_kind==='job'?'Historical record':'Historical reference'),`<details><summary>View original fields</summary><dl>${Object.entries(p).map(([k,v])=>`<dt>${esc(k)}</dt><dd style="white-space:pre-wrap">${esc(v)}</dd>`).join('')}</dl>${source}</details>`];
       }),'No matching imported records.')+`<div class="row gap"><button type="button" class="btn secondary" data-history-page="${historyPage-1}" ${historyPage===0?'disabled':''}>Previous</button><button type="button" class="btn secondary" data-history-page="${historyPage+1}" ${historyPage>=pages-1?'disabled':''}>Next</button></div>`;
     }else if(key==='appointments'){
+      if(scheduleStaff)rows=rows.filter(a=>a.assigned_to===scheduleStaff);
       rows.sort((a,b)=>a.scheduled_start.localeCompare(b.scheduled_start));
       host.innerHTML=grid(['Start (Eastern)','Customer','Staff','Status','Issue','Actions'],rows.map(a=>[date(a.scheduled_start),esc(customerName(a.customer_id)),esc(staffName(a.assigned_to)),pill(a.status),details(a),button('appointment',a.id,'Update appointment')+button('reschedule',a.id,'Reschedule')+button('job-create',a.id,'Open / create job')]),'No appointments. Use Book appointment to schedule an active lead.');
     }else if(key==='jobs'){
@@ -232,8 +233,26 @@ function create(sb){
       <h3>Estimates</h3>${estimates.map(e=>`<p>${esc(e.estimate_number||e.id.slice(0,8))} · ${esc(e.status)} · ${money(e.total)}</p>`).join('')||'<p class="muted">No estimates.</p>'}
       <h3>Invoices</h3>${invoices.map(i=>`<p>#${esc(i.invoice_number)} · ${esc(i.status)} · ${money(i.total)}</p>`).join('')||'<p class="muted">No invoices.</p>'}`;
   }
+  function captureFieldDrafts(){
+    const notes={}, signs={};
+    if(!document.querySelectorAll)return {notes,signs};
+    document.querySelectorAll('[data-job-notes]').forEach(el=>{notes[el.dataset.jobNotes]=el.value;});
+    document.querySelectorAll('canvas[data-sign]').forEach(canvas=>{
+      try{if(root.PP911FieldKit&&!root.PP911FieldKit.signatureBlank(canvas))signs[canvas.dataset.sign]=canvas.toDataURL('image/png');}catch(e){}
+    });
+    return {notes,signs};
+  }
+  function restoreFieldDrafts(drafts){
+    if(!drafts||!document.querySelectorAll)return;
+    document.querySelectorAll('[data-job-notes]').forEach(el=>{if(drafts.notes[el.dataset.jobNotes]!=null)el.value=drafts.notes[el.dataset.jobNotes];});
+    document.querySelectorAll('canvas[data-sign]').forEach(canvas=>{
+      const src=drafts.signs[canvas.dataset.sign]; if(!src)return;
+      const img=new Image(); img.onload=()=>{canvas.getContext('2d').drawImage(img,0,0);}; img.src=src;
+    });
+  }
   function renderField(){
     const host=$('#fieldBoard'); if(!host)return;
+    const drafts=captureFieldDrafts();
     const kit=root.PP911FieldKit;
     const jobs=kit?kit.assignedJobs(state.jobs||[], state.appointments||[], currentUser&&currentUser.role==='technician'?currentUser.id:''): (state.jobs||[]);
     host.innerHTML=jobs.map(j=>{
@@ -257,6 +276,7 @@ function create(sb){
       </article>`;
     }).join('')||'<p class="empty">No assigned jobs for today.</p>';
     if(host.querySelectorAll)host.querySelectorAll('canvas[data-sign]').forEach(bindSignature);
+    restoreFieldDrafts(drafts);
   }
   function bindSignature(canvas){
     const ctx=canvas.getContext('2d'); ctx.strokeStyle='#141a21'; ctx.lineWidth=2; ctx.lineCap='round';
@@ -298,7 +318,7 @@ function create(sb){
   }
   function collectInvoiceItems(f){
     const items=[];
-    for(let i=0;i<20;i++){
+    for(let i=0;i<500;i++){
       if(f['desc_'+i]==null) break;
       if(!String(f['desc_'+i]).trim()) continue;
       const quantity=Number(f['qty_'+i]||1), unit=Number(f['rate_'+i]||0);
@@ -329,7 +349,9 @@ function create(sb){
     if(action==='book-customer'){openBookCustomer(id);return;}
     if(action==='reschedule'){
       const a=state.appointments.find(x=>x.id===id);
-      open('Reschedule appointment',input('start','Appointment start (Eastern)','','datetime-local','required')+input('minutes','Duration in minutes',60,'number','required min="15" max="480" step="15"')+select('staff','Assigned staff',staffOptions(),a.assigned_to||''),async f=>{
+      const startLocal=root.PP911Schedule?(()=>{const p=root.PP911Schedule.parts(a.scheduled_start);return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;})():'';
+      const minutes=a.scheduled_end?Math.max(15,Math.round((new Date(a.scheduled_end)-new Date(a.scheduled_start))/60000)):60;
+      open('Reschedule appointment',input('start','Appointment start (Eastern)',startLocal,'datetime-local','required')+input('minutes','Duration in minutes',minutes,'number','required min="15" max="480" step="15"')+select('staff','Assigned staff',staffOptions(),a.assigned_to||''),async f=>{
         const start=easternISO(f.start); if(!start)throw new Error('That Eastern time does not exist or is ambiguous because of daylight saving time. Choose another time.');
         await rpc('ops_reschedule_appointment',{p_appointment_id:id,p_start:start,p_minutes:Number(f.minutes),p_staff_id:f.staff||null});
         return 'Appointment rescheduled.';
@@ -348,7 +370,7 @@ function create(sb){
       $('#workflowFields textarea').required=false; return;
     }
     if(action==='invoice-new'||action==='invoice-edit'){
-      requireData(['customers','jobs']);
+      requireData(['customers','jobs','invoiceItems']);
       const inv=action==='invoice-edit'?state.invoices.find(i=>i.id===id):null;
       const items=inv?invoiceItems(inv.id):[{description:'Service',quantity:1,unit_price:0}];
       open(inv?'Edit invoice #'+inv.invoice_number:'New itemized invoice',
@@ -361,13 +383,13 @@ function create(sb){
         },'Save invoice');
       $('#workflowFields textarea').required=false; return;
     }
-    if(action==='dispatch-ack'){await rpc('ops_update_dispatch',{p_ticket_id:id,p_status:'accepted',p_responder_id:null,p_notes:null});await refresh();info('Dispatch ticket acknowledged.');return;}
+    if(action==='dispatch-ack'){await rpc('ops_update_dispatch',{p_ticket_id:id,p_status:'accepted',p_responder_id:null,p_notes:null,p_clear_responder:false});await refresh();info('Dispatch ticket acknowledged.');return;}
     if(action==='dispatch-assign'||action==='dispatch-update'){
       const ticket=state.dispatch.find(d=>d.id===id);
       const responders=[['','Unassigned'],...(state.responders||[]).filter(r=>r.active).map(r=>[r.id,r.name])];
       open(action==='dispatch-assign'?'Assign dispatch responder':'Update dispatch ticket',
         select('status','Status',['new','dispatching','waiting_for_ack','accepted','dispatched','completed','cancelled','failed'].map(v=>[v,v]),ticket.status)+select('responder','Responder',responders,ticket.current_responder_id||'')+textarea('notes','Dispatch notes',ticket.access_notes||''),
-        async f=>{await rpc('ops_update_dispatch',{p_ticket_id:id,p_status:f.status,p_responder_id:f.responder||null,p_notes:f.notes});return 'Dispatch ticket updated.';});
+        async f=>{await rpc('ops_update_dispatch',{p_ticket_id:id,p_status:f.status,p_responder_id:f.responder||null,p_notes:f.notes,p_clear_responder:!f.responder});return 'Dispatch ticket updated.';});
       $('#workflowFields textarea').required=false; return;
     }
     if(action==='responder-new'||action==='responder-edit'){
@@ -394,7 +416,7 @@ function create(sb){
     if(action==='tech-notes'){
       const job=state.jobs.find(j=>j.id===id);
       const notes=document.querySelector(`[data-job-notes="${id}"]`);
-      await rpc('ops_update_job',{p_job_id:id,p_status:job.status,p_staff_id:job.technician_id,p_diagnosis:notes?notes.value:job.diagnosis,p_work:job.work_performed});
+      await rpc('ops_save_job_notes',{p_job_id:id,p_diagnosis:notes?notes.value:job.diagnosis,p_work:job.work_performed});
       await refresh(); info('Job notes saved.'); return;
     }
     if(action==='sign-clear'){const canvas=document.querySelector(`canvas[data-sign="${id}"]`); if(canvas)canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height); return;}
@@ -442,7 +464,7 @@ function create(sb){
   document.querySelector('#appView').addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;b.disabled=true;try{await act(b.dataset.action,b.dataset.id);}catch(e){info(e.message||'Action failed. Try again.',true);}finally{b.disabled=false;}});
   document.querySelector('#appView').addEventListener('change',async e=>{
     if(e.target.id==='scheduleMode'){scheduleMode=e.target.value;renderScheduleBoard();render('appointments');}
-    if(e.target.id==='scheduleStaff'){scheduleStaff=e.target.value;renderScheduleBoard();}
+    if(e.target.id==='scheduleStaff'){scheduleStaff=e.target.value;renderScheduleBoard();render('appointments');}
     if(e.target.id==='scheduleDay'&&e.target.value){scheduleAnchor=e.target.value+'T12:00:00';renderScheduleBoard();}
     if(e.target.dataset.jobPhoto&&e.target.files&&e.target.files[0]){
       try{await uploadJobFile(e.target.dataset.jobPhoto,e.target.files[0],'during');await refresh();info('Photo uploaded.');}

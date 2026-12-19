@@ -63,6 +63,14 @@ test('existing standard price-book rows remain compatible with option totals',()
   assert.equal(est.totals({lines:[BOOK]}).subtotal,400);
 });
 
+test('reopened saved lines keep the charged price and zero quantities are not saved as one',()=>{
+  const locked={...BOOK, std:340, locked:true};
+  assert.equal(est.priceFor(locked,{member:true, afterHours:true}),340);
+  const payload=est.estimateItemsPayload({lines:[{...BOOK, qty:0},{...GOOD, qty:2}], member:false, afterHours:false});
+  assert.equal(payload.length,1);
+  assert.equal(payload[0].quantity,2);
+});
+
 test('schedule board groups Eastern days and filters by technician',()=>{
   const appointments=[
     {id:'1', assigned_to:'blake', scheduled_start:'2026-12-19T14:00:00.000Z'},
@@ -107,6 +115,9 @@ test('field-service SQL is idempotent, staff-only, and documents storage plus gr
     'ops_tech_progress',
     'ops_save_job_signature',
     'ops_update_dispatch',
+    'ops_save_job_notes',
+    'p_clear_responder',
+    'v_invoice_id',
     'ops_save_dispatch_responder',
     'quickbooks_invoice_id',
     'square_payment_id',

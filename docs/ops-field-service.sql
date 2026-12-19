@@ -237,14 +237,14 @@ end $$;
 
 create or replace function public.ops_recalc_invoice(p_invoice_id uuid)
 returns void language plpgsql security invoker set search_path = '' as $$
-declare sub numeric; tax numeric; tax_rate numeric;
+declare line_subtotal numeric; stored_tax numeric;
 begin
   perform public.ops_require_staff();
-  select coalesce(sum(line_total),0) into sub from public.invoice_items where invoice_id=p_invoice_id;
-  select coalesce(tax,0) into tax from public.invoices where id=p_invoice_id;
-  -- Keep the stored tax amount when line items do not carry a tax rate.
-  update public.invoices set subtotal=round(sub,2), total=round(sub,2)+round(coalesce(tax,0),2), updated_at=now()
-  where id=p_invoice_id;
+  select coalesce(sum(public.invoice_items.line_total),0) into line_subtotal
+  from public.invoice_items where public.invoice_items.invoice_id=p_invoice_id;
+  select coalesce(public.invoices.tax,0) into stored_tax from public.invoices where public.invoices.id=p_invoice_id;
+  update public.invoices set subtotal=round(line_subtotal,2), total=round(line_subtotal,2)+round(stored_tax,2), updated_at=now()
+  where public.invoices.id=p_invoice_id;
   perform public.ops_invoice_balance_status(p_invoice_id);
 end $$;
 
@@ -301,7 +301,7 @@ begin
     raise exception 'Estimate totals must be valid nonnegative amounts';
   end if;
   if p_estimate_id is null then
-    number := 'EST-' || to_char(now() at time zone 'America/New_York', 'YYYYMMDD-HH24MI');
+    number := 'EST-' || to_char(now() at time zone 'America/New_York', 'YYYYMMDD-HH24MISS') || '-' || substr(replace(gen_random_uuid()::text,'-',''),1,4);
     insert into public.estimates(
       customer_id, property_id, work_order_id, title, status, option_level, member, after_hours,
       tax_rate, manual_discount, deposit_percent, notes, customer_notes, subtotal, tax, total,
@@ -387,7 +387,7 @@ end $$;
 create or replace function public.ops_convert_estimate_to_invoice(p_estimate_id uuid, p_due date)
 returns uuid language plpgsql security invoker set search_path = '' as $$
 declare
-  est public.estimates%rowtype; invoice_id uuid; item public.estimate_items%rowtype;
+  est public.estimates%rowtype; v_invoice_id uuid; item public.estimate_items%rowtype;
   approved text; job public.work_orders%rowtype; idx integer := 0;
   customer uuid; property uuid; appt uuid; org uuid;
 begin
@@ -395,8 +395,20 @@ begin
   select * into est from public.estimates where id=p_estimate_id for update;
   if not found then raise exception 'Estimate not found'; end if;
   if est.status <> 'approved' then raise exception 'Approve the estimate before converting it to an invoice'; end if;
-  select id into invoice_id from public.invoices where estimate_id=est.id and status<>'void' order by created_at limit 1;
-  if invoice_id is not null then return invoice_id; end if;
+  select id into v_invoice_id from public.invoices where estimate_id=est.id and status<>'void' order by created_at limit 1;
+  if v_invoice_id is not null then return v_invoice_id; end if;
+  if est.work_order_id is not null then
+    select id into v_invoice_id from public.invoices where work_order_id=est.work_order_id and status<>'void' order by created_at limit 1;
+    if v_invoice_id is not null then
+      if (select status from public.invoices where id=v_invoice_id) <> 'draft' then
+        return v_invoice_id;
+      end if;
+      delete from public.invoice_items where public.invoice_items.invoice_id=v_invoice_id;
+      update public.invoices set estimate_id=est.id, title=coalesce(nullif(trim(est.title),''), title),
+        subtotal=est.subtotal, tax=est.tax, total=est.total, billing_notes=coalesce(est.notes, billing_notes)
+      where id=v_invoice_id;
+    end if;
+  end if;
   approved := coalesce(est.approved_option_level, est.option_level, 'standard');
   if est.customer_id is null and est.work_order_id is null then
     raise exception 'Estimate is missing a customer';
@@ -412,19 +424,21 @@ begin
     end if;
   end if;
   if customer is null then raise exception 'Estimate is missing a customer'; end if;
-  insert into public.invoices(
-    customer_id, property_id, appointment_id, work_order_id, estimate_id, title, status,
-    subtotal, tax, total, due_date, billing_notes, organization_id
-  ) values (
-    customer, property, appt, est.work_order_id, est.id,
-    coalesce(nullif(trim(est.title),''), 'Service invoice'),
-    'draft',
-    est.subtotal, est.tax, est.total, p_due, est.notes, org
-  ) returning id into invoice_id;
+  if v_invoice_id is null then
+    insert into public.invoices(
+      customer_id, property_id, appointment_id, work_order_id, estimate_id, title, status,
+      subtotal, tax, total, due_date, billing_notes, organization_id
+    ) values (
+      customer, property, appt, est.work_order_id, est.id,
+      coalesce(nullif(trim(est.title),''), 'Service invoice'),
+      'draft',
+      est.subtotal, est.tax, est.total, p_due, est.notes, org
+    ) returning id into v_invoice_id;
+  end if;
   for item in
     select * from public.estimate_items
     where estimate_id=est.id
-      and (option_level in ('standard','addon') or option_level=approved or approved='standard')
+      and (option_level in ('standard','addon') or option_level=approved)
     order by sort_order, id
   loop
     idx := idx + 1;
@@ -432,19 +446,24 @@ begin
       invoice_id, description, quantity, unit_price, line_total, sort_order, taxable, sku,
       price_book_item_id, estimate_item_id
     ) values (
-      invoice_id, item.description, item.quantity, item.unit_price,
+      v_invoice_id, item.description, item.quantity, item.unit_price,
       coalesce(item.line_total, round(item.quantity*item.unit_price,2)),
       idx, item.taxable, item.sku, item.price_book_item_id, item.id
     );
   end loop;
   if idx = 0 then
     insert into public.invoice_items(invoice_id, description, quantity, unit_price, line_total, sort_order)
-    values (invoice_id, coalesce(est.title, 'Approved estimate'), 1, est.subtotal, est.subtotal, 1);
+    values (v_invoice_id, coalesce(est.title, 'Approved estimate'), 1, est.subtotal, est.subtotal, 1);
+    idx := 1;
   end if;
-  perform public.ops_recalc_invoice(invoice_id);
-  -- Preserve the approved tax rather than dropping it during the line recalc.
-  update public.invoices set tax=est.tax, total=round(subtotal,2)+round(est.tax,2) where id=invoice_id;
-  return invoice_id;
+  if coalesce(est.manual_discount,0) > 0 then
+    idx := idx + 1;
+    insert into public.invoice_items(invoice_id, description, quantity, unit_price, line_total, sort_order, taxable)
+    values (v_invoice_id, 'Approved estimate discount', 1, -round(est.manual_discount,2), -round(est.manual_discount,2), idx, false);
+  end if;
+  perform public.ops_recalc_invoice(v_invoice_id);
+  update public.invoices set tax=est.tax, total=round(subtotal,2)+round(est.tax,2) where id=v_invoice_id;
+  return v_invoice_id;
 end $$;
 
 -- ---------------------------------------------------------------------------
@@ -463,7 +482,7 @@ create or replace function public.ops_save_invoice(
   p_items jsonb
 ) returns uuid language plpgsql security invoker set search_path = '' as $$
 declare
-  inv public.invoices%rowtype; invoice_id uuid; item jsonb; idx integer := 0;
+  inv public.invoices%rowtype; v_invoice_id uuid; item jsonb; idx integer := 0;
   job public.work_orders%rowtype; customer uuid; property uuid; org uuid; appt uuid;
 begin
   perform public.ops_require_staff();
@@ -472,7 +491,7 @@ begin
     if not found then raise exception 'Invoice not found'; end if;
     if inv.status in ('paid','void') then raise exception 'Paid or void invoices cannot be edited'; end if;
     customer := inv.customer_id; property := inv.property_id; org := inv.organization_id;
-    invoice_id := inv.id;
+    v_invoice_id := inv.id;
   else
     customer := p_customer_id;
     property := p_property_id;
@@ -488,19 +507,19 @@ begin
     insert into public.invoices(customer_id, property_id, appointment_id, work_order_id, title, tax, due_date, billing_notes, organization_id)
     values (customer, property, appt, p_work_order_id, coalesce(nullif(trim(p_title),''),'Service invoice'),
             round(coalesce(p_tax,0),2), p_due, p_notes, org)
-    returning id into invoice_id;
+    returning id into v_invoice_id;
   end if;
   if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) < 1 then
     raise exception 'Add at least one invoice line';
   end if;
-  delete from public.invoice_items where invoice_id=invoice_id;
+  delete from public.invoice_items where public.invoice_items.invoice_id=v_invoice_id;
   for item in select value from jsonb_array_elements(p_items)
   loop
     idx := idx + 1;
     if nullif(trim(item->>'description'),'') is null then raise exception 'Each invoice line needs a description'; end if;
     insert into public.invoice_items(invoice_id, description, quantity, unit_price, line_total, sort_order, taxable, sku, price_book_item_id)
     values (
-      invoice_id,
+      v_invoice_id,
       trim(item->>'description'),
       greatest(coalesce((item->>'quantity')::numeric,1), 0.01),
       greatest(coalesce((item->>'unit_price')::numeric,0), 0),
@@ -513,13 +532,13 @@ begin
   end loop;
   update public.invoices set
     title=coalesce(nullif(trim(p_title),''), title),
-    tax=round(coalesce(p_tax, tax),2),
+    tax=round(coalesce(p_tax, public.invoices.tax),2),
     due_date=coalesce(p_due, due_date),
     billing_notes=coalesce(p_notes, billing_notes),
     property_id=coalesce(p_property_id, property_id)
-  where id=invoice_id;
-  perform public.ops_recalc_invoice(invoice_id);
-  return invoice_id;
+  where id=v_invoice_id;
+  perform public.ops_recalc_invoice(v_invoice_id);
+  return v_invoice_id;
 end $$;
 
 create or replace function public.ops_mark_invoice_sent(p_invoice_id uuid)
@@ -692,6 +711,17 @@ begin
   end if;
 end $$;
 
+create or replace function public.ops_save_job_notes(p_job_id uuid, p_diagnosis text, p_work text)
+returns void language plpgsql security invoker set search_path = '' as $$
+begin
+  perform public.ops_require_staff();
+  update public.work_orders set
+    diagnosis=coalesce(p_diagnosis, diagnosis),
+    work_performed=coalesce(p_work, work_performed)
+  where id=p_job_id;
+  if not found then raise exception 'Job not found'; end if;
+end $$;
+
 create or replace function public.ops_save_job_signature(p_job_id uuid, p_path text)
 returns void language plpgsql security invoker set search_path = '' as $$
 begin
@@ -707,8 +737,9 @@ end $$;
 -- Dispatch
 -- ---------------------------------------------------------------------------
 
+drop function if exists public.ops_update_dispatch(uuid,text,uuid,text);
 create or replace function public.ops_update_dispatch(
-  p_ticket_id uuid, p_status text, p_responder_id uuid, p_notes text
+  p_ticket_id uuid, p_status text, p_responder_id uuid, p_notes text, p_clear_responder boolean default false
 ) returns void language plpgsql security invoker set search_path = '' as $$
 declare t public.dispatch_tickets%rowtype;
 begin
@@ -724,7 +755,7 @@ begin
   end if;
   update public.dispatch_tickets set
     status=coalesce(p_status, status),
-    current_responder_id=coalesce(p_responder_id, current_responder_id),
+    current_responder_id=case when coalesce(p_clear_responder,false) then null else coalesce(p_responder_id, current_responder_id) end,
     access_notes=coalesce(p_notes, access_notes),
     accepted_at=case when coalesce(p_status, status) in ('accepted','dispatched','completed') then coalesce(accepted_at, now()) else accepted_at end,
     dispatched_at=case when coalesce(p_status, status) in ('dispatched','completed') then coalesce(dispatched_at, now()) else dispatched_at end,
@@ -779,7 +810,8 @@ revoke all on function public.ops_reschedule_appointment(uuid,timestamptz,intege
 revoke all on function public.ops_save_job_commercial(uuid,text,text,numeric,text) from public, anon;
 revoke all on function public.ops_tech_progress(uuid,text) from public, anon;
 revoke all on function public.ops_save_job_signature(uuid,text) from public, anon;
-revoke all on function public.ops_update_dispatch(uuid,text,uuid,text) from public, anon;
+revoke all on function public.ops_update_dispatch(uuid,text,uuid,text,boolean) from public, anon;
+revoke all on function public.ops_save_job_notes(uuid,text,text) from public, anon;
 revoke all on function public.ops_save_dispatch_responder(uuid,text,text,integer,boolean,boolean,uuid,text) from public, anon;
 
 grant execute on function public.ops_require_staff() to authenticated;
@@ -798,7 +830,8 @@ grant execute on function public.ops_reschedule_appointment(uuid,timestamptz,int
 grant execute on function public.ops_save_job_commercial(uuid,text,text,numeric,text) to authenticated;
 grant execute on function public.ops_tech_progress(uuid,text) to authenticated;
 grant execute on function public.ops_save_job_signature(uuid,text) to authenticated;
-grant execute on function public.ops_update_dispatch(uuid,text,uuid,text) to authenticated;
+grant execute on function public.ops_update_dispatch(uuid,text,uuid,text,boolean) to authenticated;
+grant execute on function public.ops_save_job_notes(uuid,text,text) to authenticated;
 grant execute on function public.ops_save_dispatch_responder(uuid,text,text,integer,boolean,boolean,uuid,text) to authenticated;
 
 commit;
