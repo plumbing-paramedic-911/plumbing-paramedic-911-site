@@ -5,8 +5,9 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {createClient} from "npm:@supabase/supabase-js@2.57.4";
 const reply=(v:unknown,status=200)=>Response.json(v,{status});
 const clean=(v:unknown,n=200)=>typeof v==="string"?v.trim().slice(0,n):"";
+const phoneText=(v:unknown)=>typeof v==="number"&&Number.isFinite(v)?String(Math.trunc(v)):clean(v,40);
 const hash=async(v:string)=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)))).map(x=>x.toString(16).padStart(2,"0")).join("");
-const usDigits=(v:unknown)=>{let digits=clean(v,40).replace(/\D/g,"");if(digits.length===11&&digits[0]==="1")digits=digits.slice(1);return digits.length===10?digits:"";};
+const usDigits=(v:unknown)=>{let digits=phoneText(v).replace(/\D/g,"");if(digits.length===11&&digits[0]==="1")digits=digits.slice(1);return digits.length===10?digits:"";};
 
 function asObject(value:unknown):Record<string,unknown>{
  if(!value)return {};
@@ -41,7 +42,7 @@ function unwrapPayload(raw:unknown){
  const customerNumber=clean(flat.customer_number||customer.number||root.customer_number,40);
  return {
   name:flat.name??root.name,
-  phone:usDigits(flat.phone)||usDigits(root.phone)||customerNumber,
+  phone:phoneText(flat.phone)||phoneText(root.phone),
   address:flat.address??flat.address_line1??root.address??root.address_line1,
   city:flat.city??root.city,
   service:flat.service??root.service,
@@ -69,7 +70,8 @@ Deno.serve(async(req:Request)=>{
  const raw=await req.text();if(raw.length>16000)return reply({ok:false,error:"Request too large"},413);
  let parsed;try{parsed=JSON.parse(raw)}catch{return reply({ok:false,error:"Invalid JSON"},400)}
  const b=unwrapPayload(parsed);
- const digits=usDigits(b.phone)||usDigits(b.customer_number);
+ const providedPhone=phoneText(b.phone);
+ const digits=providedPhone?usDigits(providedPhone):usDigits(b.customer_number);
  if(!digits)return reply({ok:false,error:"A valid US callback number is required"},400);
  const phone="+1"+digits, message=clean(b.message,3000),service=clean(b.service,100),name=clean(b.name,120)||"Unknown Caller";
  if(!message)return reply({ok:false,error:"Issue summary is required"},400);
@@ -83,9 +85,11 @@ Deno.serve(async(req:Request)=>{
  let {data:intake,error:ie}=await sb.from("receptionist_intake").select("id,request_key,call_session_id").in("request_key",[requestKey,previousKey]).gte("created_at",new Date(now-600000).toISOString()).order("created_at",{ascending:false}).limit(1).maybeSingle();if(ie)throw ie;
  if(intake)requestKey=intake.request_key;
  const externalCallId=callId?("vapi:"+callId):("darla-intake:"+requestKey);
- const {data:existingSession}=await sb.from("call_sessions").select("id,ai_summary,caller_name,caller_phone,emergency,status,raw_payload").eq("external_call_id",externalCallId).maybeSingle();
+ const {data:existingSession,error:sessionLookupError}=await sb.from("call_sessions").select("id,ai_summary,caller_name,caller_phone,emergency,status,raw_payload").eq("external_call_id",externalCallId).maybeSingle();
+ if(sessionLookupError)throw sessionLookupError;
  const priorSummary=clean(existingSession?.ai_summary,3000);
- const mergedSummary=priorSummary&&priorSummary!==issue?clean(priorSummary+" | "+issue,3000):issue;
+ const priorParts=priorSummary?priorSummary.split(" | "):[];
+ const mergedSummary=!priorSummary?issue:priorParts.includes(issue)?priorSummary:clean(priorSummary+" | "+issue,3000);
  const mergedName=name!=="Unknown Caller"?name:(clean(existingSession?.caller_name,120)||name);
  const {data:session,error:se}=await sb.from("call_sessions").upsert({
   organization_id:org.id,

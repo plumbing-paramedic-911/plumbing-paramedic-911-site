@@ -243,6 +243,33 @@ test("later capture on the same call keeps the earlier emergency session details
   assert.match(session.ai_summary, /toilet/);
 });
 
+test("numeric callback is accepted and an invalid callback is not replaced by caller ID", async () => {
+  const h = harness();
+  const numeric = await h.send({ ...payload, phone: 8645550100, call_id: "call_numeric" });
+  assert.equal(numeric.status, 200);
+  assert.equal(h.intakes[0].phone, "+18645550100");
+  const invalid = await h.send({
+    ...payload,
+    phone: "864-555-0100 x12",
+    customer_number: "+18645550999",
+    call_id: "call_invalid"
+  });
+  assert.equal(invalid.status, 400);
+  assert.equal(h.intakes.length, 1);
+});
+
+test("retrying a merged capture does not duplicate the session summary", async () => {
+  const h = harness();
+  await h.send({ ...payload, message: "Pipe burst flooding the kitchen", urgency: "emergency", call_id: "call_retry_merge" });
+  h.setTime(boundary + 1000);
+  await h.send({ ...payload, message: "Also the upstairs toilet is running", urgency: "routine", call_id: "call_retry_merge" });
+  h.failProcessing(true);
+  const failed = await h.send({ ...payload, message: "Also the upstairs toilet is running", urgency: "routine", call_id: "call_retry_merge" });
+  assert.equal(failed.status, 503);
+  const session = [...h.sessions.values()][0];
+  assert.equal(session.ai_summary.split("Also the upstairs toilet is running").length - 1, 1);
+});
+
 test("different Vapi call ids do not reuse another call's intake", async () => {
   const h = harness();
   const first = await h.send({ ...payload, call_id: "call_a" });
