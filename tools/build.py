@@ -1843,7 +1843,7 @@ def render_services_hub():
 def render_areas_hub():
     path = "/service-areas/"
     title = "Service Areas — Plumbing Paramedic 911 across Upstate SC"
-    description = "Plumbing Paramedic 911 services 8 cities across Upstate South Carolina — Abbeville, Greenwood, Anderson, Laurens, McCormick, Ninety Six, Calhoun Falls, Due West. Call (864) 446-8911."
+    description = "Plumbing Paramedic 911 serves 10 Upstate SC communities, from Abbeville, Greenwood and Anderson to Lake Secession and Savannah Lakes Village. Call (864) 446-8911."
     breadcrumb_items = [("Home","/"),("Service Areas", path)]
     extra = [
         {"@type":"CollectionPage","@id":BASE_URL+path+"#webpage","url":BASE_URL+path,"name":"Service Areas","isPartOf":{"@id":BASE_URL+"/#website"},"about":{"@id":BASE_URL+"/#localbusiness"},"inLanguage":"en-US"},
@@ -1930,7 +1930,7 @@ def render_about():
         <h3>The team</h3>
         <p>Plumbing Paramedic 911 is family-run. Eric leads the shop. Blake and Dylan — Eric's sons — work alongside him and represent the next generation of plumbers being trained the right way: apprenticing, learning code, taking pride in clean work.</p>
         <h3>Where we work</h3>
-        <p>We service eight cities in Upstate South Carolina from our Abbeville shop: <a href="/service-areas/abbeville-sc/">Abbeville</a>, <a href="/service-areas/greenwood-sc/">Greenwood</a>, <a href="/service-areas/anderson-sc/">Anderson</a>, <a href="/service-areas/laurens-sc/">Laurens</a>, <a href="/service-areas/mccormick-sc/">McCormick</a>, <a href="/service-areas/ninety-six-sc/">Ninety Six</a>, <a href="/service-areas/calhoun-falls-sc/">Calhoun Falls</a>, and <a href="/service-areas/due-west-sc/">Due West</a> — plus surrounding small towns and rural areas.</p>
+        <p>We serve ten communities in Upstate South Carolina from Abbeville: <a href="/service-areas/abbeville-sc/">Abbeville</a>, <a href="/service-areas/greenwood-sc/">Greenwood</a>, <a href="/service-areas/anderson-sc/">Anderson</a>, <a href="/service-areas/laurens-sc/">Laurens</a>, <a href="/service-areas/mccormick-sc/">McCormick</a>, <a href="/service-areas/ninety-six-sc/">Ninety Six</a>, <a href="/service-areas/calhoun-falls-sc/">Calhoun Falls</a>, <a href="/service-areas/due-west-sc/">Due West</a>, <a href="/service-areas/iva-lake-secession-sc/">Iva &amp; Lake Secession</a>, and <a href="/service-areas/savannah-lakes-village-sc/">Savannah Lakes Village</a> — plus surrounding small towns and rural areas.</p>
         <h3>Want to talk?</h3>
         <p>Call (864) 446-8911 — emergencies are 24/7. For routine inquiries, we are just a call away during business hours. Or <a href="/contact/">drop us a message</a> and we'll call you back.</p>
       </article>
