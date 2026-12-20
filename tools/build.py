@@ -62,6 +62,7 @@ NAV_HTML = """\
         <li class="has-dropdown"><a href="/services/"{SERVICES_ACTIVE}>Services ▾</a><div class="dropdown"><a href="/services/24-7-emergency-plumbing/">🚨 Emergency Plumbing</a><a href="/services/drain-cleaning/">🚿 Drain Cleaning</a><a href="/services/water-heater-repair-replacement/">🔥 Water Heater Services</a><a href="/services/tankless-water-heater-installation-repair/">🔥 Tankless Water Heaters</a><a href="/services/leak-detection/">💦 Leak Detection</a><a href="/services/slab-leak-repair/">💦 Slab Leak Repair</a><a href="/services/plumbing-fixture-installation-repair/">🚰 Fixture Install &amp; Repair</a><a href="/services/water-filtration-softener-systems/">💧 Water Filtration &amp; Softeners</a><a href="/services/well-pump-repair/">💧 Well Pump Repair</a><a href="/services/backflow-prevention-testing/">🛡️ Backflow Testing</a><a href="/services/commercial-plumbing/">🏢 Commercial Plumbing</a></div></li>
         <li class="has-dropdown"><a href="/service-areas/"{AREAS_ACTIVE}>Service Areas ▾</a><div class="dropdown"><a href="/service-areas/abbeville-sc/">📍 Abbeville, SC</a><a href="/service-areas/greenwood-sc/">📍 Greenwood, SC</a><a href="/service-areas/anderson-sc/">📍 Anderson, SC</a><a href="/service-areas/laurens-sc/">📍 Laurens, SC</a><a href="/service-areas/mccormick-sc/">📍 McCormick, SC</a><a href="/service-areas/ninety-six-sc/">📍 Ninety Six, SC</a><a href="/service-areas/calhoun-falls-sc/">📍 Calhoun Falls, SC</a><a href="/service-areas/due-west-sc/">📍 Due West, SC</a></div></li>
         <li><a href="/pricing/"{PRICING_ACTIVE}>💰 Pricing</a></li>
+        <li><a href="/pricing/#jax-diagnostic">Diagnose</a></li>
         <li><a href="/shop/"{SHOP_ACTIVE}>Shop</a></li>
         <li><a href="/about/"{ABOUT_ACTIVE}>About</a></li>
         <li><a href="/contact/"{CONTACT_ACTIVE}>Contact</a></li>
@@ -97,6 +98,7 @@ NAV_HTML = """\
   <a href="/service-areas/due-west-sc/">📍 Due West, SC</a>
   <span class="mobile-section-label">More</span>
   <a href="/pricing/">💰 Pricing Calculator</a>
+  <a href="/pricing/#jax-diagnostic">🐍 Diagnose with Cutter Jax</a>
   <a href="/shop/">🛒 Shop</a>
   <a href="/about/">👤 About</a>
   <a href="/contact/">✉ Contact</a>
@@ -2405,6 +2407,24 @@ def render_pricing():
         </div>
       </div>
 
+      <section class="jax-wizard" id="jax-diagnostic" aria-labelledby="jax-diagnostic-heading">
+        <div class="jax-wizard-head">
+          <div>
+            <span class="label" style="color:var(--green-lt)">Cutter Jax &amp; Primer</span>
+            <h2 id="jax-diagnostic-heading">AI Diagnostic Pricing Calculator</h2>
+            <p>Starting-at prices first. Answer a few straight questions, add optional photos, then unlock Good / Better / Best flat-rate packages. The service / diagnostic call stays separate: $79 weekday, $99 after hours and weekends, $158 after midnight or holidays.</p>
+          </div>
+        </div>
+        <div id="jax-diagnostic-app">Loading the diagnostic wizard…</div>
+      </section>
+      <link rel="stylesheet" href="/css/diagnostic-wizard.css?v=20261220-jax3">
+
+      <div id="current-service-call-pricing" style="background:var(--blue-xlt);border:1.5px solid #90CAF9;border-radius:var(--r2);padding:24px;margin-bottom:28px">
+        <span class="label">Current service / diagnostic call</span>
+        <h3 style="margin:6px 0 10px">$79 weekday · $99 after-hours/weekend · $158 after midnight/holiday</h3>
+        <p style="margin:0;color:var(--ink2)">Repair and installation prices are quoted separately. The estimator below is for planning; access, equipment, materials, code-required upgrades and hidden conditions can change the final written quote.</p>
+      </div>
+
       <div class="calc-wrapper">
         <div class="calc-header">
           <h2>💰 Plumbing Price Estimator</h2>
@@ -2566,7 +2586,12 @@ def render_pricing():
   </section>
 </main>
 """
-    return h + n + body + FOOTER_HTML + "</body>\n</html>\n"
+    scripts = (
+        '<script>window.PP911_STRIPE_DEPOSIT={enabled:false,checkoutUrl:"",depositAmount:79,label:"Pay service-call deposit"};</script>\n'
+        '<script src="/js/diagnostic-engine.js?v=20261220-jax3" defer></script>\n'
+        '<script src="/js/diagnostic-wizard.js?v=20261220-jax3" defer></script>\n'
+    )
+    return h + n + body + FOOTER_HTML + scripts + "</body>\n</html>\n"
 
 
 def render_faq():
