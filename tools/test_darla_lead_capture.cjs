@@ -36,6 +36,11 @@ function harness() {
             else sessions.set(value.external_call_id, { ...sessions.get(value.external_call_id), ...value });
             return { data: sessions.get(value.external_call_id), error: null };
           }
+          if (table === "call_sessions") {
+            const rows = [...sessions.values()].filter(row => filters.every(filter => filter(row)));
+            assert.ok(rows.length <= 1, "maybeSingle must receive at most one row");
+            return { data: rows[0] || null, error: null };
+          }
           assert.equal(table, "receptionist_intake");
           if (operation === "insert") {
             if (intakes.some(row => row.request_key === value.request_key)) return { data: null, error: { code: "23505" } };
@@ -199,4 +204,55 @@ test("unauthenticated or incomplete webhook payloads are rejected", async () => 
   assert.equal(missingPhone.status, 400);
   const missingIssue = await h.send({ phone: "8645550100", service: "Other" });
   assert.equal(missingIssue.status, 400);
+});
+
+test("blank callback falls back to the Vapi caller number", async () => {
+  const h = harness();
+  const saved = await h.send({
+    ...payload,
+    phone: "   ",
+    customer_number: "+18645550100",
+    call_id: "call_fallback_1"
+  });
+  assert.equal(saved.status, 200);
+  assert.equal(h.intakes[0].phone, "+18645550100");
+});
+
+test("later capture on the same call keeps the earlier emergency session details", async () => {
+  const h = harness();
+  const first = await h.send({
+    ...payload,
+    message: "Pipe burst flooding the kitchen",
+    urgency: "emergency",
+    call_id: "call_same_1"
+  });
+  assert.equal(first.status, 200);
+  h.setTime(boundary + 1000);
+  const second = await h.send({
+    ...payload,
+    message: "Also the upstairs toilet is running",
+    urgency: "routine",
+    call_id: "call_same_1"
+  });
+  assert.equal(second.status, 200);
+  assert.equal(h.intakes.length, 2);
+  assert.equal(h.sessions.size, 1);
+  const session = [...h.sessions.values()][0];
+  assert.equal(session.emergency, true);
+  assert.match(session.ai_summary, /Pipe burst/);
+  assert.match(session.ai_summary, /toilet/);
+});
+
+test("different Vapi call ids do not reuse another call's intake", async () => {
+  const h = harness();
+  const first = await h.send({ ...payload, call_id: "call_a" });
+  h.setTime(boundary + 1000);
+  const second = await h.send({ ...payload, call_id: "call_b" });
+  assert.equal(first.status, 200);
+  assert.equal(second.status, 200);
+  assert.notEqual(second.body.request_id, first.body.request_id);
+  assert.equal(h.intakes.length, 2);
+  assert.equal(h.sessions.size, 2);
+  assert.equal(h.intakes[0].call_session_id, first.body.call_session_id);
+  assert.equal(h.intakes[1].call_session_id, second.body.call_session_id);
 });

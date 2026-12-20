@@ -106,7 +106,10 @@ async function runProvision(overrides = {}, handlers = {}) {
         { type: "endCall" },
         { type: "apiRequest", name: "lookup_calendar_slot" }
       ],
-      toolIds: ["aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"]
+      toolIds: ["aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"],
+      temperature: 0.2,
+      maxTokens: 400,
+      toolRefs: [{ toolId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee", version: "v1" }]
     }
   } : handlers.existing;
   const run = new (Object.getPrototypeOf(async function () {}).constructor)(
@@ -155,6 +158,9 @@ test("provisioned intake authenticates with a stored credential on the dedicated
   assert.equal(patch.body.model.model, "gpt-5.6-luna");
   assert.ok(patch.body.model.tools.some(item => item.name === "lookup_calendar_slot"));
   assert.deepEqual(patch.body.model.toolIds, ["aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"]);
+  assert.equal(patch.body.model.temperature, 0.2);
+  assert.equal(patch.body.model.maxTokens, 400);
+  assert.deepEqual(patch.body.model.toolRefs, [{ toolId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee", version: "v1" }]);
   const transfer = patch.body.model.tools.find(item => item.type === "transferCall");
   assert.equal(transfer.destinations[0].number, "+18649408453");
 });

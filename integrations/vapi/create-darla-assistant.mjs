@@ -232,14 +232,32 @@ function isManagedTool(tool) {
   return false;
 }
 
+const PRESERVED_MODEL_FIELDS = [
+  "temperature",
+  "maxTokens",
+  "toolRefs",
+  "fallbackModels",
+  "promptCacheKey",
+  "promptCacheRetention",
+  "knowledgeBase",
+  "knowledgeBaseId",
+  "emotionRecognitionEnabled"
+];
+
 function mergeAssistant(existing) {
   const desired = desiredAssistant();
-  const existingTools = Array.isArray(existing?.model?.tools) ? existing.model.tools : [];
+  const existingModel = existing?.model && typeof existing.model === "object" ? existing.model : {};
+  const preservedModel = {};
+  for (const key of PRESERVED_MODEL_FIELDS) {
+    if (existingModel[key] !== undefined) preservedModel[key] = existingModel[key];
+  }
+  const existingTools = Array.isArray(existingModel.tools) ? existingModel.tools : [];
   const preservedTools = existingTools.filter(tool => !isManagedTool(tool));
-  const existingToolIds = Array.isArray(existing?.model?.toolIds) ? existing.model.toolIds : [];
+  const existingToolIds = Array.isArray(existingModel.toolIds) ? existingModel.toolIds : [];
   return {
     ...desired,
     model: {
+      ...preservedModel,
       ...desired.model,
       tools: [...desired.model.tools, ...preservedTools],
       ...(existingToolIds.length ? { toolIds: existingToolIds } : {})
