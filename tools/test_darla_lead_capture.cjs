@@ -33,6 +33,7 @@ function harness() {
           if (table === "organizations") return { data: { id: "org" }, error: null };
           if (table === "call_sessions" && operation === "upsert") {
             if (!sessions.has(value.external_call_id)) sessions.set(value.external_call_id, { ...value, id: `session-${sessions.size + 1}` });
+            else sessions.set(value.external_call_id, { ...sessions.get(value.external_call_id), ...value });
             return { data: sessions.get(value.external_call_id), error: null };
           }
           assert.equal(table, "receptionist_intake");
@@ -133,4 +134,69 @@ test("different issue, address, and caller do not reuse the original intake", as
     assert.notEqual(next.body.request_id, first.body.request_id);
   }
   assert.equal(h.intakes.length, 4);
+});
+
+test("health check reports the current Darla intake version", async () => {
+  const source = fs.readFileSync(path.join(__dirname, "../supabase/functions/darla-lead-capture/index.ts"), "utf8");
+  assert.match(source, /version:2/);
+  assert.match(source, /unwrapPayload/);
+  assert.match(source, /process_receptionist_intake/);
+  assert.match(source, /call_sessions/);
+  assert.match(source, /receptionist_intake/);
+});
+
+test("Vapi apiRequest static fields and nested tool envelopes still save CRM intake", async () => {
+  const h = harness();
+  const flat = await h.send({
+    ...payload,
+    email: "",
+    website: "",
+    source_page: "vapi://darla-inbound",
+    form_id: "darla_vapi_receptionist",
+    call_id: "call_live_123",
+    customer_number: "+18645550100",
+    urgency: "routine"
+  });
+  assert.equal(flat.status, 200);
+  assert.equal(flat.body.crm_processed, true);
+  assert.equal(flat.body.appointment_confirmed, false);
+  const session = [...h.sessions.values()][0];
+  assert.equal(session.external_call_id, "vapi:call_live_123");
+  assert.equal(session.provider, "vapi");
+  assert.equal(session.caller_phone, "+18645550100");
+  assert.equal(session.raw_payload.call_id, "call_live_123");
+  assert.equal(h.intakes[0].state, "SC");
+  assert.equal(h.intakes[0].processing_status, "needs_review");
+  assert.equal(h.intakes[0].booked, false);
+
+  const nested = await h.send({
+    message: {
+      type: "tool-calls",
+      call: { id: "call_nested_456", customer: { number: "+18645550199" } },
+      toolCallList: [{
+        function: {
+          name: "capture_plumbing_lead",
+          arguments: JSON.stringify({
+            phone: "8645550199",
+            service: "Well Pump",
+            message: "No water at Lake Secession house",
+            city: "Iva",
+            urgency: "emergency"
+          })
+        }
+      }]
+    }
+  });
+  assert.equal(nested.status, 200);
+  assert.equal(h.intakes.length, 2);
+  assert.equal(h.intakes[1].urgency, "emergency");
+  assert.equal([...h.sessions.values()][1].external_call_id, "vapi:call_nested_456");
+});
+
+test("unauthenticated or incomplete webhook payloads are rejected", async () => {
+  const h = harness();
+  const missingPhone = await h.send({ service: "Other", message: "Need a plumber" });
+  assert.equal(missingPhone.status, 400);
+  const missingIssue = await h.send({ phone: "8645550100", service: "Other" });
+  assert.equal(missingIssue.status, 400);
 });
