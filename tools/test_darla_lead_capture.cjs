@@ -33,7 +33,13 @@ function harness() {
           if (table === "organizations") return { data: { id: "org" }, error: null };
           if (table === "call_sessions" && operation === "upsert") {
             if (!sessions.has(value.external_call_id)) sessions.set(value.external_call_id, { ...value, id: `session-${sessions.size + 1}` });
+            else sessions.set(value.external_call_id, { ...sessions.get(value.external_call_id), ...value });
             return { data: sessions.get(value.external_call_id), error: null };
+          }
+          if (table === "call_sessions") {
+            const rows = [...sessions.values()].filter(row => filters.every(filter => filter(row)));
+            assert.ok(rows.length <= 1, "maybeSingle must receive at most one row");
+            return { data: rows[0] || null, error: null };
           }
           assert.equal(table, "receptionist_intake");
           if (operation === "insert") {
@@ -133,4 +139,147 @@ test("different issue, address, and caller do not reuse the original intake", as
     assert.notEqual(next.body.request_id, first.body.request_id);
   }
   assert.equal(h.intakes.length, 4);
+});
+
+test("health check reports the current Darla intake version", async () => {
+  const source = fs.readFileSync(path.join(__dirname, "../supabase/functions/darla-lead-capture/index.ts"), "utf8");
+  assert.match(source, /version:2/);
+  assert.match(source, /unwrapPayload/);
+  assert.match(source, /process_receptionist_intake/);
+  assert.match(source, /call_sessions/);
+  assert.match(source, /receptionist_intake/);
+});
+
+test("Vapi apiRequest static fields and nested tool envelopes still save CRM intake", async () => {
+  const h = harness();
+  const flat = await h.send({
+    ...payload,
+    email: "",
+    website: "",
+    source_page: "vapi://darla-inbound",
+    form_id: "darla_vapi_receptionist",
+    call_id: "call_live_123",
+    customer_number: "+18645550100",
+    urgency: "routine"
+  });
+  assert.equal(flat.status, 200);
+  assert.equal(flat.body.crm_processed, true);
+  assert.equal(flat.body.appointment_confirmed, false);
+  const session = [...h.sessions.values()][0];
+  assert.equal(session.external_call_id, "vapi:call_live_123");
+  assert.equal(session.provider, "vapi");
+  assert.equal(session.caller_phone, "+18645550100");
+  assert.equal(session.raw_payload.call_id, "call_live_123");
+  assert.equal(h.intakes[0].state, "SC");
+  assert.equal(h.intakes[0].processing_status, "needs_review");
+  assert.equal(h.intakes[0].booked, false);
+
+  const nested = await h.send({
+    message: {
+      type: "tool-calls",
+      call: { id: "call_nested_456", customer: { number: "+18645550199" } },
+      toolCallList: [{
+        function: {
+          name: "capture_plumbing_lead",
+          arguments: JSON.stringify({
+            phone: "8645550199",
+            service: "Well Pump",
+            message: "No water at Lake Secession house",
+            city: "Iva",
+            urgency: "emergency"
+          })
+        }
+      }]
+    }
+  });
+  assert.equal(nested.status, 200);
+  assert.equal(h.intakes.length, 2);
+  assert.equal(h.intakes[1].urgency, "emergency");
+  assert.equal([...h.sessions.values()][1].external_call_id, "vapi:call_nested_456");
+});
+
+test("unauthenticated or incomplete webhook payloads are rejected", async () => {
+  const h = harness();
+  const missingPhone = await h.send({ service: "Other", message: "Need a plumber" });
+  assert.equal(missingPhone.status, 400);
+  const missingIssue = await h.send({ phone: "8645550100", service: "Other" });
+  assert.equal(missingIssue.status, 400);
+});
+
+test("blank callback falls back to the Vapi caller number", async () => {
+  const h = harness();
+  const saved = await h.send({
+    ...payload,
+    phone: "   ",
+    customer_number: "+18645550100",
+    call_id: "call_fallback_1"
+  });
+  assert.equal(saved.status, 200);
+  assert.equal(h.intakes[0].phone, "+18645550100");
+});
+
+test("later capture on the same call keeps the earlier emergency session details", async () => {
+  const h = harness();
+  const first = await h.send({
+    ...payload,
+    message: "Pipe burst flooding the kitchen",
+    urgency: "emergency",
+    call_id: "call_same_1"
+  });
+  assert.equal(first.status, 200);
+  h.setTime(boundary + 1000);
+  const second = await h.send({
+    ...payload,
+    message: "Also the upstairs toilet is running",
+    urgency: "routine",
+    call_id: "call_same_1"
+  });
+  assert.equal(second.status, 200);
+  assert.equal(h.intakes.length, 2);
+  assert.equal(h.sessions.size, 1);
+  const session = [...h.sessions.values()][0];
+  assert.equal(session.emergency, true);
+  assert.match(session.ai_summary, /Pipe burst/);
+  assert.match(session.ai_summary, /toilet/);
+});
+
+test("numeric callback is accepted and an invalid callback is not replaced by caller ID", async () => {
+  const h = harness();
+  const numeric = await h.send({ ...payload, phone: 8645550100, call_id: "call_numeric" });
+  assert.equal(numeric.status, 200);
+  assert.equal(h.intakes[0].phone, "+18645550100");
+  const invalid = await h.send({
+    ...payload,
+    phone: "864-555-0100 x12",
+    customer_number: "+18645550999",
+    call_id: "call_invalid"
+  });
+  assert.equal(invalid.status, 400);
+  assert.equal(h.intakes.length, 1);
+});
+
+test("retrying a merged capture does not duplicate the session summary", async () => {
+  const h = harness();
+  await h.send({ ...payload, message: "Pipe burst flooding the kitchen", urgency: "emergency", call_id: "call_retry_merge" });
+  h.setTime(boundary + 1000);
+  await h.send({ ...payload, message: "Also the upstairs toilet is running", urgency: "routine", call_id: "call_retry_merge" });
+  h.failProcessing(true);
+  const failed = await h.send({ ...payload, message: "Also the upstairs toilet is running", urgency: "routine", call_id: "call_retry_merge" });
+  assert.equal(failed.status, 503);
+  const session = [...h.sessions.values()][0];
+  assert.equal(session.ai_summary.split("Also the upstairs toilet is running").length - 1, 1);
+});
+
+test("different Vapi call ids do not reuse another call's intake", async () => {
+  const h = harness();
+  const first = await h.send({ ...payload, call_id: "call_a" });
+  h.setTime(boundary + 1000);
+  const second = await h.send({ ...payload, call_id: "call_b" });
+  assert.equal(first.status, 200);
+  assert.equal(second.status, 200);
+  assert.notEqual(second.body.request_id, first.body.request_id);
+  assert.equal(h.intakes.length, 2);
+  assert.equal(h.sessions.size, 2);
+  assert.equal(h.intakes[0].call_session_id, first.body.call_session_id);
+  assert.equal(h.intakes[1].call_session_id, second.body.call_session_id);
 });

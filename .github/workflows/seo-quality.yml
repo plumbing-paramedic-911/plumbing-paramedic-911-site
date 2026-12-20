@@ -50,4 +50,4 @@ jobs:
       - name: Check Darla Vapi receptionist configuration
         run: |
           node --check integrations/vapi/create-darla-assistant.mjs
-          node --test tools/test_darla_config.cjs
+          node --test tools/test_darla_config.cjs tools/test_darla_lead_capture.cjs
