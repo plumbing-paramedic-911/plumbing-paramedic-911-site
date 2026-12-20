@@ -1,0 +1,60 @@
+/* Cutter Jax & Primer diagnostic wizard */
+#jax-diagnostic{scroll-margin-top:6.5rem}
+.jax-wizard{background:linear-gradient(180deg,#07111f 0%,#0d2b6b 42%,#f6f9fc 42%);border-radius:var(--r3);padding:28px 24px 32px;margin:0 0 48px;color:var(--ink);box-shadow:var(--sh3)}
+.jax-wizard-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px;color:#fff}
+.jax-wizard-head h2{color:#fff;margin:0 0 6px}
+.jax-wizard-head p{color:rgba(255,255,255,.82);max-width:640px}
+.jax-progress{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 22px;padding:0}
+.jax-progress li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.jax-progress li span{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18)}
+.jax-progress li.active{background:#fff;color:var(--blue-dk)}
+.jax-progress li.done{background:rgba(67,160,71,.9)}
+.jax-layout{display:grid;grid-template-columns:280px 1fr;gap:24px;background:#fff;border-radius:var(--r2);padding:22px;border:1.5px solid var(--line)}
+.jax-guide img{width:100%;height:auto;border-radius:var(--r2);background:#07111f}
+.jax-bubble{margin-top:12px;background:var(--blue-xlt);border-radius:var(--r);padding:14px}
+.jax-bubble strong{display:block;font-family:var(--ff-head);letter-spacing:.4px;margin-bottom:6px}
+.jax-bubble p{margin:0;color:var(--ink2);font-size:.92rem}
+.jax-primer-note{margin-top:8px!important;color:var(--ink3)!important;font-size:.8rem!important}
+.jax-lead,.jax-kicker{color:var(--ink2);margin:0 0 16px}
+.jax-kicker{font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+.jax-symptom-grid,.jax-pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.jax-symptom,.jax-option,.jax-pack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border:2px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;font-family:var(--ff-body)}
+.jax-symptom:hover,.jax-option:hover,.jax-pack:hover,.jax-symptom.selected,.jax-option.selected,.jax-pack.selected{border-color:var(--blue);background:var(--blue-xlt)}
+.jax-symptom-icon{font-size:1.4rem}
+.jax-symptom-name,.jax-pack strong{font-family:var(--ff-head);font-size:1.05rem}
+.jax-symptom-start,.jax-pack-price{color:var(--green-dk);font-weight:800}
+.jax-symptom-blurb,.jax-pack-detail{color:var(--ink3);font-size:.82rem}
+.jax-option-list{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.jax-option{width:100%}
+.jax-pack.recommended{box-shadow:0 0 0 3px rgba(67,160,71,.18)}
+.jax-pack-tier{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.jax-addon-list{display:flex;flex-direction:column;gap:8px;margin:8px 0 18px}
+.jax-addon{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r)}
+.jax-addon small{display:block;color:var(--ink3)}
+.jax-timing{border:1.5px solid var(--line);border-radius:var(--r);padding:12px;margin:0 0 16px}
+.jax-timing legend{font-weight:700;padding:0 6px}
+.jax-timing label{display:block;margin:6px 0}
+.jax-total{background:var(--bg);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.jax-total div{display:flex;justify-content:space-between;gap:12px;margin:4px 0}
+.jax-total-main{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:1.1rem}
+.jax-disclaimer,.jax-verify{font-size:.85rem;color:var(--ink2);background:#fff8e1;border:1px solid #ffe082;border-radius:var(--r);padding:10px 12px}
+.jax-nav-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.jax-drop{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;border:2px dashed #90CAF9;border-radius:var(--r2);padding:28px 16px;background:var(--blue-xlt);cursor:pointer;text-align:center}
+.jax-drop.drag{border-color:var(--green);background:var(--green-xlt)}
+.jax-drop input{max-width:100%}
+.jax-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.jax-thumb{position:relative;width:96px;margin:0}
+.jax-thumb img{width:96px;height:96px;object-fit:cover;border-radius:10px}
+.jax-thumb button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer}
+.jax-lead-form label{display:block;margin:12px 0;font-weight:600}
+.jax-lead-form input,.jax-lead-form textarea{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #bccbd9;border-radius:6px;font:inherit}
+.jax-confirm{background:#fff;border-radius:var(--r2);padding:28px;border:1.5px solid var(--line)}
+.jax-nav-row .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+@media(max-width:860px){
+  .jax-layout{grid-template-columns:1fr}
+  .jax-guide{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+  .jax-guide img{width:96px}
+  .jax-symptom-grid,.jax-pack-grid{grid-template-columns:1fr}
+  .jax-progress li{font-size:.72rem;padding:5px 8px}
+  .jax-wizard{padding:18px 12px 22px;background:linear-gradient(180deg,#07111f 0%,#0d2b6b 28%,#f6f9fc 28%)}
+}
