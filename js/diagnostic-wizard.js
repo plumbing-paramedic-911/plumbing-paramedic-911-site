@@ -18,7 +18,7 @@
     answers: {},
     questionIndex: 0,
     photos: [],
-    packageId: "better",
+    packageId: "",
     addonIds: [],
     timing: "weekday",
     submitted: false,
@@ -104,7 +104,7 @@
           <label class="jax-drop" id="jaxDrop">
             <input id="jaxPhotoInput" type="file" accept="image/*" capture="environment" multiple>
             <strong>Drop photos here or tap to use the camera</strong>
-            <span>JPG, PNG, or HEIC. We'll keep them with your request notes.</span>
+            <span>JPG, PNG, or HEIC. Photos stay on this device. We'll note how many you added, and the office may ask you to send them.</span>
           </label>
           <div class="jax-thumbs">${thumbs}</div>
           <div class="jax-nav-row">
@@ -125,13 +125,13 @@
       <button type="button" class="jax-pack${state.packageId === p.id ? " selected" : ""}${rec.recommended === p.id ? " recommended" : ""}" data-pack="${p.id}">
         <span class="jax-pack-tier">${p.tier}${rec.recommended === p.id ? " · Cutter's pick" : ""}</span>
         <strong>${p.name}</strong>
-        <span class="jax-pack-price">${p.price ? money(p.price) : "Quoted after we see it"}</span>
+        <span class="jax-pack-price">${engine.packagePriceLabel(p)}</span>
         <span class="jax-pack-detail">${p.detail}</span>
       </button>`).join("");
-    const addons = rec.addons.map((a) => `
+    const addons = (tot.availableAddons || rec.addons).map((a) => `
       <label class="jax-addon">
         <input type="checkbox" data-addon="${a.id}" ${state.addonIds.includes(a.id) ? "checked" : ""}>
-        <span><strong>${a.name}</strong><small>${a.membership ? "$" + a.monthly + "–$" + engine.PROTECTION_PLAN.monthlyMax + "/mo · " + engine.PROTECTION_PLAN.summary : money(a.price)}</small></span>
+        <span><strong>${a.name}</strong><small>${a.membership ? "$" + a.monthly + "–$" + engine.PROTECTION_PLAN.monthlyMax + "/mo · " + engine.PROTECTION_PLAN.summary + ' · published VIP Diamond Plan details are on <a href="/membership/">the membership page</a>' : money(a.price)}</small></span>
       </label>`).join("");
     return `${progress()}
       <div class="jax-layout">
@@ -151,10 +151,10 @@
             <label><input type="radio" name="jax-timing" value="holiday" ${state.timing === "holiday" ? "checked" : ""}> Holiday · $158</label>
           </fieldset>
           <div class="jax-total">
-            <div><span>Selected package</span><strong>${money(tot.package.price)}</strong></div>
+            <div><span>Selected package</span><strong>${engine.packagePriceLabel(tot.package)}</strong></div>
             <div><span>Add-ons</span><strong>${money(tot.addonTotal)}</strong></div>
             <div><span>Service / diagnostic call</span><strong>${money(tot.serviceCall)}</strong></div>
-            <div class="jax-total-main"><span>Estimated visit total</span><strong>${money(tot.estimatedVisitTotal)}</strong></div>
+            <div class="jax-total-main"><span>Estimated visit total</span><strong>${tot.quoted ? money(tot.estimatedVisitTotal) + " + repair quoted on site" : money(tot.estimatedVisitTotal)}</strong></div>
             ${tot.monthly ? `<p>Protection Plan add-on: $${tot.monthly}/mo, billed separately.</p>` : ""}
           </div>
           <p class="jax-disclaimer">${engine.DISCLAIMER} ${engine.SERVICE_CALL_COPY}</p>
@@ -184,7 +184,7 @@
         ${jaxAside("Leave your name and number. We'll call to confirm the visit. I don't take card numbers on this form.")}
         <div>
           <h2>Send this diagnostic to the office</h2>
-          <p class="jax-lead">${tot.package.tier}: ${tot.package.name} · estimated visit total ${money(tot.estimatedVisitTotal)} including the ${money(tot.serviceCall)} service call.</p>
+          <p class="jax-lead">${tot.package.tier}: ${tot.package.name} · ${tot.quoted ? "repair quoted on site after the " + money(tot.serviceCall) + " service call" : "estimated visit total " + money(tot.estimatedVisitTotal) + " including the " + money(tot.serviceCall) + " service call"}.</p>
           <form class="jax-lead-form" id="jaxDiagnosticForm">
             <div class="form-success" role="status">Request received.</div>
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -209,6 +209,14 @@
 
   function bind() {
     root.querySelectorAll("[data-symptom]").forEach((btn) => btn.addEventListener("click", () => {
+      if (state.symptomId !== btn.dataset.symptom) {
+        state.photos.forEach((photo) => { if (photo.preview) URL.revokeObjectURL(photo.preview); });
+        state.photos = [];
+        state.addonIds = [];
+        state.packageId = "";
+        state.timing = "weekday";
+        state.submitted = false;
+      }
       state.symptomId = btn.dataset.symptom;
       state.answers = {};
       state.questionIndex = 0;
@@ -217,10 +225,17 @@
     root.querySelectorAll("[data-answer]").forEach((btn) => btn.addEventListener("click", () => {
       const q = engine.questionsFor(state.symptomId)[state.questionIndex];
       state.answers[q.id] = btn.dataset.answer;
+      if (q.id === "when" && ["weekday", "after", "midnight", "holiday"].includes(btn.dataset.answer)) {
+        state.timing = btn.dataset.answer;
+      }
       render();
     }));
     root.querySelectorAll("[data-pack]").forEach((btn) => btn.addEventListener("click", () => {
       state.packageId = btn.dataset.pack;
+      const rec = engine.recommend(state.symptomId, state.answers);
+      const pack = (rec.packages || []).find((p) => p.id === state.packageId);
+      const included = new Set((pack && pack.includes) || []);
+      state.addonIds = state.addonIds.filter((id) => !included.has(id));
       render();
     }));
     root.querySelectorAll("[data-addon]").forEach((box) => box.addEventListener("change", () => {
@@ -328,14 +343,15 @@
       totals: tot,
       photos: state.photos,
       timing: state.timing,
-    }) + (notes ? "\nCustomer notes: " + notes : "");
+      notes,
+    });
     const payload = {
       name: String(data.get("name") || ""),
       phone: String(data.get("phone") || ""),
       email: String(data.get("email") || ""),
       city: String(data.get("city") || ""),
       address: String(data.get("address") || ""),
-      service: "Cutter Jax diagnostic: " + ((rec.symptom && rec.symptom.label) || state.symptomId),
+      service: "Cutter Jax diagnostic: " + (engine.crmSymptomLabel(rec.symptom, state.answers) || state.symptomId),
       message,
       website: String(data.get("website") || ""),
       source_page: "/pricing/",
@@ -343,7 +359,7 @@
       analytics_visitor_id: window.PP911Insights && window.PP911Insights.visitorId() || "",
       analytics_session_id: window.PP911Insights && window.PP911Insights.sessionId() || "",
     };
-    window.PP911_CURRENT_ESTIMATE = {
+    window.PP911_WIZARD_ESTIMATE = {
       source: "cutter-jax-diagnostic",
       symptom: state.symptomId,
       package: tot.package,

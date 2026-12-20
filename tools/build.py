@@ -2417,7 +2417,7 @@ def render_pricing():
         </div>
         <div id="jax-diagnostic-app">Loading the diagnostic wizard…</div>
       </section>
-      <link rel="stylesheet" href="/css/diagnostic-wizard.css?v=20261220-jax1">
+      <link rel="stylesheet" href="/css/diagnostic-wizard.css?v=20261220-jax3">
 
       <div id="current-service-call-pricing" style="background:var(--blue-xlt);border:1.5px solid #90CAF9;border-radius:var(--r2);padding:24px;margin-bottom:28px">
         <span class="label">Current service / diagnostic call</span>
@@ -2588,8 +2588,8 @@ def render_pricing():
 """
     scripts = (
         '<script>window.PP911_STRIPE_DEPOSIT={enabled:false,checkoutUrl:"",depositAmount:79,label:"Pay service-call deposit"};</script>\n'
-        '<script src="/js/diagnostic-engine.js?v=20261220-jax1" defer></script>\n'
-        '<script src="/js/diagnostic-wizard.js?v=20261220-jax1" defer></script>\n'
+        '<script src="/js/diagnostic-engine.js?v=20261220-jax3" defer></script>\n'
+        '<script src="/js/diagnostic-wizard.js?v=20261220-jax3" defer></script>\n'
     )
     return h + n + body + FOOTER_HTML + scripts + "</body>\n</html>\n"
 

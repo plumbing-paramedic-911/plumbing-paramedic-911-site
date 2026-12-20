@@ -37,6 +37,7 @@
     {
       id: "leaks",
       label: "Leaks & Burst Pipes",
+      crmLabel: "Leaks and pipes",
       icon: "💦",
       startingAt: 149,
       blurb: "Drips, hidden leaks, and active bursts.",
@@ -65,6 +66,7 @@
     {
       id: "emergency",
       label: "Emergency / Other",
+      crmLabel: "Emergency plumbing",
       icon: "🚨",
       startingAt: 79,
       blurb: "Active flooding, sewage, or something that can't wait.",
@@ -477,7 +479,7 @@
           recommended: "good",
           packages: [
             { id: "good", tier: "Good", name: "Repair the failed part", price: goodPrice, detail: "Thermostat, element, or similar repair from the published price book. Starting repairs are from $149; this package uses the common element/thermostat flat rate." },
-            { id: "better", tier: "Better", name: "Repair plus flush", price: goodPrice + 285, detail: "Repair the failed part, then flush the tank and replace the drain valve." },
+            { id: "better", tier: "Better", name: "Repair plus flush", price: goodPrice + 285, includes: ["flush"], detail: "Repair the failed part, then flush the tank and replace the drain valve." },
             { id: "best", tier: "Best", name: p.fortyLabel, price: p.forty, detail: "If you'd rather not keep putting parts on this heater, a 6-year 40-gallon replacement." },
           ],
         };
@@ -507,18 +509,18 @@
           ? [
               { id: "good", tier: "Good", name: "Stop the leak and make it safe", price: 349, detail: "Emergency isolation and a straightforward burst-pipe repair, published planning range starting at $349." },
               { id: "better", tier: "Better", name: "Burst pipe repair", price: 499, detail: "Typical burst repair when a short section of pipe and fittings need to be replaced." },
-              { id: "best", tier: "Best", name: "Burst repair plus shut-off upgrade", price: 634, detail: "Burst repair plus a new shut-off so the next leak is easier to control." },
+              { id: "best", tier: "Best", name: "Burst repair plus shut-off upgrade", price: 634, includes: ["shutoff"], detail: "Burst repair plus a new shut-off so the next leak is easier to control." },
             ]
           : hidden
             ? [
                 { id: "good", tier: "Good", name: "Leak detection visit", price: 149, detail: "Find the leak before opening walls. Repair is quoted after detection." },
                 { id: "better", tier: "Better", name: "Detection plus accessible repair", price: 298, detail: "Detection and a straightforward accessible repair if the leak is reachable." },
-                { id: "best", tier: "Best", name: "Detection, camera, and repair planning", price: 544, detail: "Detection plus camera inspection when the path of the leak is unclear." },
+                { id: "best", tier: "Best", name: "Detection, camera, and repair planning", price: 544, includes: ["camera"], detail: "Detection plus camera inspection when the path of the leak is unclear." },
               ]
             : [
                 { id: "good", tier: "Good", name: "Visible leak repair", price: 149, detail: "Published starting price for a straightforward pipe or fitting leak." },
-                { id: "better", tier: "Better", name: "Leak repair with new shut-off", price: 284, detail: "Repair the leak and replace a worn shut-off valve." },
-                { id: "best", tier: "Best", name: "Leak repair, shut-off, and supply connector", price: 399, detail: "Repair plus common connection parts, still inside the published $149–$399 leak range." },
+                { id: "better", tier: "Better", name: "Leak repair with new shut-off", price: 284, includes: ["shutoff"], detail: "Repair the leak and replace a worn shut-off valve." },
+                { id: "best", tier: "Best", name: "Leak repair, shut-off, and supply connector", price: 399, includes: ["shutoff"], detail: "Repair plus common connection parts, still inside the published $149–$399 leak range." },
               ],
       };
     }
@@ -534,7 +536,7 @@
           packages: [
             { id: "good", tier: "Good", name: "Main drain clear with J-cable", price: 485, detail: "Price book 02-05, up to 25 ft, regular hours." },
             { id: "better", tier: "Better", name: "Main line hydro jet, up to 100 ft", price: 595, detail: "Price book 02-07 when grease, roots, or a full backup need jetting." },
-            { id: "best", tier: "Best", name: "Jet the main and camera the line", price: 1090, detail: "Hydro jet plus sewer camera inspection so we can see what's left in the pipe." },
+            { id: "best", tier: "Best", name: "Jet the main and camera the line", price: 1090, includes: ["camera"], detail: "Hydro jet plus sewer camera inspection so we can see what's left in the pipe." },
           ],
         };
       }
@@ -545,23 +547,23 @@
         packages: [
           { id: "good", tier: "Good", name: a.fixture === "toilet" ? "Clear toilet with hand auger" : "Clear sink, tub, or shower with hand snake", price: a.fixture === "toilet" ? 225 : 245, detail: "Price book fixture clearing, regular hours." },
           { id: "better", tier: "Better", name: "Branch drain hydro jet", price: 325, detail: "Price book 01-10 when a hand snake is not enough." },
-          { id: "best", tier: "Best", name: "Jet plus camera inspection", price: 720, detail: "Clear the line and camera it so a repeat clog has a documented cause." },
+          { id: "best", tier: "Best", name: "Jet plus camera inspection", price: 720, includes: ["camera"], detail: "Clear the line and camera it so a repeat clog has a documented cause." },
         ],
       };
     }
 
     if (symptomId === "fixtures") {
-      const replace = a.problem === "replace" || a.supply === "have" || a.supply === "need";
+      const replace = a.problem === "replace";
       if (a.fixture === "toilet") {
         return {
           path: replace ? "replace" : "repair",
           verify: a.count !== "one",
-          recommended: replace ? "better" : "good",
+          recommended: replace ? (a.supply === "have" ? "good" : "better") : "good",
           packages: replace
             ? [
                 { id: "good", tier: "Good", name: "Install a toilet you supply", price: 425, detail: "Price book 06-24, materials included." },
                 { id: "better", tier: "Better", name: "Install elongated toilet, we supply", price: 495, detail: "Price book 06-33, 10–12 inch rough." },
-                { id: "best", tier: "Best", name: "Toilet install plus shut-off and supply", price: 745, detail: "We-supply toilet install plus shut-off valve and supply connector." },
+                { id: "best", tier: "Best", name: "Toilet install plus shut-off and supply", price: 745, includes: ["shutoff", "supply"], detail: "We-supply toilet install plus shut-off valve and supply connector." },
               ]
             : [
                 { id: "good", tier: "Good", name: "Rebuild toilet tank", price: 245, detail: "Price book 05-06, flapper and fill valve." },
@@ -574,18 +576,24 @@
         return {
           path: replace ? "replace" : "repair",
           verify: a.count !== "one",
-          recommended: "better",
-          packages: [
-            { id: "good", tier: "Good", name: "Install a disposal you supply", price: 285, detail: "Price book 03-04." },
-            { id: "better", tier: "Better", name: "1/2 HP disposal installed", price: 485, detail: "Price book 03-05, parts included." },
-            { id: "best", tier: "Best", name: "3/4 HP disposal installed", price: 595, detail: "Price book 03-06, parts included." },
-          ],
+          recommended: replace ? (a.supply === "have" ? "good" : "better") : "good",
+          packages: replace
+            ? [
+                { id: "good", tier: "Good", name: "Install a disposal you supply", price: 285, detail: "Price book 03-04." },
+                { id: "better", tier: "Better", name: "1/2 HP disposal installed", price: 485, detail: "Price book 03-05, parts included." },
+                { id: "best", tier: "Best", name: "3/4 HP disposal installed", price: 595, detail: "Price book 03-06, parts included." },
+              ]
+            : [
+                { id: "good", tier: "Good", name: "Disposal repair", price: 149, detail: "Published disposal repair starting price for a jam, leak, or failed unit that can still be saved." },
+                { id: "better", tier: "Better", name: "Disposal repair, typical complete", price: 229, detail: "Repair with standard parts under normal access, inside the published $149–$299 range." },
+                { id: "best", tier: "Best", name: "1/2 HP disposal installed", price: 485, detail: "If the repair will not last, install a new 1/2 HP disposal from the price book." },
+              ],
         };
       }
       return {
         path: replace ? "replace" : "repair",
         verify: a.count !== "one",
-        recommended: replace ? "better" : "good",
+          recommended: replace ? (a.supply === "have" ? "good" : "better") : "good",
         packages: replace
           ? [
               { id: "good", tier: "Good", name: "Faucet install, you supply", price: 249, detail: "Published faucet-install starting price." },
@@ -594,7 +602,7 @@
             ]
           : [
               { id: "good", tier: "Good", name: "Faucet or shower repair", price: 115, detail: "Starting fixture repair, aligned with published supply-connector work." },
-              { id: "better", tier: "Better", name: "Repair plus new shut-offs", price: 250, detail: "Repair the fixture and replace worn shut-off valves." },
+              { id: "better", tier: "Better", name: "Repair plus new shut-offs", price: 250, includes: ["shutoff"], detail: "Repair the fixture and replace worn shut-off valves." },
               { id: "best", tier: "Best", name: "Replace the faucet", price: 349, detail: "When a repair won't hold, install a replacement faucet." },
             ],
       };
@@ -640,9 +648,9 @@
       recommended: "good",
       callFirst: a.danger === "yes" || a.kind === "flood" || a.kind === "sewage",
       packages: [
-        { id: "good", tier: "Good", name: "Emergency diagnostic and stabilize", price: 0, detail: "We dispatch, stop the damage, and quote the repair before work begins. Package price is the repair after diagnosis." },
-        { id: "better", tier: "Better", name: "Stabilize plus common emergency repair", price: 349, detail: "Published burst-pipe / emergency repair starting point after the service call." },
-        { id: "best", tier: "Best", name: "Emergency repair plus camera or leak check", price: 744, detail: "Emergency repair starting point plus camera inspection when the cause is unclear." },
+        { id: "good", tier: "Good", name: "Emergency diagnostic and stabilize", price: null, quoted: true, detail: "We dispatch, stop the damage, and quote the repair before work begins. Package price is the repair after diagnosis." },
+        { id: "better", tier: "Better", name: "Stabilize plus common emergency repair", price: 349, detail: "Published emergency repair starting point after the service call." },
+        { id: "best", tier: "Best", name: "Emergency repair plus camera or leak check", price: 744, includes: ["camera"], detail: "Emergency repair starting point plus camera inspection when the cause is unclear." },
       ],
     };
   }
@@ -663,26 +671,44 @@
     };
   }
 
-  function selectedAddons(symptomId, addonIds) {
+  function includedAddonIds(pack) {
+    return new Set((pack && pack.includes) || []);
+  }
+
+  function availableAddons(symptomId, pack) {
+    const included = includedAddonIds(pack);
+    return (ADDONS[symptomId] || []).filter((item) => !included.has(item.id));
+  }
+
+  function selectedAddons(symptomId, addonIds, pack) {
     const ids = new Set(addonIds || []);
-    return (ADDONS[symptomId] || []).filter((item) => ids.has(item.id));
+    return availableAddons(symptomId, pack).filter((item) => ids.has(item.id));
+  }
+
+  function packagePriceLabel(pack) {
+    if (!pack) return "";
+    if (pack.quoted || pack.price == null) return "Quoted after we see it";
+    return money(pack.price);
   }
 
   function totals(symptomId, answers, packageId, addonIds, timing) {
     const rec = recommend(symptomId, answers);
     if (rec.locked) return rec;
     const pack = rec.packages.find((p) => p.id === packageId) || rec.packages[0];
-    const addons = selectedAddons(symptomId, addonIds);
+    const addons = selectedAddons(symptomId, addonIds, pack);
     const addonTotal = addons.reduce((sum, item) => sum + (item.price || 0), 0);
     const monthly = addons.reduce((sum, item) => sum + (item.monthly || 0), 0);
     const serviceCall = SERVICE_CALL[timing] || SERVICE_CALL.weekday;
-    const repairTotal = (pack.price || 0) + addonTotal;
+    const quoted = !!(pack.quoted || pack.price == null);
+    const repairTotal = (quoted ? 0 : pack.price || 0) + addonTotal;
     return {
       locked: false,
       package: pack,
       addons,
+      availableAddons: availableAddons(symptomId, pack),
       addonTotal,
       monthly,
+      quoted,
       repairTotal,
       serviceCall,
       estimatedVisitTotal: repairTotal + serviceCall,
@@ -691,27 +717,42 @@
     };
   }
 
+  function crmSymptomLabel(symptom, answers) {
+    const a = answers || {};
+    if (symptom && symptom.id === "leaks") {
+      if (a.where === "burst" || a.active === "gushing") return "Burst pipe leak";
+      return symptom.crmLabel || "Leaks and pipes";
+    }
+    return (symptom && (symptom.crmLabel || symptom.label)) || "";
+  }
+
   function leadMessage(payload) {
     const rec = payload.recommendation || {};
     const tot = payload.totals || {};
     const answers = payload.answers || {};
     const photos = payload.photos || [];
+    const notes = String(payload.notes || "").trim();
+    const symptom = payload.symptom || rec.symptom;
     const lines = [
       "Cutter Jax diagnostic wizard",
-      "Symptom: " + ((payload.symptom && payload.symptom.label) || payload.symptomId || ""),
+      "Symptom: " + (crmSymptomLabel(symptom, answers) || payload.symptomId || ""),
       "Path: " + (rec.path || ""),
       "Answers: " + Object.keys(answers).map((k) => k + "=" + answers[k]).join("; "),
       "Selected package: " + ((tot.package && tot.package.tier + " — " + tot.package.name) || ""),
-      "Package price: " + money(tot.package && tot.package.price),
+      "Package price: " + packagePriceLabel(tot.package),
       "Add-ons: " + ((tot.addons || []).map((a) => a.name + (a.monthly ? " ($" + a.monthly + "/mo)" : " (" + money(a.price) + ")")).join(", ") || "none"),
-      "Repair/install total: " + money(tot.repairTotal),
+      "Repair/install total: " + (tot.quoted ? "Quoted after we see it" : money(tot.repairTotal)),
       "Service call (" + (payload.timing || "weekday") + "): " + money(tot.serviceCall) + " charged separately",
-      "Estimated visit total: " + money(tot.estimatedVisitTotal),
-      "Photos: " + (photos.length ? photos.map((p) => p.name + " (" + p.width + "x" + p.height + ", " + p.bytes + " bytes)").join(", ") : "none"),
+      "Estimated visit total: " + (tot.quoted ? money(tot.estimatedVisitTotal) + " plus repair quoted on site" : money(tot.estimatedVisitTotal)),
+      "Photos: " + (photos.length ? photos.map((p) => p.name + " (" + p.width + "x" + p.height + ", " + p.bytes + " bytes)").join(", ") + ". Image files were not uploaded; office may ask the customer to send them." : "none"),
       rec.verify ? "Needs on-site verification." : "Answers complete.",
       DISCLAIMER,
     ];
-    return lines.join("\n").slice(0, 2900);
+    const notesLine = notes ? "Customer notes: " + notes : "";
+    const budget = 3000;
+    const reserved = notesLine ? notesLine.length + 1 : 0;
+    const body = lines.join("\n").slice(0, Math.max(0, budget - reserved));
+    return (notesLine ? body + "\n" + notesLine : body).slice(0, budget);
   }
 
   return {
@@ -727,6 +768,10 @@
     questionsFor,
     answersComplete,
     recommend,
+    selectedAddons,
+    availableAddons,
+    packagePriceLabel,
+    crmSymptomLabel,
     totals,
     leadMessage,
   };

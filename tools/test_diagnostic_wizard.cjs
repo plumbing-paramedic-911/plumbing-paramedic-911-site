@@ -72,6 +72,64 @@ test("lead message includes symptom, package, photos metadata, and stays under t
   assert.ok(message.length < 3000);
 });
 
+test("fixture repair stays a repair even if the supply question is answered", () => {
+  const rec = engine.recommend("fixtures", {
+    fixture: "faucet", problem: "running", supply: "need", count: "one",
+  });
+  assert.equal(rec.path, "repair");
+  assert.equal(rec.packages[0].name, "Faucet or shower repair");
+});
+
+test("a disposal repair request is not priced as a replacement", () => {
+  const rec = engine.recommend("fixtures", {
+    fixture: "disposal", problem: "running", supply: "repair", count: "one",
+  });
+  assert.equal(rec.path, "repair");
+  assert.equal(rec.packages[0].price, 149);
+  assert.match(rec.packages[0].name, /repair/i);
+});
+
+test("a customer-supplied toilet recommends the customer-supplied install", () => {
+  const rec = engine.recommend("fixtures", {
+    fixture: "toilet", problem: "replace", supply: "have", count: "one",
+  });
+  assert.equal(rec.recommended, "good");
+  assert.match(rec.packages[0].name, /you supply/);
+});
+
+test("included package work is not charged again as an add-on", () => {
+  const answers = {
+    issue: "no_hot", fuel: "electric", age: "under8", leak_spot: "none", household: "small", location: "garage",
+  };
+  const tot = engine.totals("water_heater", answers, "better", ["flush", "expansion"], "weekday");
+  assert.equal(tot.addons.some((item) => item.id === "flush"), false);
+  assert.equal(tot.addonTotal, 295);
+});
+
+test("emergency Good package is quoted on site instead of showing a zero repair price", () => {
+  const answers = {kind: "other", danger: "contained", when: "midnight", occupancy: "yes"};
+  const rec = engine.recommend("emergency", answers);
+  assert.equal(rec.packages[0].quoted, true);
+  assert.equal(engine.packagePriceLabel(rec.packages[0]), "Quoted after we see it");
+  const tot = engine.totals("emergency", answers, "good", [], "midnight");
+  assert.equal(tot.quoted, true);
+  assert.equal(tot.serviceCall, 158);
+});
+
+test("routine leak leads do not use emergency keywords", () => {
+  const answers = {where: "fixture", active: "drip", shutoff: "yes", visible: "yes", property: "home"};
+  const rec = engine.recommend("leaks", answers);
+  const tot = engine.totals("leaks", answers, "good", [], "weekday");
+  const label = engine.crmSymptomLabel(rec.symptom, answers);
+  const message = engine.leadMessage({
+    symptom: rec.symptom, symptomId: "leaks", answers, recommendation: rec, totals: tot, timing: "weekday",
+    notes: "Please call after 3",
+  });
+  assert.equal(label, "Leaks and pipes");
+  assert.doesNotMatch(label + " " + message, /burst|gushing|flood|emergency/i);
+  assert.match(message, /Please call after 3/);
+});
+
 test("the generated pricing page and homepage use Primer and current service-call copy", () => {
   const pricing = fs.readFileSync(path.join(root, "pricing", "index.html"), "utf8");
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
