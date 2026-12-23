@@ -1317,7 +1317,7 @@ CITIES = {
             ("Do you fix well pumps in the Laurens area?",
              "Yes. We service submersible and jet pumps, pressure tanks and pressure switches on rural properties around Laurens, Clinton, Gray Court and Cross Hill. Same-day service is typical."),
             ("What's your warranty on plumbing work in Laurens?",
-             "Our workmanship carries a 2-year warranty on every job except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge. Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty."),
+             "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
             ("How fast can you get to Laurens in an emergency?",
              "Dispatch is 24/7, including weekends and holidays. Call (864) 446-8911 for the current ETA, because active jobs and weather change it."),
             ("Does a repair cost more at night or on a weekend?",
@@ -1502,7 +1502,7 @@ def city_faqs(c):
         (f"Do you fix well pumps in the {c['city']} area?",
          f"Yes. We service submersible and jet well pumps, pressure tanks, and pressure switches across the {c['city']} area and rural surrounding properties. Same-day service is typical."),
         (f"What's your warranty on plumbing work in {c['city']}?",
-         f"Our workmanship carries a 2-year warranty on every job except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge. Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty."),
+         f"Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
     ] + list(c.get("faqs", []))
 
 
@@ -1918,7 +1918,7 @@ def render_about():
         <ul>
           <li><strong>Pricing should be transparent before we arrive.</strong> The traditional plumbing industry asks you to take it on faith — wait for a truck to show up, then wait for a verbal quote. We publish flat-rate prices online and confirm them in writing before any work begins.</li>
           <li><strong>The service call is posted, not hidden.</strong> The service / diagnostic call is $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, and $158 after midnight or on holidays, with no mileage or distance charge on top. The repair price is quoted in writing and approved before work begins.</li>
-          <li><strong>Quality should be warrantied.</strong> Our workmanship carries a 2-year warranty on every job except drain stoppage calls. If our work isn't right, we come back and fix it at no charge. Equipment carries the manufacturer's warranty.</li>
+          <li><strong>Quality should be warrantied.</strong> Equipment carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage calls. If our work isn't right, we come back and fix it at no charge.</li>
           <li><strong>Honesty about scope.</strong> If we find something hidden mid-job (extra leak behind a wall, rotted subfloor, a second issue upstream), we stop, explain, and re-quote before continuing.</li>
         </ul>
         <h3>Credentials &amp; recognition</h3>
@@ -2615,7 +2615,7 @@ def render_faq():
         ("Do you offer financing?",
          "Yes. In-house financing is available on any job over $500. We work with all credit profiles — there is no credit-score minimum. Ask at quote time and we'll walk you through the options."),
         ("What is your warranty?",
-         "Our workmanship carries a 2-year warranty on every job except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge. Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty."),
+         "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
         ("Do you charge for travel?",
          "No. Our flat-rate pricing includes travel within our normal service area — Abbeville, Greenwood, Anderson, Laurens, McCormick, and surrounding cities. There is no per-mile or distance surcharge."),
         ("Do you offer military, senior, or first-responder discounts?",
@@ -2687,7 +2687,7 @@ def render_reviews():
         ("How many reviews do you have?",
          "30-plus on Google and growing, with an A+ BBB rating. We are a one-truck operation, not a franchise with a call centre, so the count grows at the speed of actual jobs."),
         ("What is your warranty?",
-         "Our workmanship carries a 2-year warranty on every job except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge. Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty."),
+         "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
         ("Do I get the price before the work starts?",
          "Yes, in writing, and you approve it before anything begins. If we find something that changes the job \u2014 access, a code-required upgrade, a hidden condition \u2014 we stop, explain it and get your approval rather than putting it on the invoice afterward."),
         ("What happens if I am not happy with the work?",
@@ -2734,7 +2734,7 @@ def render_reviews():
       </div>
       <div class="grid-2" style="gap:24px;max-width:960px;margin:0 auto">
         <div class="card"><h3 style="margin:0 0 8px">A written price first</h3><p style="margin:0">You see the number and approve it before work starts. If the job changes, we stop and explain before going further \u2014 not afterwards on the invoice.</p></div>
-        <div class="card"><h3 style="margin:0 0 8px">A 2-year warranty</h3><p style="margin:0">On our workmanship, on every job except drain stoppage calls. If our work fails inside two years we come back and fix it at no charge. Equipment carries the manufacturer's warranty.</p></div>
+        <div class="card"><h3 style="margin:0 0 8px">A 2-year warranty</h3><p style="margin:0">Labor and workmanship on anything we install, except drain stoppage calls. If our work fails inside two years we come back and fix it at no charge. Equipment carries the manufacturer's warranty.</p></div>
         <div class="card"><h3 style="margin:0 0 8px">A licensed Master Plumber</h3><p style="margin:0">Eric Callaway, SC Master Plumber, in the plumbing trade since 1998. The licence and the phone number belong to the same person.</p></div>
         <div class="card"><h3 style="margin:0 0 8px">Published prices</h3><p style="margin:0">Our flat rates are <a href="/pricing/">on the website</a>, including the after-hours column. You can check the number before you call.</p></div>
       </div>
@@ -2953,7 +2953,7 @@ def main():
 <ul>
   <li><strong>Quotes</strong> are provided in writing before any work begins. The quoted price is the final price unless we discover hidden conditions, in which case we will stop, explain, and re-quote before continuing.</li>
   <li><strong>Payment</strong> is due on completion of work for cash, check, and card transactions. Financed jobs are governed by the financing agreement signed at the time of service.</li>
-  <li><strong>Warranty</strong>: our workmanship carries a 2-year warranty from the date of service on every job except drain stoppage (clog) calls. Equipment and parts carry the manufacturer's warranty only. It does not cover damage caused by misuse, unrelated future failures, or work performed by others on the same system after our visit.</li>
+  <li><strong>Warranty</strong>: equipment carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty from the date of service, except drain stoppage (clog) calls. It does not cover damage caused by misuse, unrelated future failures, or work performed by others on the same system after our visit.</li>
   <li><strong>Access</strong>: you authorize Plumbing Paramedic 911 staff to access the work area at the time of the appointment.</li>
   <li><strong>Permits</strong>: where municipal permits are required, we pull the permit at our standard rate; the permit fee is your responsibility.</li>
 </ul>
