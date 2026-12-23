@@ -16,10 +16,10 @@
   const SERVICE_CALL = { weekday: 79, after: 99, midnight: 158, holiday: 158 };
   const PROTECTION_PLAN = {
     id: "protection-plan",
-    name: "Plumbing Protection Plan",
-    monthly: 19,
-    monthlyMax: 29,
-    summary: "Annual inspection, 1 free drain cleaning, 10% off parts, and priority scheduling.",
+    name: "VIP Diamond Plan",
+    monthly: 17.99,
+    annual: 179,
+    summary: "Priority scheduling, no overtime charges, 15% off covered repairs, and an annual whole-home inspection.",
   };
   const DISCLAIMER =
     "Pricing is verified on site and may adjust if site conditions differ from answers provided.";
@@ -717,6 +717,22 @@
     };
   }
 
+  function addonLabel(item) {
+    return item.name + (item.monthly ? " ($" + item.monthly + "/mo)" : " (" + money(item.price) + ")");
+  }
+
+  function bookingSummary(tot) {
+    if (!tot || tot.locked || !tot.package) return "";
+    const head = tot.package.tier + ": " + tot.package.name;
+    const addons = (tot.addons || []).map(addonLabel);
+    const addonText = addons.length ? " · add-ons: " + addons.join(", ") : "";
+    if (tot.quoted) {
+      const extra = tot.addonTotal ? ", plus " + money(tot.addonTotal) + " in add-ons" : "";
+      return head + addonText + " · repair quoted on site after the " + money(tot.serviceCall) + " service call" + extra + ".";
+    }
+    return head + addonText + " · estimated visit total " + money(tot.estimatedVisitTotal) + " including the " + money(tot.serviceCall) + " service call.";
+  }
+
   function crmSymptomLabel(symptom, answers) {
     const a = answers || {};
     if (symptom && symptom.id === "leaks") {
@@ -740,7 +756,7 @@
       "Answers: " + Object.keys(answers).map((k) => k + "=" + answers[k]).join("; "),
       "Selected package: " + ((tot.package && tot.package.tier + " — " + tot.package.name) || ""),
       "Package price: " + packagePriceLabel(tot.package),
-      "Add-ons: " + ((tot.addons || []).map((a) => a.name + (a.monthly ? " ($" + a.monthly + "/mo)" : " (" + money(a.price) + ")")).join(", ") || "none"),
+      "Add-ons: " + ((tot.addons || []).map(addonLabel).join(", ") || "none"),
       "Repair/install total: " + (tot.quoted ? "Quoted after we see it" : money(tot.repairTotal)),
       "Service call (" + (payload.timing || "weekday") + "): " + money(tot.serviceCall) + " charged separately",
       "Estimated visit total: " + (tot.quoted ? money(tot.estimatedVisitTotal) + " plus repair quoted on site" : money(tot.estimatedVisitTotal)),
@@ -758,6 +774,7 @@
   return {
     SERVICE_CALL,
     PROTECTION_PLAN,
+    bookingSummary,
     DISCLAIMER,
     SERVICE_CALL_COPY,
     SYMPTOMS,
