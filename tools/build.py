@@ -112,7 +112,7 @@ FOOTER_HTML = """\
     <div class="footer-grid">
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><svg width="36" height="36" viewBox="0 0 42 42" fill="none" aria-hidden="true"><polygon points="21,1 27,8 36,8 36,17 42,21 36,25 36,34 27,34 21,41 15,34 6,34 6,25 0,21 6,17 6,8 15,8" fill="#1565C0"/><rect x="18" y="10" width="6" height="22" rx="1.5" fill="white"/><rect x="10" y="18" width="22" height="6" rx="1.5" fill="white"/></svg><strong style="color:white;font-family:var(--ff-head);font-size:1.05rem">PLUMBING PARAMEDIC 911</strong></div>
-        <p class="footer-brand-desc">SC Master Plumber serving Abbeville, Greenwood, Anderson &amp; Upstate South Carolina since 2015. In the plumbing trade since 1998. 24/7 emergency dispatch, upfront flat-rate pricing and job-specific written warranty terms.</p>
+        <p class="footer-brand-desc">SC Master Plumber serving Abbeville, Greenwood, Anderson &amp; Upstate South Carolina since 2015. In the plumbing trade since 1998. 24/7 emergency dispatch, upfront flat-rate pricing and a 2-year workmanship warranty.</p>
         <div class="footer-phone"><a href="tel:+18644468911">📞 (864) 446-8911</a></div>
         <div class="footer-tagline">When emergencies happen, we respond.</div>
         <address class="footer-addr">13 Callaway Dr<br>Abbeville, SC 29620<br><a href="mailto:plumbingparamedic911@gmail.com" style="color:rgba(255,255,255,.6)">plumbingparamedic911@gmail.com</a></address>
@@ -372,7 +372,7 @@ SERVICES = {
   <li>Camera inspection on request — see the inside of your pipe on a real video screen</li>
   <li>Hydro jetting for grease, scale, and root intrusion</li>
   <li>Honest assessment of whether you have a deeper issue (root damage, sewer-line collapse) and what it would cost to address</li>
-  <li>2-year warranty on the repair (excluding new clogs caused by new buildup)</li>
+  <li>2-year workmanship warranty on any pipe repair we make (clearing a stoppage is not covered, because new buildup can cause a new clog)</li>
 </ul>
 <h3>Why drains in Upstate SC clog the way they do</h3>
 <p>Abbeville and Greenwood have a lot of older housing stock — pre-1960 homes still on galvanized supply and cast-iron drain stacks. As cast iron ages, its inside surface gets rougher; everything that goes down a drain catches on it. That's why a 70-year-old house seems to clog twice a year and a brand-new build never does. Out in rural Abbeville and McCormick counties, septic systems mean that a clog can also be a full tank — we'll tell you before you spend on a snake.</p>
@@ -617,7 +617,7 @@ SERVICES = {
             ("Why does my well pump keep running?",
              "Three common reasons: a leak somewhere on the supply system, a failed check valve letting water drain back, or a pressure tank that has lost its air charge. Constant running burns out pumps quickly — call before the motor fails."),
             ("How much does it cost to replace a well pump in Upstate SC?",
-             "Submersible pump replacement runs $1,499 to $2,299 installed for most wells up to 200 feet, depending on pump horsepower. Wells deeper than 200 feet start at $2,299 and are quoted on measured depth, because extra drop pipe, wire and hoist labor add real cost. Jet pump replacement is $499 to $999. Both include the new pump, pull and reinstall labor, and 2-year warranty."),
+             "Submersible pump replacement runs $1,499 to $2,299 installed for most wells up to 200 feet, depending on pump horsepower. Wells deeper than 200 feet start at $2,299 and are quoted on measured depth, because extra drop pipe, wire and hoist labor add real cost. Jet pump replacement is $499 to $999. Both include the new pump, pull and reinstall labor, a 2-year workmanship warranty, and the manufacturer's warranty on the pump."),
             ("My water has a sulfur smell — is the pump bad?",
              "No — that's hydrogen sulfide gas, common in Upstate SC well water. It's a water-quality issue, not a pump issue. Aeration or activated-carbon filtration eliminates it. We can recommend a system after a basic water test."),
             ("How long does a submersible well pump last?",
@@ -739,7 +739,7 @@ SERVICES = {
 
     "tankless-water-heater-installation-repair": {
         "title": "Tankless Water Heater Install &amp; Repair | Abbeville SC | Plumbing Paramedic 911",
-        "description": "Tankless water heater installation and repair across Upstate SC. Flat-rate pricing, 2-year warranty, SC Master Plumber licensed. Call (864) 446-8911.",
+        "description": "Tankless water heater installation and repair across Upstate SC. Flat-rate pricing, 2-year workmanship warranty, SC Master Plumber licensed. Call (864) 446-8911.",
         "h1": "Tankless Water Heater Installation &amp; Repair",
         "badge": "● Endless Hot Water, Lower Energy Bills",
         "intro": "Running out of hot water halfway through a shower gets old fast. A tankless (on-demand) water heater heats water only when you need it — which means endless hot water and lower energy bills compared to a traditional tank.",
@@ -763,7 +763,7 @@ SERVICES = {
 <h3>Where we install</h3>
 <p>We install and repair tankless water heaters across Abbeville, Greenwood, Anderson, Laurens, McCormick, Ninety Six, Calhoun Falls, and Due West. Whether you're building new, replacing a failed tank heater, or upgrading for efficiency, we'll walk you through gas vs. electric, sizing for your household, and what the install involves — before you commit to anything.</p>
 <h3>What to expect</h3>
-<p>Like everything we do, you get a flat-rate price in writing before we start — no surprise charges — and a 2-year warranty on parts and labor. Most tankless installs are completed in a single day. Repairs are typically same-day.</p>
+<p>Like everything we do, you get a flat-rate price in writing before we start — no surprise charges — and a 2-year warranty on our workmanship, plus the manufacturer's warranty on the heater. Most tankless installs are completed in a single day. Repairs are typically same-day.</p>
 """,
         "faqs": [
             ("How much does a tankless water heater cost to install?",
@@ -873,7 +873,7 @@ SERVICES = {
   </section>
 """,
         "title": "Water Filtration &amp; Softener Systems | Abbeville SC | Plumbing Paramedic 911",
-        "description": "Whole-house water filtration and water softener installation in Abbeville, Greenwood, Anderson &amp; Upstate SC. Flat-rate pricing, 2-year warranty. Call (864) 446-8911.",
+        "description": "Whole-house water filtration and water softener installation in Abbeville, Greenwood, Anderson &amp; Upstate SC. Flat-rate pricing, manufacturer's warranty on equipment. Call (864) 446-8911.",
         "h1": "Water Filtration &amp; Softener Systems",
         "badge": "● Cleaner Water, Longer Appliance Life",
         "intro": "Hard water and well water can mean scale buildup on your fixtures, spotty dishes, dry skin, and shorter appliance life. A whole-house filtration or softener system fixes that at the source, before water ever reaches a faucet.",
@@ -1022,7 +1022,7 @@ SERVICE_PAGE_TPL = """\
   <section style="background:linear-gradient(135deg,var(--green-dk),var(--green));padding:64px 0">
     <div class="container" style="text-align:center">
       <h2 style="color:white;margin-bottom:10px">Ready to schedule?</h2>
-      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Upfront flat-rate pricing. 2-year warranty. No hidden fees.</p>
+      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Upfront flat-rate pricing. 2-year workmanship warranty. No hidden fees.</p>
       <a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a>
     </div>
   </section>
@@ -1088,7 +1088,7 @@ CITIES = {
   <li>Eric Callaway is a licensed SC Master Plumber with 25+ years in the plumbing trade</li>
   <li>BBB A+ rated, 30+ Google reviews</li>
   <li>Flat-rate pricing — no hourly surprises</li>
-  <li>2-year warranty on every job</li>
+  <li>2-year warranty on our workmanship</li>
   <li>In-house financing on jobs over $500</li>
   <li>Discounts for military, seniors, police, fire, and EMS</li>
 </ul>
@@ -1100,7 +1100,7 @@ CITIES = {
         "lat":34.196601,"lng":-82.161262,
         "response":"Just a call away",
         "title":"Plumber in Greenwood, SC | 24/7 Emergency &amp; Scheduled Service | Plumbing Paramedic 911",
-        "description":"Licensed SC Master Plumber serving Greenwood, SC and Greenwood County 24/7. Drain cleaning, water heaters, well pumps, slab leaks, water softeners, tankless installs. Flat-rate pricing, 2-year warranty. Call (864) 446-8911.",
+        "description":"Licensed SC Master Plumber serving Greenwood, SC and Greenwood County 24/7. Drain cleaning, water heaters, well pumps, slab leaks, water softeners, tankless installs. Flat-rate pricing, 2-year workmanship warranty. Call (864) 446-8911.",
         "og":"/images/og/greenwood-1200x630.jpg",
         "intro":"Greenwood is the city we work in most after our own. We cover Greenwood city limits and the surrounding county 24/7, and we are just a call away with no distance charge \u2014 Greenwood pays the same published flat rates as Abbeville. A licensed SC Master Plumber runs every job, from a same-day drain call to a full repipe.",
         "body":"""
@@ -1133,7 +1133,7 @@ CITIES = {
   <li>Same rates and same 24/7 response in Greenwood as in Abbeville, with no distance charge</li>
   <li>Licensed SC Master Plumber on every job — Eric Callaway personally on most Greenwood calls</li>
   <li>BBB A+ rated, 30+ Google reviews</li>
-  <li>2-year warranty on every repair and installation</li>
+  <li>2-year warranty on our workmanship</li>
   <li>In-house financing on jobs over $500</li>
   <li>Military, senior, and first-responder discounts</li>
 </ul>
@@ -1300,7 +1300,7 @@ CITIES = {
   <li>24/7 dispatch, including nights, weekends and holidays</li>
   <li>SC Master Plumber license on every job</li>
   <li>Same parts, same response, same flat-rate pricing as Abbeville and Greenwood</li>
-  <li>2-year warranty on parts and labor</li>
+  <li>2-year warranty on our workmanship</li>
   <li>In-house financing on jobs over $500</li>
   <li>Military, senior, police, fire and EMS discounts</li>
 </ul>
@@ -1317,7 +1317,7 @@ CITIES = {
             ("Do you fix well pumps in the Laurens area?",
              "Yes. We service submersible and jet pumps, pressure tanks and pressure switches on rural properties around Laurens, Clinton, Gray Court and Cross Hill. Same-day service is typical."),
             ("What's your warranty on plumbing work in Laurens?",
-             "Every repair and installation we do in Laurens carries a 2-year warranty on parts and labor. If anything fails within that window, we come back and fix it at no charge."),
+             "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
             ("How fast can you get to Laurens in an emergency?",
              "Dispatch is 24/7, including weekends and holidays. Call (864) 446-8911 for the current ETA, because active jobs and weather change it."),
             ("Does a repair cost more at night or on a weekend?",
@@ -1366,7 +1366,7 @@ CITIES = {
   <li>We specialize in well-and-septic systems — this isn't an after-thought for us</li>
   <li>Just a call away from our Abbeville shop</li>
   <li>SC Master Plumber license</li>
-  <li>2-year warranty</li>
+  <li>2-year workmanship warranty</li>
   <li>Flat-rate pricing — no per-mile charges</li>
 </ul>
 """
@@ -1401,7 +1401,7 @@ CITIES = {
   <li>One of the quickest cities for us to reach — just a call away</li>
   <li>Same flat-rate pricing as Abbeville</li>
   <li>SC Master Plumber license</li>
-  <li>2-year warranty on every job</li>
+  <li>2-year warranty on our workmanship</li>
   <li>In-house financing</li>
 </ul>
 """
@@ -1441,7 +1441,7 @@ CITIES = {
 <ul>
   <li>We service Calhoun Falls regularly — we know the lakeside properties and their seasonal patterns</li>
   <li>Same SC Master Plumber license, same flat-rate pricing as Abbeville</li>
-  <li>2-year warranty</li>
+  <li>2-year workmanship warranty</li>
   <li>Just a call away</li>
   <li>24/7 emergency dispatch — critical for unoccupied lake homes</li>
 </ul>
@@ -1479,7 +1479,7 @@ CITIES = {
   <li>Experience with the historic housing stock around the college</li>
   <li>SC Master Plumber license on every job</li>
   <li>Flat-rate pricing</li>
-  <li>2-year warranty</li>
+  <li>2-year workmanship warranty</li>
   <li>In-house financing on jobs over $500</li>
 </ul>
 """
@@ -1502,7 +1502,7 @@ def city_faqs(c):
         (f"Do you fix well pumps in the {c['city']} area?",
          f"Yes. We service submersible and jet well pumps, pressure tanks, and pressure switches across the {c['city']} area and rural surrounding properties. Same-day service is typical."),
         (f"What's your warranty on plumbing work in {c['city']}?",
-         f"Every repair and installation we do in {c['city']} carries a 2-year warranty on parts and labor. If anything fails within that window, we come back and fix it at no charge."),
+         f"Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
     ] + list(c.get("faqs", []))
 
 
@@ -1581,7 +1581,7 @@ CITY_PAGE_TPL = """\
         <div class="city-info-item"><div class="city-info-icon">⚡</div><div><span class="city-info-label">Availability</span><span class="city-info-val">{response}</span></div></div>
         <div class="city-info-item"><div class="city-info-icon">📞</div><div><span class="city-info-label">Emergency Line</span><span class="city-info-val">(864) 446-8911</span></div></div>
         <div class="city-info-item"><div class="city-info-icon">⏰</div><div><span class="city-info-label">Availability</span><span class="city-info-val">24/7 · 365 days</span></div></div>
-        <div class="city-info-item"><div class="city-info-icon">🛡️</div><div><span class="city-info-label">Warranty</span><span class="city-info-val">2-Year on All Work</span></div></div>
+        <div class="city-info-item"><div class="city-info-icon">🛡️</div><div><span class="city-info-label">Warranty</span><span class="city-info-val">2 Years on Workmanship</span></div></div>
       </div>
     </div>
   </section>
@@ -1654,7 +1654,7 @@ CITY_PAGE_TPL = """\
   <section style="background:linear-gradient(135deg,var(--green-dk),var(--green));padding:64px 0">
     <div class="container" style="text-align:center">
       <h2 style="color:white;margin-bottom:10px">{city} plumbing problem? We're just a call away.</h2>
-      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Upfront flat-rate pricing. 2-year warranty. 24/7 dispatch.</p>
+      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Upfront flat-rate pricing. 2-year workmanship warranty. 24/7 dispatch.</p>
       <a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a>
     </div>
   </section>
@@ -1706,7 +1706,7 @@ def render_mccormick_well_pump_page() -> str:
     """High-intent local/service page for McCormick County well owners."""
     path = "/service-areas/mccormick-sc/well-pump-repair/"
     title = "Well Pump &amp; Pressure Tank Repair in McCormick, SC | Plumbing Paramedic 911"
-    description = "McCormick, SC well pump repair, pressure tank replacement and no-water diagnostics. Upfront price ranges, 24/7 dispatch and a 2-year warranty. Call (864) 446-8911."
+    description = "McCormick, SC well pump repair, pressure tank replacement and no-water diagnostics. Upfront price ranges, 24/7 dispatch and a 2-year workmanship warranty. Call (864) 446-8911."
     faqs = [
         ("How much does well pump repair cost in McCormick, SC?", "A diagnostic or smaller well-system repair typically starts at $349. Jet pump replacement is $499–$999, submersible pump replacement is $1,499–$2,299 for most wells up to 200 feet (deeper wells from $2,299), and pressure tank replacement is $499–$899. Well depth, horsepower, access, pipe and wiring condition affect the written quote."),
         ("Do you charge extra to travel to McCormick?", "No per-mile or distance surcharge is added for McCormick service. We give you a written flat-rate quote before work starts."),
@@ -1918,7 +1918,7 @@ def render_about():
         <ul>
           <li><strong>Pricing should be transparent before we arrive.</strong> The traditional plumbing industry asks you to take it on faith — wait for a truck to show up, then wait for a verbal quote. We publish flat-rate prices online and confirm them in writing before any work begins.</li>
           <li><strong>The service call is posted, not hidden.</strong> The service / diagnostic call is $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, and $158 after midnight or on holidays, with no mileage or distance charge on top. The repair price is quoted in writing and approved before work begins.</li>
-          <li><strong>Quality should be warrantied.</strong> Every repair and installation carries a 2-year warranty on parts and labor. If it's not right, we come back and fix it at no charge.</li>
+          <li><strong>Quality should be warrantied.</strong> Equipment carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage calls. If our work isn't right, we come back and fix it at no charge.</li>
           <li><strong>Honesty about scope.</strong> If we find something hidden mid-job (extra leak behind a wall, rotted subfloor, a second issue upstream), we stop, explain, and re-quote before continuing.</li>
         </ul>
         <h3>Credentials &amp; recognition</h3>
@@ -2391,7 +2391,7 @@ def render_pricing():
             <li>Same price regardless of how long the job takes</li>
             <li>After-hours &amp; emergency pricing shown upfront</li>
             <li>In-house financing on jobs over $500</li>
-            <li>All estimates backed by our 2-year warranty</li>
+            <li>All work backed by our 2-year workmanship warranty</li>
             <li>Military, senior, police, fire &amp; EMS discounts apply</li>
           </ul>
         </div>
@@ -2401,7 +2401,7 @@ def render_pricing():
           <div style="display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">💎</div><div><strong style="display:block;font-size:.9rem">Price-Lock Guarantee</strong><span style="font-size:.82rem;color:var(--ink3)">The price you see is the price you pay. Period.</span></div></div>
             <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">📋</div><div><strong style="display:block;font-size:.9rem">Written quote before we start</strong><span style="font-size:.82rem;color:var(--ink3)">You approve the price in writing before any work begins.</span></div></div>
-            <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">🛡️</div><div><strong style="display:block;font-size:.9rem">2-Year warranty included</strong><span style="font-size:.82rem;color:var(--ink3)">Every job covered for 2 years on parts and labor.</span></div></div>
+            <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">🛡️</div><div><strong style="display:block;font-size:.9rem">2-Year warranty included</strong><span style="font-size:.82rem;color:var(--ink3)">Our workmanship is covered for 2 years.</span></div></div>
             <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">🏦</div><div><strong style="display:block;font-size:.9rem">In-house financing</strong><span style="font-size:.82rem;color:var(--ink3)">Flexible payments regardless of credit score on jobs $500+.</span></div></div>
           </div>
         </div>
@@ -2554,7 +2554,7 @@ def render_pricing():
           </div>
           <div class="calc-trust">
             <div class="calc-trust-item"><div class="calc-trust-icon">💎</div><span class="calc-trust-label">Price-Lock Guarantee</span><span class="calc-trust-sub">Quoted price is final price</span></div>
-            <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Warranty</span><span class="calc-trust-sub">All parts &amp; labor covered</span></div>
+            <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Warranty</span><span class="calc-trust-sub">On our workmanship</span></div>
             <div class="calc-trust-item"><div class="calc-trust-icon">🏦</div><span class="calc-trust-label">In-House Financing</span><span class="calc-trust-sub">Jobs $500+ · any credit</span></div>
           </div>
         </div>
@@ -2566,7 +2566,7 @@ def render_pricing():
         <p style="color:var(--ink2);line-height:1.75;margin-bottom:20px">Many plumbing companies bill by the hour, often with a separate trip fee and higher emergency hourly rates, so you don't know the total until the job is done. We work from a flat-rate price book instead. You approve the repair price before we start, and it doesn't change because a job runs long.</p>
         <div class="calc-trust">
           <div class="calc-trust-item"><div class="calc-trust-icon">⏱️</div><span class="calc-trust-label">No Hourly Billing</span><span class="calc-trust-sub">Repair price approved before work begins</span></div>
-          <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Parts &amp; Labor Warranty</span><span class="calc-trust-sub">Many contractors only cover labor for 30–90 days</span></div>
+          <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Workmanship Warranty</span><span class="calc-trust-sub">Many contractors only cover labor for 30–90 days</span></div>
           <div class="calc-trust-item"><div class="calc-trust-icon">🏦</div><span class="calc-trust-label">Financing Over $500</span><span class="calc-trust-sub">Replace it right instead of patching it</span></div>
           <div class="calc-trust-item"><div class="calc-trust-icon">🎖️</div><span class="calc-trust-label">SC Master Plumber</span><span class="calc-trust-sub">In the plumbing trade since 1998</span></div>
         </div>
@@ -2615,7 +2615,7 @@ def render_faq():
         ("Do you offer financing?",
          "Yes. In-house financing is available on any job over $500. We work with all credit profiles — there is no credit-score minimum. Ask at quote time and we'll walk you through the options."),
         ("What is your warranty?",
-         "Every repair and installation we perform carries a 2-year warranty on parts and labor. If anything fails within that window, we come back and fix it at no charge."),
+         "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
         ("Do you charge for travel?",
          "No. Our flat-rate pricing includes travel within our normal service area — Abbeville, Greenwood, Anderson, Laurens, McCormick, and surrounding cities. There is no per-mile or distance surcharge."),
         ("Do you offer military, senior, or first-responder discounts?",
@@ -2687,7 +2687,7 @@ def render_reviews():
         ("How many reviews do you have?",
          "30-plus on Google and growing, with an A+ BBB rating. We are a one-truck operation, not a franchise with a call centre, so the count grows at the speed of actual jobs."),
         ("What is your warranty?",
-         "Two years on parts and labour for repairs and installations. If something we fixed fails inside that window, we come back and make it right at no charge."),
+         "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
         ("Do I get the price before the work starts?",
          "Yes, in writing, and you approve it before anything begins. If we find something that changes the job \u2014 access, a code-required upgrade, a hidden condition \u2014 we stop, explain it and get your approval rather than putting it on the invoice afterward."),
         ("What happens if I am not happy with the work?",
@@ -2734,7 +2734,7 @@ def render_reviews():
       </div>
       <div class="grid-2" style="gap:24px;max-width:960px;margin:0 auto">
         <div class="card"><h3 style="margin:0 0 8px">A written price first</h3><p style="margin:0">You see the number and approve it before work starts. If the job changes, we stop and explain before going further \u2014 not afterwards on the invoice.</p></div>
-        <div class="card"><h3 style="margin:0 0 8px">A 2-year warranty</h3><p style="margin:0">Parts and labour, on repairs and installations. If it fails inside two years we come back and fix it at no charge.</p></div>
+        <div class="card"><h3 style="margin:0 0 8px">A 2-year warranty</h3><p style="margin:0">Labor and workmanship on anything we install, except drain stoppage calls. If our work fails inside two years we come back and fix it at no charge. Equipment carries the manufacturer's warranty.</p></div>
         <div class="card"><h3 style="margin:0 0 8px">A licensed Master Plumber</h3><p style="margin:0">Eric Callaway, SC Master Plumber, in the plumbing trade since 1998. The licence and the phone number belong to the same person.</p></div>
         <div class="card"><h3 style="margin:0 0 8px">Published prices</h3><p style="margin:0">Our flat rates are <a href="/pricing/">on the website</a>, including the after-hours column. You can check the number before you call.</p></div>
       </div>
@@ -2953,7 +2953,7 @@ def main():
 <ul>
   <li><strong>Quotes</strong> are provided in writing before any work begins. The quoted price is the final price unless we discover hidden conditions, in which case we will stop, explain, and re-quote before continuing.</li>
   <li><strong>Payment</strong> is due on completion of work for cash, check, and card transactions. Financed jobs are governed by the financing agreement signed at the time of service.</li>
-  <li><strong>Warranty</strong>: every repair and installation carries a 2-year warranty on parts and labor from the date of service. The warranty covers defects in our workmanship and the parts we provided. It does not cover damage caused by misuse, unrelated future failures, or work performed by others on the same system after our visit.</li>
+  <li><strong>Warranty</strong>: equipment carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty from the date of service, except drain stoppage (clog) calls. It does not cover damage caused by misuse, unrelated future failures, or work performed by others on the same system after our visit.</li>
   <li><strong>Access</strong>: you authorize Plumbing Paramedic 911 staff to access the work area at the time of the appointment.</li>
   <li><strong>Permits</strong>: where municipal permits are required, we pull the permit at our standard rate; the permit fee is your responsibility.</li>
 </ul>
