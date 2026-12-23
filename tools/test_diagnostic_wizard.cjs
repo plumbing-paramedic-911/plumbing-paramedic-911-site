@@ -67,7 +67,7 @@ test("lead message includes symptom, package, photos metadata, and stays under t
     photos: [{name: "toilet.jpg", width: 800, height: 600, bytes: 120000}], timing: "weekday",
   });
   assert.match(message, /Cutter Jax diagnostic/);
-  assert.match(message, /Protection Plan/);
+  assert.match(message, /VIP Diamond Plan/);
   assert.match(message, /toilet\.jpg/);
   assert.ok(message.length < 3000);
 });
@@ -141,4 +141,25 @@ test("the generated pricing page and homepage use Primer and current service-cal
   assert.doesNotMatch(home, /&amp; Prime,/);
   assert.doesNotMatch(home, /<strong>Prime<\/strong>/);
   assert.match(home, /\/pricing\/#jax-diagnostic/);
+});
+
+test("quoted booking summary still lists selected add-ons", () => {
+  const answers = {kind: "other", danger: "contained", when: "midnight", occupancy: "yes"};
+  const tot = engine.totals("emergency", answers, "good", ["camera"], "midnight");
+  assert.equal(tot.quoted, true);
+  const summary = engine.bookingSummary(tot);
+  assert.match(summary, /Camera inspection/);
+  assert.match(summary, /\$395/);
+  assert.match(summary, /\$158 service call/);
+});
+
+test("calculator plan matches the published VIP Diamond Plan", () => {
+  assert.equal(engine.PROTECTION_PLAN.name, "VIP Diamond Plan");
+  assert.equal(engine.PROTECTION_PLAN.monthly, 17.99);
+  assert.equal(engine.PROTECTION_PLAN.annual, 179);
+  const fs = require("fs");
+  const path = require("path");
+  const page = fs.readFileSync(path.join(__dirname, "..", "membership", "index.html"), "utf8");
+  assert.match(page, /\$17\.99\/month/);
+  assert.match(page, /\$179\/year/);
 });

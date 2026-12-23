@@ -131,7 +131,7 @@
     const addons = (tot.availableAddons || rec.addons).map((a) => `
       <label class="jax-addon">
         <input type="checkbox" data-addon="${a.id}" ${state.addonIds.includes(a.id) ? "checked" : ""}>
-        <span><strong>${a.name}</strong><small>${a.membership ? "$" + a.monthly + "–$" + engine.PROTECTION_PLAN.monthlyMax + "/mo · " + engine.PROTECTION_PLAN.summary + ' · published VIP Diamond Plan details are on <a href="/membership/">the membership page</a>' : money(a.price)}</small></span>
+        <span><strong>${a.name}</strong><small>${a.membership ? "$" + a.monthly + "/mo or $" + engine.PROTECTION_PLAN.annual + "/yr · " + engine.PROTECTION_PLAN.summary + ' Full details on <a href="/membership/">the membership page</a>.' : money(a.price)}</small></span>
       </label>`).join("");
     return `${progress()}
       <div class="jax-layout">
@@ -155,7 +155,7 @@
             <div><span>Add-ons</span><strong>${money(tot.addonTotal)}</strong></div>
             <div><span>Service / diagnostic call</span><strong>${money(tot.serviceCall)}</strong></div>
             <div class="jax-total-main"><span>Estimated visit total</span><strong>${tot.quoted ? money(tot.estimatedVisitTotal) + " + repair quoted on site" : money(tot.estimatedVisitTotal)}</strong></div>
-            ${tot.monthly ? `<p>Protection Plan add-on: $${tot.monthly}/mo, billed separately.</p>` : ""}
+            ${tot.monthly ? `<p>VIP Diamond Plan add-on: $${tot.monthly}/mo, billed separately.</p>` : ""}
           </div>
           <p class="jax-disclaimer">${engine.DISCLAIMER} ${engine.SERVICE_CALL_COPY}</p>
           <div class="jax-nav-row">
@@ -184,7 +184,7 @@
         ${jaxAside("Leave your name and number. We'll call to confirm the visit. I don't take card numbers on this form.")}
         <div>
           <h2>Send this diagnostic to the office</h2>
-          <p class="jax-lead">${tot.package.tier}: ${tot.package.name} · ${tot.quoted ? "repair quoted on site after the " + money(tot.serviceCall) + " service call" : "estimated visit total " + money(tot.estimatedVisitTotal) + " including the " + money(tot.serviceCall) + " service call"}.</p>
+          <p class="jax-lead">${engine.bookingSummary(tot)}</p>
           <form class="jax-lead-form" id="jaxDiagnosticForm">
             <div class="form-success" role="status">Request received.</div>
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
