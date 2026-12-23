@@ -1526,13 +1526,13 @@ def city_winterization_promo(slug: str, city: str) -> str:
       <div style="background:linear-gradient(135deg,#0D47A1,#1565C0);border:3px solid var(--green);border-radius:var(--r2);padding:30px;color:white">
         <div class="grid-2" style="gap:34px;align-items:center">
           <div>
-            <span class="chip" style="background:var(--green);color:white;margin-bottom:12px">Winter 2026 Offer</span>
-            <h2 style="color:white;margin-bottom:10px">Save $50 winterizing your {city} home</h2>
-            <p style="color:rgba(255,255,255,.9);font-size:1.02rem;line-height:1.65;margin-bottom:0">Lake house, second home or a rental sitting empty? Published flat rates start at $225 for a half-bath home and $345 for two baths. $50 off any residential winterization completed by December 31, 2026.</p>
+            <span class="chip" style="background:var(--green);color:white;margin-bottom:12px">Frozen Pipe Prevention Offer</span>
+            <h2 style="color:white;margin-bottom:10px">Stop frozen pipes in your {city} home, and save $50</h2>
+            <p style="color:rgba(255,255,255,.9);font-size:1.02rem;line-height:1.65;margin-bottom:0">The next hard freeze is the one that splits an outdoor faucet or a crawlspace line. Take $50 off a frost-proof outdoor faucet, crawlspace pipe insulation or a full winterization for an empty house, completed by February 28, 2027.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
             <a href="/specials/winterization/" class="btn btn-green btn-lg">View Offer &amp; Rates →</a>
-            <a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-outline-white btn-lg">Schedule Winterization</a>
+            <a href="/contact/?service=winterization&amp;offer=freeze-50" class="btn btn-outline-white btn-lg">Book Freeze Protection</a>
           </div>
         </div>
       </div>
@@ -2192,11 +2192,11 @@ def render_repipe_page():
 
 def render_winterization_promotion():
     path = "/specials/winterization/"
-    title = "$50 Off Home Winterization SC | Plumbing Paramedic 911"
-    description = "Save $50 on home winterization in Upstate SC, booked by December 31, 2026. Lake houses, second homes and vacant rentals. Flat rates from $225. Call (864) 446-8911."
+    title = "Frozen Pipe Prevention: $50 Off | Plumbing Paramedic 911"
+    description = "Prevent frozen pipes in Upstate SC: $50 off frost-proof outdoor faucets, crawlspace pipe insulation or winterization, completed by February 28, 2027. Call (864) 446-8911."
     faqs = [
         ("How much does it cost to winterize a house in South Carolina?",
-         "Our published flat rates are $225 for a half-bath home, $295 for one bath, $345 for two baths, $395 for three baths and $595 for four baths. With the current $50 offer a two-bath home is $295. A hydronic heating system is winterized separately at $295 for up to three zones or $395 for up to five."),
+         "Our published flat rates are $225 for a half-bath home, $295 for one bath, $345 for two baths, $395 for three baths and $595 for four baths. With the current $50 offer, winterizing a two-bath home is $295. A hydronic heating system is winterized separately at $295 for up to three zones or $395 for up to five."),
         ("What does winterizing actually include?",
          "We shut off and drain the water supply, drain the water heater, blow out the supply lines, drain and treat the traps so sewer gas cannot come back up, handle the toilets and tanks, and deal with outside hose bibs and any exposed or crawlspace piping. You get a written note of what was shut off and what has to happen before the water goes back on."),
         ("Who actually needs this?",
@@ -2206,11 +2206,13 @@ def render_winterization_promotion():
         ("Do you come back in the spring to turn it on?",
          "Yes. De-winterization is a separate visit and a separate flat rate \u2014 $165 for a half-bath home, $225 for one bath, $425 for three baths, $595 for four. We re-pressurize the system, check every fixture and connection under pressure, refill and restart the water heater, and look for anything that let go over the winter before you find it the hard way."),
         ("How does the $50 offer work?",
-         "It comes off the written flat-rate price of a residential winterization scheduled and completed by December 31, 2026, anywhere in our normal service area. One per property. It does not combine with another promotion or a membership discount on the same visit."),
+         "It comes off the written flat-rate price of one freeze-protection job per property, completed by February 28, 2027, anywhere in our normal service area: a frost-proof outdoor faucet, crawlspace pipe insulation, or a full winterization for a house that will sit empty. It does not apply to thawing a line that has already frozen, and it does not combine with another promotion or a membership discount on the same visit."),
+        ("My house is lived in. Is this for me?",
+         "Yes. Most frozen pipes we see in Upstate SC are in occupied homes: an outdoor faucet that splits inside the wall, or a supply line in a cold crawlspace. A frost-proof faucet is $345 installed, or $295 with this offer, and it ends that problem for good. Full winterization is only for a house that will sit without heat."),
         ("Can you stop this from being an annual expense?",
          "Sometimes. If the same outdoor faucets freeze every year, a 14-inch frost-proof faucet is $345 installed and ends that problem permanently. Exposed runs in a crawlspace can be insulated at $125 per six feet. We will tell you which of those is worth doing on your house and which is not."),
     ]
-    breadcrumb_items = [("Home", "/"), ("Winterization Offer", path)]
+    breadcrumb_items = [("Home", "/"), ("Frozen Pipe Prevention Offer", path)]
     service_id = BASE_URL + path + "#service"
     extra = [
         {"@type":"WebPage","@id":BASE_URL+path+"#webpage","url":BASE_URL+path,"name":title,"isPartOf":{"@id":BASE_URL+"/#website"},"about":{"@id":service_id},"inLanguage":"en-US",
@@ -2218,7 +2220,7 @@ def render_winterization_promotion():
         {"@type":"Service","@id":service_id,"name":"Home Winterization","serviceType":"Residential plumbing winterization and de-winterization",
          "provider":{"@id":BASE_URL+"/#localbusiness"},
          "areaServed":[{"@type":"City","name":city+", South Carolina"} for city in ["Abbeville","Greenwood","Anderson","Laurens","McCormick","Ninety Six","Calhoun Falls","Due West"]],
-         "offers":{"@type":"Offer","name":"Winter 2026 Home Winterization Promotion","description":"$50 off a residential home winterization completed by December 31, 2026","priceCurrency":"USD","priceValidUntil":"2026-12-31","url":BASE_URL+path},
+         "offers":{"@type":"Offer","name":"Frozen Pipe Prevention Promotion","description":"$50 off one residential freeze-protection job (frost-proof outdoor faucet, crawlspace pipe insulation or winterization) completed by February 28, 2027","priceCurrency":"USD","priceValidUntil":"2027-02-28","url":BASE_URL+path},
          "hasOfferCatalog":{"@type":"OfferCatalog","@id":BASE_URL+path+"#prices","name":"Published winterization flat rates","itemListElement":[
              {"@type":"Offer","itemOffered":{"@type":"Service","name":name},
               "priceSpecification":{"@type":"UnitPriceSpecification","price":str(price),"priceCurrency":"USD","valueAddedTaxIncluded":False},
@@ -2260,11 +2262,11 @@ def render_winterization_promotion():
 <main>
   <section class="service-hero">
     <div class="container">
-      <nav class="city-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Winterization Offer</span></nav>
-      <div class="chip chip-live" style="margin-bottom:14px">Book by December 31, 2026</div>
-      <h1 class="speakable-headline" style="color:white">Save $50 Winterizing Your Home</h1>
-      <p class="lead lead-white speakable-summary" style="max-width:720px;margin-bottom:26px">Closing up a lake house, a second home or a rental for the winter? We drain it down properly so you are not meeting a burst pipe in February. $50 off any residential winterization completed by December 31, 2026, anywhere we normally serve.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-green btn-xl">Schedule Winterization</a><a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a></div>
+      <nav class="city-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Frozen Pipe Prevention Offer</span></nav>
+      <div class="chip chip-live" style="margin-bottom:14px">Completed by February 28, 2027</div>
+      <h1 class="speakable-headline" style="color:white">Stop Frozen Pipes Before They Burst. Save $50.</h1>
+      <p class="lead lead-white speakable-summary" style="max-width:720px;margin-bottom:26px">Upstate SC freezes hard for a few nights at a time, and that is when an outdoor faucet or a crawlspace line splits. Take $50 off a frost-proof outdoor faucet, crawlspace pipe insulation, or a full winterization for a house that will sit empty, completed by February 28, 2027, anywhere we normally serve.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/contact/?service=winterization&amp;offer=freeze-50" class="btn btn-green btn-xl">Book Freeze Protection</a><a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a></div>
     </div>
   </section>
 
@@ -2272,10 +2274,16 @@ def render_winterization_promotion():
     <div class="container grid-2" style="gap:48px;align-items:start">
       <article class="prose">
         <span class="label">Why it matters here</span>
-        <h2>An empty house is the one that floods</h2>
-        <p>Upstate South Carolina does not freeze all winter — it freezes for three days in January, hard, and then warms back up. That pattern is worse for an unoccupied house than a steady cold winter, because nobody is there when the line lets go and nobody notices until the water has been running for a week.</p>
+        <h2>Three cold nights is all it takes</h2>
+        <p>Upstate South Carolina does not freeze all winter — it freezes for three days in January, hard, and then warms back up. Lived-in homes freeze at the weak spots: the outdoor faucet on the north wall, the supply line in a vented crawlspace. Empty houses are worse, because nobody is there when the line lets go and nobody notices until the water has been running for a week.</p>
         <p>Lake properties around Thurmond, Secession, Greenwood and Russell are the clearest case: closed for the season, power often down to a trickle, heat off. Vacant rentals between tenants and homes sitting on the market are the same risk with no one checking on them.</p>
-        <h3>What we actually do</h3>
+        <h3>What the offer covers</h3>
+        <ul class="check-list">
+          <li><strong>Frost-proof outdoor faucet:</strong> $345 installed, $295 with the offer, built so the faucet does not freeze</li>
+          <li><strong>Crawlspace pipe insulation:</strong> $125 per six feet of exposed line</li>
+          <li><strong>Full winterization</strong> for a house sitting empty, priced by bathroom count below</li>
+        </ul>
+        <h3>What winterizing an empty house includes</h3>
         <ul class="check-list">
           <li>Shut off and drain the supply, then blow out the lines</li>
           <li>Drain the water heater and shut down its power or gas</li>
@@ -2287,10 +2295,10 @@ def render_winterization_promotion():
       </article>
       <aside class="card" style="border:3px solid var(--green)">
         <div style="font-family:var(--ff-head);font-size:2.5rem;font-weight:900;color:var(--green-dk);text-align:center">$50 OFF</div>
-        <h2 style="font-size:1.3rem;text-align:center;margin:8px 0 18px">Any residential winterization</h2>
+        <h2 style="font-size:1.3rem;text-align:center;margin:8px 0 18px">Any freeze-protection job</h2>
         <p>We also winterize lake homes in <a href="/service-areas/savannah-lakes-village-sc/">Savannah Lakes Village</a>.</p>
-        <ul class="check-list"><li>Completed by December 31, 2026</li><li>Written flat-rate price before we start</li><li>One per property</li><li>SC Master Plumber on the job</li></ul>
-        <a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-green btn-lg" style="width:100%;justify-content:center;margin-top:18px">Schedule Winterization</a>
+        <ul class="check-list"><li>Completed by February 28, 2027</li><li>Frost-proof faucets, pipe insulation or winterization</li><li>Written flat-rate price before we start</li><li>One per property</li></ul>
+        <a href="/contact/?service=winterization&amp;offer=freeze-50" class="btn btn-green btn-lg" style="width:100%;justify-content:center;margin-top:18px">Book Freeze Protection</a>
       </aside>
     </div>
   </section>
@@ -2300,7 +2308,7 @@ def render_winterization_promotion():
       <span class="label">Published flat rates</span>
       <h2>What it costs before the $50 comes off</h2>
       <p class="lead">Priced by the number of bathrooms, because that is what decides how many fixtures, traps and supply runs have to be drained. These are flat rates for the job, not estimates.</p>
-      {table("Winterizing, this fall", rows)}
+      {table("Winterizing a house that will sit empty", rows)}
       {table("Turning it back on in the spring", spring)}
       <p style="font-size:.88rem;color:var(--ink3);margin-top:16px">De-winterization is a separate visit in the spring and is not discounted by this offer. Prices assume normal access to the shutoff, water heater and crawlspace. VIP Diamond Plan members pay the member column; the $50 offer does not stack on top of the member price.</p>
     </div>
@@ -2319,7 +2327,7 @@ def render_winterization_promotion():
     <div class="container" style="max-width:860px">
       <span class="label">Offer terms</span>
       <h2>Clear terms before you schedule</h2>
-      <p>Valid on one residential winterization per property, scheduled and completed by December 31, 2026, within the service area we normally cover. The $50 comes off the written flat-rate price. It does not apply to de-winterization, thawing a frozen line, repairs found during the visit, or commercial property. It cannot be combined with another promotion or a membership discount on the same visit. Final price and eligibility are confirmed on site before any work starts.</p>
+      <p>Valid on one residential freeze-protection job per property (a frost-proof outdoor faucet, crawlspace pipe insulation, or a winterization), scheduled and completed by February 28, 2027, within the service area we normally cover. The $50 comes off the written flat-rate price. It does not apply to de-winterization, thawing a frozen line, repairs found during the visit, or commercial property. It cannot be combined with another promotion or a membership discount on the same visit. Final price and eligibility are confirmed on site before any work starts.</p>
     </div>
   </section>
 
@@ -2329,11 +2337,11 @@ def render_winterization_promotion():
 
   <section style="background:linear-gradient(135deg,var(--blue-dk),var(--blue));padding:64px 0">
     <div class="container" style="text-align:center;max-width:760px">
-      <h2 style="color:white;margin-bottom:10px">Closing the house up this year?</h2>
-      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Get it drained down before the first hard freeze, not after it. Call and we will give you the flat rate for your bathroom count on the phone.</p>
+      <h2 style="color:white;margin-bottom:10px">Fix it before the next hard freeze</h2>
+      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Call and we will tell you on the phone what freeze protection your house needs and the flat rate for it.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
         <a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a>
-        <a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-outline-white">Schedule Online</a>
+        <a href="/contact/?service=winterization&amp;offer=freeze-50" class="btn btn-outline-white">Schedule Online</a>
       </div>
     </div>
   </section>
