@@ -917,7 +917,7 @@ SERVICES = {
 <h3>Where we install</h3>
 <p>We install and service water filtration and softener systems for homes on both city water and private wells throughout Abbeville, Greenwood, Anderson, Laurens, McCormick, Ninety Six, Calhoun Falls, and Due West.</p>
 <h3>No-pressure approach</h3>
-<p>We'll walk your water quality concerns through with you honestly — test your water if you'd like, explain what's actually in it and what (if anything) needs treatment. You'll receive an equipment and installation quote with the applicable written warranty, not a blanket promise. Not every home needs a system, and we'll tell you when test results don't justify one.</p>
+<p>We'll walk your water quality concerns through with you honestly — test your water if you'd like, explain what's actually in it and what (if anything) needs treatment. You'll receive a written equipment and installation quote. The equipment carries the manufacturer's warranty, and our labor and workmanship on the install carries a 2-year warranty. Not every home needs a system, and we'll tell you when test results don't justify one.</p>
 """,
         "faqs": [
             ("How much does a water softener cost to install?",
@@ -1192,7 +1192,7 @@ CITIES = {
   <li>SC Master Plumber on every job — Eric Callaway personally on most calls</li>
   <li>Flat-rate pricing, published in advance, with no distance markup to Anderson</li>
   <li>24/7 emergency dispatch, including nights, weekends and holidays</li>
-  <li>Warranty terms documented for the specific work and equipment</li>
+  <li>2-year labor and workmanship warranty on anything we install, except drain stoppage calls</li>
   <li>In-house financing on larger jobs</li>
   <li>BBB A+ rating</li>
 </ul>
@@ -2399,7 +2399,7 @@ def render_pricing():
             <li>Same price regardless of how long the job takes</li>
             <li>After-hours &amp; emergency pricing shown upfront</li>
             <li>In-house financing on jobs over $500</li>
-            <li>All work backed by our 2-year workmanship warranty</li>
+            <li>Labor and workmanship on anything we install backed by a 2-year warranty, except drain stoppage calls</li>
             <li>Military, senior, police, fire &amp; EMS discounts apply</li>
           </ul>
         </div>
