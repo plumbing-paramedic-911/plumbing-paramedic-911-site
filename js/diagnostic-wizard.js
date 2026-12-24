@@ -20,6 +20,7 @@
     photos: [],
     packageId: "",
     addonIds: [],
+    planBilling: "monthly",
     timing: "weekday",
     submitted: false,
   };
@@ -120,7 +121,7 @@
     if (!state.packageId || !rec.packages.some((p) => p.id === state.packageId)) {
       state.packageId = rec.recommended || "better";
     }
-    const tot = engine.totals(state.symptomId, state.answers, state.packageId, state.addonIds, state.timing);
+    const tot = engine.totals(state.symptomId, state.answers, state.packageId, state.addonIds, state.timing, state.planBilling);
     const packs = rec.packages.map((p) => `
       <button type="button" class="jax-pack${state.packageId === p.id ? " selected" : ""}${rec.recommended === p.id ? " recommended" : ""}" data-pack="${p.id}">
         <span class="jax-pack-tier">${p.tier}${rec.recommended === p.id ? " · Cutter's pick" : ""}</span>
@@ -132,7 +133,12 @@
       <label class="jax-addon">
         <input type="checkbox" data-addon="${a.id}" ${state.addonIds.includes(a.id) ? "checked" : ""}>
         <span><strong>${a.name}</strong><small>${a.membership ? "$" + a.monthly + "/mo or $" + engine.PROTECTION_PLAN.annual + "/yr · " + engine.PROTECTION_PLAN.summary + ' Full details on <a href="/membership/">the membership page</a>.' : money(a.price)}</small></span>
-      </label>`).join("");
+      </label>${a.membership && state.addonIds.includes(a.id) ? `
+      <fieldset class="jax-plan-billing">
+        <legend>How would you like to pay for the plan?</legend>
+        <label><input type="radio" name="jax-plan-billing" value="monthly" ${state.planBilling !== "annual" ? "checked" : ""}> Monthly · $${engine.PROTECTION_PLAN.monthly}/mo</label>
+        <label><input type="radio" name="jax-plan-billing" value="annual" ${state.planBilling === "annual" ? "checked" : ""}> Yearly · $${engine.PROTECTION_PLAN.annual}/yr</label>
+      </fieldset>` : ""}`).join("");
     return `${progress()}
       <div class="jax-layout">
         ${jaxAside(rec.path === "replace" ? "From what you told me, replacement is the honest path. Pick Good, Better, or Best — I'll still verify it on site." : "Here's the straight numbers. Service call is separate, and we'll confirm everything when we get there.")}
@@ -155,7 +161,7 @@
             <div><span>Add-ons</span><strong>${money(tot.addonTotal)}</strong></div>
             <div><span>Service / diagnostic call</span><strong>${money(tot.serviceCall)}</strong></div>
             <div class="jax-total-main"><span>Estimated visit total</span><strong>${tot.quoted ? money(tot.estimatedVisitTotal) + " + repair quoted on site" : money(tot.estimatedVisitTotal)}</strong></div>
-            ${tot.monthly ? `<p>VIP Diamond Plan add-on: $${tot.monthly}/mo, billed separately.</p>` : ""}
+            ${tot.annual ? `<p>VIP Diamond Plan add-on: $${tot.annual}/yr, billed separately.</p>` : tot.monthly ? `<p>VIP Diamond Plan add-on: $${tot.monthly}/mo, billed separately.</p>` : ""}
           </div>
           <p class="jax-disclaimer">${engine.DISCLAIMER} ${engine.SERVICE_CALL_COPY}</p>
           <div class="jax-nav-row">
@@ -178,7 +184,7 @@
             : `<p class="jax-lead">A Stripe deposit button can be turned on here once a checkout link is added. You do not need to pay online to send this request.</p>`}
         </div>`;
     }
-    const tot = engine.totals(state.symptomId, state.answers, state.packageId, state.addonIds, state.timing);
+    const tot = engine.totals(state.symptomId, state.answers, state.packageId, state.addonIds, state.timing, state.planBilling);
     return `${progress()}
       <div class="jax-layout">
         ${jaxAside("Leave your name and number. We'll call to confirm the visit. I don't take card numbers on this form.")}
@@ -241,6 +247,10 @@
     root.querySelectorAll("[data-addon]").forEach((box) => box.addEventListener("change", () => {
       const id = box.dataset.addon;
       state.addonIds = box.checked ? [...new Set([...state.addonIds, id])] : state.addonIds.filter((x) => x !== id);
+      render();
+    }));
+    root.querySelectorAll("[name='jax-plan-billing']").forEach((radio) => radio.addEventListener("change", () => {
+      state.planBilling = radio.value === "annual" ? "annual" : "monthly";
       render();
     }));
     root.querySelectorAll("[name='jax-timing']").forEach((radio) => radio.addEventListener("change", () => {
@@ -333,7 +343,7 @@
     if (form.dataset.submitting === "true") return;
     const data = new FormData(form);
     const rec = engine.recommend(state.symptomId, state.answers);
-    const tot = engine.totals(state.symptomId, state.answers, state.packageId, state.addonIds, state.timing);
+    const tot = engine.totals(state.symptomId, state.answers, state.packageId, state.addonIds, state.timing, state.planBilling);
     const notes = String(data.get("notes") || "").trim();
     const message = engine.leadMessage({
       symptom: rec.symptom,
