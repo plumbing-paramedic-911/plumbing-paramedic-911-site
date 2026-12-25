@@ -31,7 +31,7 @@ APP_SCRIPT = '<script src="/js/app.js?v=20261211-shop1" defer></script>'
 FAQS = [
     (
         "Are these products sold by Plumbing Paramedic 911?",
-        "Checkout happens on Amazon. Plumbing Paramedic 911 recommends the equipment and can install it locally. As an Amazon Associate, Plumbing Paramedic 911 earns from qualifying purchases.",
+        "Order the E-2000 directly from Kind Water. Waterdrop checkout happens on Amazon. Plumbing Paramedic 911 recommends the equipment and can install it locally. As an Amazon Associate, Plumbing Paramedic 911 earns from qualifying purchases.",
     ),
     (
         "Can a Master Plumber install a system I buy?",
@@ -246,8 +246,19 @@ def render(build, catalog: dict | None = None) -> str:
       <nav class="breadcrumb" aria-label="Breadcrumb">{build.breadcrumb_html([("Home", "/"), ("Shop", "/shop/")])}</nav>
       <span class="chip chip-green" style="margin-bottom:14px">Master Plumber picks</span>
       <h1 class="speakable-headline">Master Plumber-Recommended Equipment</h1>
-      <p class="speakable-summary">Tankless reverse osmosis systems and replacement filters Eric Callaway recommends for Abbeville and Upstate South Carolina homes. You check the current price on Amazon. A Master Plumber can install the system.</p>
+      <p class="speakable-summary">For scale throughout the house, start with our city-water pick. For drinking water at the kitchen sink, see the Waterdrop systems below.</p>
     </div>
+  </section>
+  <section class="section" id="kind-e2000" aria-labelledby="city-scale">
+    <div class="container"><div class="card">
+      <span class="label">City water · Whole-house scale control</span>
+      <h2 id="city-scale">Our pick for scale without salt — Kind E-2000</h2>
+      <p>If you’re on city water and want less mineral buildup in your plumbing without filling a salt tank, this is the system we recommend. It leaves hardness minerals in the water, so spots can still appear.</p>
+      <p style="margin:1em 0">Before ordering, check that your water chemistry and peak flow meet Kind’s specifications. On a private well or looking for softer laundry? Call us first.</p>
+      <a class="btn btn-green" href="https://kindwater.com/products/whole-house-salt-free-water-softener" target="_blank" rel="noopener noreferrer">Buy the E-2000 from Kind Water</a>
+      <p style="margin-top:1em"><a href="tel:+18644468911">Check fit and installation at (864) 446-8911</a></p>
+      <p><a href="/guides/salt-free-water-conditioners/">How salt-free scale control works</a></p>
+    </div></div>
   </section>
   <section class="section" aria-labelledby="shop-catalog-heading">
     <div class="container">

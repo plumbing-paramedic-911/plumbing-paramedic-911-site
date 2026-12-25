@@ -330,6 +330,58 @@ def inject_insights_tracker() -> None:
         file.write_text(text.replace("</body>", INSIGHTS_SNIPPET + "</body>", 1), encoding="utf-8")
 
 
+def publish_water_guide(build) -> None:
+    path = "/guides/salt-free-water-conditioners/"
+    service = "/services/water-filtration-softener-systems/"
+    title = "Do Salt-Free Water Softeners Work? | Plumbing Paramedic 911"
+    description = "Compare salt-free TAC conditioners and salt-based softeners. Learn why spots can remain, what to test on well water and how to choose for your home."
+    crumbs = [("Home", "/"), ("Water treatment", service), ("Salt-free conditioners", path)]
+    head = build.head(title, description, path, extra_jsonld=[build.breadcrumb_ld(crumbs)],
+                      og_type="article", body_page="salt-free-conditioners")
+    body = f"""<main>
+<section class="page-header"><div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb">{build.breadcrumb_html(crumbs)}</nav>
+<h1 class="speakable-headline">Do salt-free water softeners work?</h1>
+<p class="speakable-summary">If you want less hard scale inside your water heater, a salt-free conditioner can help. If you want softer water for washing clothes or getting soap to lather, a traditional softener is a better fit.</p>
+</div></section>
+<article class="section"><div class="container" style="max-width:780px;line-height:1.75">
+<h2>Why do I still see white spots?</h2>
+<p>Picture a drop of water drying on a black faucet. The water evaporates and leaves minerals behind. That can still happen after salt-free treatment. A spot on the faucet alone won’t tell you how much scale is building up inside your heater.</p>
+<h2 style="margin-top:1.5em">What happens inside the tank?</h2>
+<p>Many products sold as “salt-free softeners” use template-assisted crystallization (TAC). Water flows over specially designed beads. The bead surfaces give hardness minerals a place to form tiny crystals. Those crystals break free and travel with the water, making the minerals less likely to stick to hot surfaces as hard scale.</p>
+<p>The minerals stay in the water, so a hardness test can still read high. If your heater already has a thick layer of scale, have it checked separately.</p>
+<div class="grid-2" style="margin:2em 0;align-items:start">
+<section class="card"><h2>For scale control</h2><p>Consider TAC if you want to protect plumbing without hauling bags of salt. The TAC stage needs no brine rinse. Budget for replacement media and any prefilters on the manufacturer’s schedule.</p></section>
+<section class="card"><h2>For softer water</h2><p>An ion-exchange softener trades calcium and magnesium for sodium or potassium. Hardness drops and soap generally lathers more easily. You’ll need to refill the salt tank and provide a drain for regeneration.</p></section>
+</div>
+<h2>What should I check before buying?</h2>
+<p><strong>On a private well?</strong> If you see orange streaks in the toilet along with white crust on the showerhead, check for more than hardness. Test for iron, manganese and pH. Iron and manganese can foul TAC media and may need separate treatment.</p>
+<p><strong>On city water?</strong> Ask your utility for the hardness level or test at the tap. If chlorine taste is your main concern, ask about carbon filtration. A scale conditioner won’t address that complaint.</p>
+<p><strong>Have a tankless heater?</strong> Check the manufacturer’s water quality limits and maintenance instructions. A conditioner won’t necessarily meet a specified hardness limit. Size equipment for the water you use when multiple fixtures run together.</p>
+<section class="card" style="margin-top:2em"><h2>What we recommend for city water</h2>
+<p>If scale is your main concern and you want to skip the salt tank, our pick is the Kind E-2000. Check your water quality and peak flow against the model’s limits before ordering.</p>
+<a class="btn btn-green" href="/shop/#kind-e2000">See where to buy the Kind E-2000</a></section>
+<section class="card" style="margin-top:2em"><h2>Tell us what you’re seeing</h2>
+<p>Call Plumbing Paramedic 911 in Abbeville, SC. Tell us whether you’re on a well or city water, where the buildup shows up and what you’ve tried. Have a water test handy? We can talk through the numbers with you.</p>
+<a class="btn btn-green" href="tel:+18644468911">Call (864) 446-8911</a>
+<p><a href="{service}">Explore water filtration and softener installation</a></p></section>
+</div></article></main>"""
+    target = ROOT / path.strip("/") / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(head + build.nav() + body + build.FOOTER_HTML + "</body></html>", encoding="utf-8")
+    for source in (service, "/guides/"):
+        page = ROOT / source.strip("/") / "index.html"
+        text = page.read_text(encoding="utf-8")
+        if path not in text:
+            link = f'<aside class="container card" style="margin-bottom:2em"><strong>Free homeowner guide</strong><p><a href="{path}">Do salt-free water softeners work? Compare scale control and softening.</a></p></aside>'
+            page.write_text(text.replace("</main>", link + "</main>", 1), encoding="utf-8")
+    sitemap = ROOT / "sitemap.xml"
+    xml = sitemap.read_text(encoding="utf-8")
+    url = "https://plumbingparamedic911.com" + path
+    if url not in xml:
+        sitemap.write_text(xml.replace("</urlset>", f"  <url><loc>{url}</loc></url>\\n</urlset>"), encoding="utf-8")
+
+
 def main() -> None:
     build = load_build_module(); money = load_money_module(); pricing_policy = load_pricing_policy_module(); super_site = load_super_site_module()
     super_site.apply(build, money)
@@ -343,6 +395,7 @@ def main() -> None:
     super_site.generate_guides(build)
     load_module(ROOT / "tools" / "customer_paths.py", "pp911_customer_paths").generate(build)
     load_module(ROOT / "tools" / "shop_page.py", "pp911_shop").publish(build)
+    publish_water_guide(build)
     pricing_policy.apply()
     load_module(LOCAL_AI_CLEANUP_FILE, "pp911_local_ai_cleanup").apply()
     load_module(ROOT / "tools" / "address_privacy_pricebook.py", "pp911_privacy_pricebook").apply()
