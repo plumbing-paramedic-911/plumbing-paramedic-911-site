@@ -691,13 +691,17 @@
     return money(pack.price);
   }
 
-  function totals(symptomId, answers, packageId, addonIds, timing) {
+  function totals(symptomId, answers, packageId, addonIds, timing, planBilling) {
     const rec = recommend(symptomId, answers);
     if (rec.locked) return rec;
     const pack = rec.packages.find((p) => p.id === packageId) || rec.packages[0];
-    const addons = selectedAddons(symptomId, addonIds, pack);
+    const billing = planBilling === "annual" ? "annual" : "monthly";
+    const addons = selectedAddons(symptomId, addonIds, pack).map((item) => (item.membership
+      ? Object.assign({}, item, { billing, annual: PROTECTION_PLAN.annual })
+      : item));
     const addonTotal = addons.reduce((sum, item) => sum + (item.price || 0), 0);
-    const monthly = addons.reduce((sum, item) => sum + (item.monthly || 0), 0);
+    const monthly = addons.reduce((sum, item) => sum + (item.membership && billing === "annual" ? 0 : item.monthly || 0), 0);
+    const annual = addons.reduce((sum, item) => sum + (item.membership && billing === "annual" ? item.annual : 0), 0);
     const serviceCall = SERVICE_CALL[timing] || SERVICE_CALL.weekday;
     const quoted = !!(pack.quoted || pack.price == null);
     const repairTotal = (quoted ? 0 : pack.price || 0) + addonTotal;
@@ -708,6 +712,8 @@
       availableAddons: availableAddons(symptomId, pack),
       addonTotal,
       monthly,
+      annual,
+      planBilling: billing,
       quoted,
       repairTotal,
       serviceCall,
@@ -718,6 +724,8 @@
   }
 
   function addonLabel(item) {
+    if (item.membership && item.billing === "annual") return item.name + " ($" + item.annual + "/yr, billed yearly)";
+    if (item.membership) return item.name + " ($" + item.monthly + "/mo, billed monthly)";
     return item.name + (item.monthly ? " ($" + item.monthly + "/mo)" : " (" + money(item.price) + ")");
   }
 
