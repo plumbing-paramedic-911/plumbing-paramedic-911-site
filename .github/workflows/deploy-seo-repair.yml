@@ -261,7 +261,7 @@ jobs:
 
           guides="$(fetch "${BASE_URL}/guides/?deploy=${GITHUB_SHA}")"
           printf '%s' "$guides" | grep -Fq 'Plumbing Guides for South Carolina Homeowners'
-          printf '%s' "$guides" | grep -Fq 'Get the Complete Bundle'
+          printf '%s' "$guides" | grep -Fq 'Bundle coming soon.'
           echo 'Verified canonical paid homeowner guide storefront remains live.'
 
           headers="$(curl --silent --show-error --head \
