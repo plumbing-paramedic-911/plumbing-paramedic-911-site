@@ -202,7 +202,7 @@ def ensure_sitemap() -> None:
         "https://plumbingparamedic911.com/service-areas/iva-lake-secession-sc/": "2026-11-13",
         "https://plumbingparamedic911.com/service-areas/savannah-lakes-village-sc/": "2026-12-02",
         "https://plumbingparamedic911.com/specials/whole-home-repipe/": "2026-11-13",
-        "https://plumbingparamedic911.com/specials/winterization/": "2026-11-12",
+        "https://plumbingparamedic911.com/specials/winterization/": "2026-12-23",
         "https://plumbingparamedic911.com/no-water-from-well/": "2026-11-25",
         "https://plumbingparamedic911.com/shop/": "2026-12-11",
     }
