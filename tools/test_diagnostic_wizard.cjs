@@ -163,3 +163,20 @@ test("calculator plan matches the published VIP Diamond Plan", () => {
   assert.match(page, /\$17\.99\/month/);
   assert.match(page, /\$179\/year/);
 });
+
+test("yearly plan choice carries into totals, summary and the office lead", () => {
+  const answers = {kind: "other", danger: "contained", when: "midnight", occupancy: "yes"};
+  const yearly = engine.totals("emergency", answers, "good", ["plan"], "midnight", "annual");
+  assert.equal(yearly.planBilling, "annual");
+  assert.equal(yearly.annual, 179);
+  assert.equal(yearly.monthly, 0);
+  assert.match(engine.bookingSummary(yearly), /\$179\/yr/);
+  const rec = engine.recommend("emergency", answers);
+  const lead = engine.leadMessage({symptom: rec.symptom, symptomId: "emergency", answers, recommendation: rec, totals: yearly, timing: "midnight"});
+  assert.match(lead, /\$179\/yr, billed yearly/);
+  assert.doesNotMatch(lead, /17\.99\/mo/);
+  const monthly = engine.totals("emergency", answers, "good", ["plan"], "midnight");
+  assert.equal(monthly.planBilling, "monthly");
+  assert.equal(monthly.monthly, 17.99);
+  assert.match(engine.leadMessage({symptom: rec.symptom, symptomId: "emergency", answers, recommendation: rec, totals: monthly, timing: "midnight"}), /\$17\.99\/mo, billed monthly/);
+});

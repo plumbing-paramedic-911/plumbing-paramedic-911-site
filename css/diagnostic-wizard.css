@@ -58,3 +58,7 @@
   .jax-progress li{font-size:.72rem;padding:5px 8px}
   .jax-wizard{padding:18px 12px 22px;background:linear-gradient(180deg,#07111f 0%,#0d2b6b 28%,#f6f9fc 28%)}
 }
+
+.jax-plan-billing{margin:-2px 0 4px 28px;padding:8px 12px;border:1.5px dashed var(--line);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:6px 16px}
+.jax-plan-billing legend{font-size:.85rem;font-weight:700;padding:0 4px}
+.jax-plan-billing label{display:flex;gap:6px;align-items:center;font-size:.9rem}
