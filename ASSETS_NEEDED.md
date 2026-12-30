@@ -50,13 +50,14 @@ Drop these in `/images/`. The section displays a placeholder box until the files
 
 | File | Size | Purpose |
 | --- | --- | --- |
-| `/images/cutter-jax.png` | ~420 × 520 px, transparent PNG preferred | Primary Cutter Jax portrait — homepage mascot section |
-| `/images/prime-snake.png` | ~180 × 220 px, transparent PNG preferred | Prime snake sidekick — overlaid in bottom-right corner |
+| `/images/cutter-jax.webp` / `.jpg` | ~720 px wide, compressed | Primary Cutter Jax portrait — homepage mascot section |
+| `/images/primer-snake.webp` / `.jpg` | ~360 px wide, compressed | Primer snake sidekick — overlaid in bottom-right corner |
+| `/images/jax-and-primer.webp` / `.jpg` | ~900 px wide, compressed | Cutter Jax and Primer together — diagnostic wizard |
 
 **Tips for best results:**
-- Export from your AI image generator with a transparent background (PNG).
-- Portrait / vertical orientation works best for `cutter-jax.png`.
-- Prime should be on a transparent or dark background so the glow pops.
+- Portrait / vertical orientation works best for the Cutter Jax portrait.
+- Primer should sit on a dark background so the glow pops.
+- Keep mascot files compressed for mobile; WebP is the primary format.
 
 ## Photos referenced in schema (recommended for Google Business + AI engines)
 

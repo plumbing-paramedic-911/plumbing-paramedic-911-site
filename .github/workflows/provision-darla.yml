@@ -2,13 +2,27 @@ name: Provision Darla in Vapi
 
 on:
   workflow_dispatch:
+    inputs:
+      vapi_model:
+        description: Vapi model ID. Live Darla was migrated to gpt-5.6-luna after gpt-5 retirement.
+        required: false
+        default: gpt-5.6-luna
+        type: choice
+        options:
+          - gpt-5.6-luna
+          - gpt-6-luna
+      allow_create:
+        description: Create a new assistant only if the known Darla ID is missing. Leave false for normal updates.
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 jobs:
   provision:
-    name: Create Darla Vapi assistant
+    name: Update existing Darla Vapi assistant
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -21,32 +35,59 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Validate Darla configuration
+        run: |
+          set -euo pipefail
+          node --check integrations/vapi/create-darla-assistant.mjs
+          node --test tools/test_darla_config.cjs tools/test_darla_lead_capture.cjs
+
       - name: Verify required secrets
         env:
           VAPI_API_KEY: ${{ secrets.VAPI_API_KEY }}
           ON_CALL_TRANSFER_NUMBER: ${{ secrets.ON_CALL_TRANSFER_NUMBER }}
           VAPI_INTAKE_CREDENTIAL_ID: ${{ secrets.VAPI_INTAKE_CREDENTIAL_ID }}
+          VAPI_ASSISTANT_ID: ${{ secrets.VAPI_ASSISTANT_ID }}
         run: |
           set -euo pipefail
           test -n "$VAPI_API_KEY" || { echo "Missing repository secret: VAPI_API_KEY"; exit 1; }
           test -n "$ON_CALL_TRANSFER_NUMBER" || { echo "Missing repository secret: ON_CALL_TRANSFER_NUMBER"; exit 1; }
-          test -n "$VAPI_INTAKE_CREDENTIAL_ID" || { echo "Missing repository secret: VAPI_INTAKE_CREDENTIAL_ID"; exit 1; }
-          if [ "$ON_CALL_TRANSFER_NUMBER" = "+18644468911" ]; then
+          test -n "$VAPI_INTAKE_CREDENTIAL_ID" || { echo "Missing repository secret: VAPI_INTAKE_CREDENTIAL_ID. Create a Vapi Custom Credential whose bearer token matches the active vapi hash in integration_credentials, then store the credential UUID as this secret."; exit 1; }
+          digits="$(printf '%s' "$ON_CALL_TRANSFER_NUMBER" | tr -cd '0-9')"
+          if [ "$digits" = "8644468911" ] || [ "$digits" = "18644468911" ]; then
             echo "ON_CALL_TRANSFER_NUMBER cannot be the public 864-446-8911 number because that can create a forwarding loop."
             exit 1
           fi
+          echo "VAPI_API_KEY is set"
+          echo "ON_CALL_TRANSFER_NUMBER is set and is not the public business line"
+          echo "VAPI_INTAKE_CREDENTIAL_ID is set"
+          if [ -n "$VAPI_ASSISTANT_ID" ]; then
+            echo "VAPI_ASSISTANT_ID secret is set"
+          else
+            echo "VAPI_ASSISTANT_ID secret is empty; the script will update b09e7449-7398-4891-b7b2-84273fd10b6b"
+          fi
 
-      - name: Create Darla assistant
+      - name: Update Darla assistant
         env:
           VAPI_API_KEY: ${{ secrets.VAPI_API_KEY }}
           ON_CALL_TRANSFER_NUMBER: ${{ secrets.ON_CALL_TRANSFER_NUMBER }}
           VAPI_INTAKE_CREDENTIAL_ID: ${{ secrets.VAPI_INTAKE_CREDENTIAL_ID }}
-          VAPI_MODEL: gpt-6-luna
+          VAPI_ASSISTANT_ID: ${{ secrets.VAPI_ASSISTANT_ID }}
+          VAPI_MODEL: ${{ inputs.vapi_model }}
+          VAPI_ALLOW_CREATE: ${{ inputs.allow_create }}
           PP911_LEAD_ENDPOINT: https://wuwgvtjktppjueiykcww.supabase.co/functions/v1/darla-lead-capture
-        run: node integrations/vapi/create-darla-assistant.mjs
+        run: |
+          set -euo pipefail
+          if [ -z "${VAPI_ASSISTANT_ID}" ]; then
+            export VAPI_ASSISTANT_ID="b09e7449-7398-4891-b7b2-84273fd10b6b"
+          fi
+          if [ "${VAPI_ALLOW_CREATE}" != "true" ]; then
+            export VAPI_ALLOW_CREATE="false"
+          fi
+          echo "Provisioning Darla assistant ${VAPI_ASSISTANT_ID} with model ${VAPI_MODEL}"
+          node integrations/vapi/create-darla-assistant.mjs
 
       - name: Next step
         run: |
-          echo "Darla assistant created."
-          echo "Assign the returned Assistant ID to a TEST Vapi/Twilio number first."
-          echo "Do not forward the public 864-446-8911 number until the test matrix passes."
+          echo "Darla assistant updated in place when the known ID exists."
+          echo "Confirm the Assistant ID is still b09e7449-7398-4891-b7b2-84273fd10b6b unless a first-time create was explicitly allowed."
+          echo "Keep public 864-446-8911 routing unchanged until the live checklist in integrations/vapi/README.md passes."

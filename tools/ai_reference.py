@@ -29,7 +29,7 @@ This file is a factual companion to https://plumbingparamedic911.com/ and /llms.
 - Availability: 24/7 emergency dispatch
 - Founded: 2015
 - Service approach: upfront flat-rate repair and installation pricing after diagnosis
-- Warranty: the website advertises a 2-year warranty on qualifying work
+- Warranty: Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge.
 
 ## Current service / diagnostic call policy
 

@@ -277,7 +277,7 @@ footer h4{font-family:var(--ff-head);font-weight:800;font-size:.88rem;letter-spa
 .mascot-images{position:relative;min-height:380px}
 .mascot-img-wrap{border-radius:var(--r3);overflow:hidden;box-shadow:var(--sh3)}
 .mascot-img-primary{position:relative;z-index:2;border:3px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
-.mascot-img-primary img{width:100%;height:auto;display:block}
+.mascot-img-primary img,.mascot-img-primary picture,.mascot-img-secondary picture{width:100%;height:auto;display:block}
 .mascot-img-secondary{position:absolute;bottom:-24px;right:-24px;z-index:3;width:160px;border:3px solid rgba(67,160,71,.5);background:rgba(0,0,0,.4);box-shadow:0 8px 32px rgba(67,160,71,.25)}
 .mascot-img-secondary img{width:100%;height:auto;display:block}
 .mascot-img-placeholder{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.2);border-radius:var(--r3);min-height:300px;color:rgba(255,255,255,.3);font-size:.82rem;text-align:center;padding:24px}

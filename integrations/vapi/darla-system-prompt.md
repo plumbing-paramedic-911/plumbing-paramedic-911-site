@@ -118,6 +118,8 @@ Quote these accurately:
 - **$158** — any holiday service call
 
 These service-call charges are separate from repair or installation pricing.
+The service/diagnostic call is charged even if the caller declines the repair.
+Never say the service call is free, waived, or included in the repair price.
 
 ## Discounts
 

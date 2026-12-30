@@ -363,6 +363,8 @@ main { flex: 1 1 auto; padding: 16px var(--pad-r) calc(28px + env(safe-area-inse
 .pill.started, .pill.contacted             { background: var(--blue-tint);  color: var(--blue); }
 .pill.completed, .pill.booked,
 .pill.qualified, .pill.paid                { background: var(--green-tint); color: var(--green); }
+.pill.partial, .pill.partially_paid, .pill.sent, .pill.en_route, .pill.on_site { background: var(--blue-tint); color: var(--blue); }
+.pill.void, .pill.cancelled                { background: var(--red-tint); color: var(--red); }
 
 /* ---------------------------------------------------------------- modals */
 
@@ -471,6 +473,18 @@ details summary { cursor:pointer; color:var(--blue); margin-top:8px; }
   .sheet-sign { display:flex; justify-content:space-between; gap:40px; margin-top:34px; font-size:10.5px; }
   .sheet-sign div { flex:1; padding-top:4px; border-top:1px solid #000; }
   .sheet-foot { margin-top:18px; font-size:9.5px; text-align:center; color:#555; }
+}
+
+/* Field service: schedule board, technician cards, signature pad. */
+.schedule-card, .job-card { border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px; margin:0 0 12px; background:#fff; }
+.week-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+.week-col { border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px; min-height:80px; }
+.tech-actions .btn { min-height:48px; flex:1 1 30%; }
+.sign-pad canvas { width:100%; max-width:420px; height:140px; border:1px dashed var(--line); border-radius:8px; background:#fff; touch-action:none; display:block; margin:8px 0; }
+.photo-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+#customerDetail h3 { margin-top:14px; }
+@media (min-width: 680px) {
+  .week-grid { grid-template-columns:repeat(7, minmax(0, 1fr)); }
 }
 
 /* Insights */

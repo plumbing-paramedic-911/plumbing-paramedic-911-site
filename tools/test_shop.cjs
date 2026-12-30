@@ -48,7 +48,18 @@ test('shop page is generated from the catalog and keeps the affiliate disclosure
   }
   assert.equal((page.match(/Check Price on Amazon/g)||[]).length, catalog.products.length);
   assert.equal((page.match(/rel="sponsored noopener noreferrer"/g)||[]).length, catalog.products.length);
-  assert.equal((page.match(/target="_blank"/g)||[]).length, catalog.products.length);
+  // Only the six Amazon catalog links are affiliate links; the separate Kind link
+  // is a clearly labeled direct manufacturer purchase.
+  assert.equal((page.match(/target="_blank"/g)||[]).length, catalog.products.length + 1);
+  assert.match(page, /id="kind-e2000"/);
+  assert.match(page, /href="https:\/\/kindwater\.com\/collections\/water-softener-system\/products\/whole-house-salt-free-water-softener" target="_blank" rel="noopener noreferrer"/);
+  assert.match(page, /href="\/guides\/salt-free-water-conditioners\/"/);
+  const guide=fs.readFileSync(path.join(root,'guides/salt-free-water-conditioners/index.html'),'utf8');
+  assert.match(guide, /href="\/shop\/#kind-e2000"/);
+  assert.match(guide, /href="tel:\+18644468911"/);
+  assert.match(fs.readFileSync(path.join(root,'guides/index.html'),'utf8'), /href="\/guides\/salt-free-water-conditioners\/"/);
+  assert.match(fs.readFileSync(path.join(root,'services/water-filtration-softener-systems/index.html'),'utf8'), /href="\/guides\/salt-free-water-conditioners\/"/);
+  assert.match(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'), /https:\/\/plumbingparamedic911\.com\/guides\/salt-free-water-conditioners\//);
   const blocks=[...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match=>JSON.parse(match[1]));
   assert.equal(blocks.length, 1);
   const graph=blocks[0]['@graph'];

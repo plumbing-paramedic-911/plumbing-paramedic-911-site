@@ -35,7 +35,7 @@ FAQS = [
     ),
     (
         "Can a Master Plumber install a system I buy?",
-        "Yes. Call (864) 446-8911 or request installation for a home in Abbeville or the Upstate SC service area. Installation is approved before work begins and is priced separately from the Amazon order.",
+        "Yes. Call (864) 446-8911 or request installation for a home in Abbeville or the Upstate SC service area. Installation is approved before work begins and is priced separately from the equipment order.",
     ),
     (
         "Which replacement filter should I order?",
@@ -233,7 +233,7 @@ def render(build, catalog: dict | None = None) -> str:
     catalog = catalog or load_catalog()
     labels = _category_labels(catalog)
     title = "Recommended Plumbing Equipment | Plumbing Paramedic 911"
-    description = "Master Plumber-recommended Waterdrop tankless RO systems and replacement filters. Check current Amazon prices, or call (864) 446-8911 for installation in Abbeville and Upstate SC."
+    description = "Compare recommended whole-house scale control and Waterdrop reverse osmosis equipment. Check retailer pricing or call (864) 446-8911 for local installation."
     cards = "".join(_product_card(product, labels) for product in catalog["products"])
     faqs = "".join(
         f'<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>{html.escape(question)}</span><span class="faq-arrow">+</span></button><div class="faq-a">{html.escape(answer)}</div></div>'
@@ -255,14 +255,14 @@ def render(build, catalog: dict | None = None) -> str:
       <h2 id="city-scale">Our pick for scale without salt — Kind E-2000</h2>
       <p>If you’re on city water and want less mineral buildup in your plumbing without filling a salt tank, this is the system we recommend. It leaves hardness minerals in the water, so spots can still appear.</p>
       <p style="margin:1em 0">Before ordering, check that your water chemistry and peak flow meet Kind’s specifications. On a private well or looking for softer laundry? Call us first.</p>
-      <a class="btn btn-green" href="https://kindwater.com/products/whole-house-salt-free-water-softener" target="_blank" rel="noopener noreferrer">Buy the E-2000 from Kind Water</a>
+      <a class="btn btn-green" href="https://kindwater.com/collections/water-softener-system/products/whole-house-salt-free-water-softener" target="_blank" rel="noopener noreferrer">Buy the E-2000 from Kind Water</a>
       <p style="margin-top:1em"><a href="tel:+18644468911">Check fit and installation at (864) 446-8911</a></p>
       <p><a href="/guides/salt-free-water-conditioners/">How salt-free scale control works</a></p>
     </div></div>
   </section>
   <section class="section" aria-labelledby="shop-catalog-heading">
     <div class="container">
-      <p class="shop-disclosure" role="note"><strong>Advertising disclosure.</strong> {html.escape(DISCLOSURE)} Links below go to Amazon and may be affiliate links. Plumbing Paramedic 911 does not set Amazon's price, stock, or shipping.</p>
+      <p class="shop-disclosure" role="note"><strong>Advertising disclosure.</strong> {html.escape(DISCLOSURE)} Waterdrop links below go to Amazon and may be affiliate links. Plumbing Paramedic 911 does not set Amazon's price, stock, or shipping.</p>
       <div class="shop-intro">
         <div>
           <span class="label">Equipment shop</span>

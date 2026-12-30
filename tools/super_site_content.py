@@ -326,14 +326,85 @@ LOCAL_PAGE_ADDITIONS = {
 }
 
 GUIDES = {
-    "sc-homeowner-plumbing-survival-guide": {"title": "SC Homeowner Plumbing Survival Guide | Plumbing Paramedic 911", "description": "42-page digital plumbing guide for South Carolina homeowners: shutoffs, pipe materials, seasonal prep, contractor questions and emergency documentation. $19.", "name": "SC Homeowner's Plumbing Survival Guide", "price": "19.00", "price_display": "$19", "pages": "42 pages", "gumroad": "https://plumbingparamedic911.gumroad.com/l/survival-guide", "eyebrow": "Home plumbing reference", "intro": "A practical guide for understanding the plumbing systems in a South Carolina home before an emergency happens. It covers shutoffs, common pipe materials, seasonal preparation, contractor questions, DIY limits and documentation basics.", "bullets": ["Find and label the main and fixture shutoffs", "Recognize common supply-pipe materials and warning signs", "Prepare exposed plumbing for cold weather", "Know which jobs are reasonable DIY work and which are not", "Compare written plumbing proposals more confidently", "Document a water-damage event before repairs begin"]},
-    "well-pump-owners-manual-upstate-sc": {"title": "Well Pump Owner's Manual Upstate SC | Plumbing Paramedic 911", "description": "28-page digital guide for Upstate SC well-water homeowners: pumps, pressure tanks, switches, failure signs, water quality and repair questions. $17.", "name": "Well Pump & Water System Owner's Manual", "price": "17.00", "price_display": "$17", "pages": "28 pages", "gumroad": "https://plumbingparamedic911.gumroad.com/l/well-pump-manual", "eyebrow": "Private well reference", "intro": "A plain-language guide to how the pump, pressure tank, pressure switch and household plumbing work together. It helps well-water homeowners recognize failure signs and ask better questions before authorizing repairs.", "bullets": ["Understand the pump, tank and pressure-switch cycle", "Recognize rapid cycling and low-pressure symptoms", "Separate a tank problem from a down-hole pump problem", "Know what information helps before a no-water service call", "Plan routine water-quality checks", "Compare repair and replacement recommendations"]},
-    "water-heater-buyers-guide-sc": {"title": "Water Heater Buyers Guide for SC Homes | Plumbing Paramedic 911", "description": "22-page digital water-heater guide for SC homeowners: tank vs tankless, sizing, fuel types, installation requirements and quote comparison. $14.", "name": "Water Heater Buyers Guide: Tank vs. Tankless for SC Homes", "price": "14.00", "price_display": "$14", "pages": "22 pages", "gumroad": "https://plumbingparamedic911.gumroad.com/l/water-heater-guide", "eyebrow": "Replacement planning guide", "intro": "A homeowner-friendly comparison of tank, tankless and other common water-heating options, with attention to sizing, fuel type, venting, electrical needs and the installation items that can change a quote.", "bullets": ["Compare tank and tankless tradeoffs", "Estimate the capacity a household actually needs", "Understand gas, electric and heat-pump requirements", "Spot installation items that are easy to leave out of a quote", "Compare equipment and labor proposals on the same basis", "Prepare the questions to ask before replacement day"]},
-    "drain-maintenance-playbook": {"title": "Drain Maintenance Playbook | Plumbing Paramedic 911", "description": "16-page digital drain-maintenance guide: safe routine care, clog warning signs, what to keep out of drains and when to call a plumber. $9.", "name": "The Smart Homeowner's Drain Maintenance Playbook", "price": "9.00", "price_display": "$9", "pages": "16 pages", "gumroad": "https://plumbingparamedic911.gumroad.com/l/drain-playbook", "eyebrow": "Preventive drain care", "intro": "A short maintenance guide for reducing preventable clogs and recognizing when a slow drain is really a warning sign of a larger branch or sewer problem.", "bullets": ["Build a simple monthly and seasonal drain-care routine", "Know what should never go down kitchen or bathroom drains", "Use safer basic maintenance instead of harsh chemical overuse", "Recognize the difference between one slow fixture and a main-line problem", "Know when recurring clogs justify camera inspection", "Keep a printable maintenance checklist"]},
+    "sc-homeowner-plumbing-survival-guide": {
+        "title": "Homeowner’s Essential Plumbing Guide | Plumbing Paramedic 911",
+        "description": "A 27-page guide by Eric Callaway to ten common plumbing problems, including leaks, drain backups, well pump trouble and frozen pipes. $9.",
+        "name": "Homeowner’s Essential Plumbing Guide",
+        "price": "9.00",
+        "price_display": "$9",
+        "pages": "27 pages",
+        "gumroad": "https://plumbmedic.gumroad.com/l/survival-guide",
+        "eyebrow": "Home plumbing reference",
+        "intro": "Eric Callaway walks homeowners through ten familiar plumbing problems, the symptoms to look for and when to call a plumber.",
+        "bullets": [
+            "Stopped-up toilets and leaks under the sink",
+            "No hot water and active water leaks",
+            "Toilets backing up into showers and whole-house drain stoppages",
+            "Well pump failure and pressure switch problems",
+            "Toilet rebuilds, winterizing pipes and frozen-pipe response"
+        ]
+    },
+    "well-pump-owners-manual-upstate-sc": {
+        "title": "Well Pump Owner's Manual Upstate SC | Plumbing Paramedic 911",
+        "description": "Planned guide for Upstate SC well-water homeowners: pumps, pressure tanks, switches, failure signs, water quality and repair questions. $8.",
+        "name": "Well Pump & Water System Owner's Manual",
+        "price": "8.00",
+        "price_display": "$8",
+        "pages": "Planned guide",
+        "gumroad": "https://plumbmedic.gumroad.com/l/well-pump-manual",
+        "eyebrow": "Private well reference",
+        "intro": "A plain-language guide to how the pump, pressure tank, pressure switch and household plumbing work together. It helps well-water homeowners recognize failure signs and ask better questions before authorizing repairs.",
+        "bullets": [
+            "Understand the pump, tank and pressure-switch cycle",
+            "Recognize rapid cycling and low-pressure symptoms",
+            "Separate a tank problem from a down-hole pump problem",
+            "Know what information helps before a no-water service call",
+            "Plan routine water-quality checks",
+            "Compare repair and replacement recommendations"
+        ]
+    },
+    "water-heater-buyers-guide-sc": {
+        "title": "Water Heater Buyers Guide for SC Homes | Plumbing Paramedic 911",
+        "description": "Planned water-heater guide for SC homeowners: tank vs tankless, sizing, fuel types, installation requirements and quote comparison. $7.",
+        "name": "Water Heater Buyers Guide: Tank vs. Tankless for SC Homes",
+        "price": "7.00",
+        "price_display": "$7",
+        "pages": "Planned guide",
+        "gumroad": "https://plumbmedic.gumroad.com/l/water-heater-guide",
+        "eyebrow": "Replacement planning guide",
+        "intro": "A homeowner-friendly comparison of tank, tankless and other common water-heating options, with attention to sizing, fuel type, venting, electrical needs and the installation items that can change a quote.",
+        "bullets": [
+            "Compare tank and tankless tradeoffs",
+            "Estimate the capacity a household actually needs",
+            "Understand gas, electric and heat-pump requirements",
+            "Spot installation items that are easy to leave out of a quote",
+            "Compare equipment and labor proposals on the same basis",
+            "Prepare the questions to ask before replacement day"
+        ]
+    },
+    "drain-maintenance-playbook": {
+        "title": "Drain Maintenance Playbook | Plumbing Paramedic 911",
+        "description": "Planned drain-maintenance guide: safe routine care, clog warning signs, what to keep out of drains and when to call a plumber. $5.",
+        "name": "The Smart Homeowner's Drain Maintenance Playbook",
+        "price": "5.00",
+        "price_display": "$5",
+        "pages": "Planned guide",
+        "gumroad": "https://plumbmedic.gumroad.com/l/drain-playbook",
+        "eyebrow": "Preventive drain care",
+        "intro": "A short maintenance guide for reducing preventable clogs and recognizing when a slow drain is really a warning sign of a larger branch or sewer problem.",
+        "bullets": [
+            "Build a simple monthly and seasonal drain-care routine",
+            "Know what should never go down kitchen or bathroom drains",
+            "Use safer basic maintenance instead of harsh chemical overuse",
+            "Recognize the difference between one slow fixture and a main-line problem",
+            "Know when recurring clogs justify camera inspection",
+            "Keep a printable maintenance checklist"
+        ]
+    },
 }
 
-BUNDLE_URL = "https://plumbingparamedic911.gumroad.com/l/complete-bundle"
-BUNDLE_PRICE = "$48"
+BUNDLE_URL = "https://plumbmedic.gumroad.com/l/complete-bundle"
+BUNDLE_PRICE = "$22"
 PRESERVED_LEGACY_PATHS = ["/services/sewer-line-repair/", "/services/pipe-repair-repiping/", "/services/toilet-repair-installation/", "/services/gas-line-services/", "/services/hydro-jetting/", "/services/sump-pump-services/", "/services/garbage-disposal-repair/", "/guides/", "/guides/sc-homeowner-plumbing-survival-guide/", "/guides/well-pump-owners-manual-upstate-sc/", "/guides/water-heater-buyers-guide-sc/", "/guides/drain-maintenance-playbook/", "/drain-cleaning-abbeville-sc/", "/sewer-line-repair-abbeville-sc/", "/emergency-plumber-greenwood-sc/"]
 INTENTIONAL_REDIRECT_RULES = {"/blog/": "RewriteRule ^blog/?$ /faq/", "/blog/signs-water-heater-failing/": "RewriteRule ^blog/signs-water-heater-failing/?$ /services/water-heater-repair-replacement/", "/blog/how-to-shut-off-water-in-emergency/": "RewriteRule ^blog/how-to-shut-off-water-in-emergency/?$ /services/24-7-emergency-plumbing/", "/costs/": "RewriteRule ^costs(?:/.*)?$ /pricing/", "/service-areas/iva-sc/": "RewriteRule ^service-areas/iva-sc/?$ /service-areas/iva-lake-secession-sc/", "/service-areas/starr-sc/": "RewriteRule ^service-areas/starr-sc/?$ /service-areas/anderson-sc/", "/backflow-testing-abbeville-sc/": "RewriteRule ^backflow-testing-abbeville-sc/?$ /services/backflow-prevention-testing/", "/commercial-plumber-greenwood-sc/": "RewriteRule ^commercial-plumber-greenwood-sc/?$ /services/commercial-plumbing/"}
 BANNED_PUBLIC_PHRASES = ("$150 after-hours surcharge", "flat $150 after-hours surcharge", "service call fee is waived", "gives free up-front estimates before any work begins", "Monday through Friday, 8 AM to 6 PM")
@@ -359,7 +430,7 @@ def apply(build, money) -> None:
 
 
 def _guide_product_schema(slug: str, guide: dict) -> dict:
-    return {"@type": "Product", "@id": f"{BASE_URL}/guides/{slug}/#product", "name": guide["name"], "description": guide["description"], "url": f"{BASE_URL}/guides/{slug}/", "brand": {"@type": "Brand", "name": "Plumbing Paramedic 911"}, "author": {"@type": "Person", "name": "Eric Callaway", "url": f"{BASE_URL}/about/"}, "offers": {"@type": "Offer", "price": guide["price"], "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": guide["gumroad"]}}
+    return {"@type": "Product", "@id": f"{BASE_URL}/guides/{slug}/#product", "name": guide["name"], "description": guide["description"], "url": f"{BASE_URL}/guides/{slug}/", "brand": {"@type": "Brand", "name": "Plumbing Paramedic 911"}, "author": {"@type": "Person", "name": "Eric Callaway", "url": f"{BASE_URL}/about/"}, "offers": {"@type": "Offer", "price": guide["price"], "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock", "url": guide["gumroad"]}}
 
 
 def render_guide(build, slug: str, guide: dict) -> str:
@@ -368,7 +439,7 @@ def render_guide(build, slug: str, guide: dict) -> str:
     extra = [{"@type": "WebPage", "@id": f"{BASE_URL}{path}#webpage", "url": f"{BASE_URL}{path}", "name": guide["title"], "about": {"@id": f"{BASE_URL}{path}#product"}, "isPartOf": {"@id": f"{BASE_URL}/#website"}, "inLanguage": "en-US"}, _guide_product_schema(slug, guide), build.breadcrumb_ld(crumbs)]
     h = build.head(guide["title"], guide["description"], path, extra_jsonld=extra, og_type="product", body_page=f"guide-{slug}")
     bullets = "".join(f"<li>{html.escape(item)}</li>" for item in guide["bullets"])
-    body = f'''<main><section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb">{build.breadcrumb_html(crumbs)}</nav><span class="badge" style="display:inline-flex;margin-bottom:14px">📘 {guide['eyebrow']}</span><h1 class="speakable-headline">{html.escape(guide['name'])}</h1><p class="speakable-summary">{html.escape(guide['intro'])}</p></div></section><section class="section"><div class="container" style="max-width:980px"><div class="grid-2" style="gap:36px;align-items:start"><article class="card"><span class="label">What's inside</span><h2 style="margin:8px 0 16px">Practical homeowner reference</h2><ul class="check-list">{bullets}</ul><p style="margin-top:18px;color:var(--ink3)">Digital PDF · {guide['pages']}. This guide is educational and does not replace an on-site diagnosis when a plumbing system is unsafe, leaking or failing.</p></article><aside class="card" style="border-color:var(--green);background:var(--green-xlt)"><span class="label">Digital download</span><div style="font-family:var(--ff-head);font-size:3rem;font-weight:900;color:var(--green-dk);margin:8px 0">{guide['price_display']}</div><p style="margin-bottom:18px">{guide['pages']} · secure checkout and delivery handled by Gumroad.</p><a class="btn btn-green btn-lg" href="{guide['gumroad']}">Buy on Gumroad →</a><div style="margin-top:18px"><a href="/guides/">← See all homeowner guides</a></div></aside></div></div></section><section class="section bg-alt"><div class="container" style="max-width:900px;text-align:center"><span class="label">Need hands-on help?</span><h2>A guide helps you plan. A plumbing emergency still needs a plumber.</h2><p class="lead">For active leaks, sewer backups, no-water calls or unsafe conditions, call Plumbing Paramedic 911 for current dispatch availability.</p><a href="tel:+18644468911" class="btn btn-blue btn-lg speakable-phone">📞 (864) 446-8911</a></div></section></main>'''
+    body = f'''<main><section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb">{build.breadcrumb_html(crumbs)}</nav><span class="badge" style="display:inline-flex;margin-bottom:14px">📘 {guide['eyebrow']}</span><h1 class="speakable-headline">{html.escape(guide['name'])}</h1><p class="speakable-summary">{html.escape(guide['intro'])}</p></div></section><section class="section"><div class="container" style="max-width:980px"><div class="grid-2" style="gap:36px;align-items:start"><article class="card"><span class="label">What's inside</span><h2 style="margin:8px 0 16px">Practical homeowner reference</h2><ul class="check-list">{bullets}</ul><p style="margin-top:18px;color:var(--ink3)">Digital PDF · {guide['pages']}. This guide is educational and does not replace an on-site diagnosis when a plumbing system is unsafe, leaking or failing.</p></article><aside class="card" style="border-color:var(--green);background:var(--green-xlt)"><span class="label">Digital download</span><div style="font-family:var(--ff-head);font-size:3rem;font-weight:900;color:var(--green-dk);margin:8px 0">{guide['price_display']}</div><p style="margin-bottom:18px">Coming soon. Sales have not opened yet.</p><div style="margin-top:18px"><a href="/guides/">← See all homeowner guides</a></div></aside></div></div></section><section class="section bg-alt"><div class="container" style="max-width:900px;text-align:center"><span class="label">Need hands-on help?</span><h2>A guide helps you plan. A plumbing emergency still needs a plumber.</h2><p class="lead">For active leaks, sewer backups, no-water calls or unsafe conditions, call Plumbing Paramedic 911 for current dispatch availability.</p><a href="tel:+18644468911" class="btn btn-blue btn-lg speakable-phone">📞 (864) 446-8911</a></div></section></main>'''
     return h + build.nav() + body + build.FOOTER_HTML + "</body>\n</html>\n"
 
 
@@ -381,7 +452,7 @@ def render_guides_hub(build) -> str:
         cards.append(f'''<a class="card" href="/guides/{slug}/" style="display:block;text-decoration:none"><span class="label">{guide['pages']}</span><h3 style="margin:8px 0">{html.escape(guide['name'])}</h3><p>{html.escape(guide['intro'])}</p><div style="font-family:var(--ff-head);font-weight:900;font-size:1.45rem;color:var(--green-dk);margin-top:14px">{guide['price_display']}</div><span class="arrow">View guide →</span></a>''')
     extra = [{"@type": "WebPage", "@id": f"{BASE_URL}/guides/#webpage", "url": f"{BASE_URL}/guides/", "name": "Plumbing Guides for South Carolina Homeowners", "isPartOf": {"@id": f"{BASE_URL}/#website"}, "inLanguage": "en-US"}, {"@type": "ItemList", "name": "Plumbing Paramedic 911 Homeowner Guides", "itemListElement": item_list}, build.breadcrumb_ld(crumbs)]
     h = build.head("Plumbing Guides for SC Homeowners | Plumbing Paramedic 911", "Digital plumbing guides for South Carolina homeowners covering emergency prep, well pumps, water heaters and drain maintenance.", path, extra_jsonld=extra, body_page="guides")
-    body = f'''<main><section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb">{build.breadcrumb_html(crumbs)}</nav><span class="badge" style="display:inline-flex;margin-bottom:14px">📚 Homeowner Education</span><h1 class="speakable-headline">Plumbing Guides for South Carolina Homeowners</h1><p class="speakable-summary">Practical digital references built from years of service-plumbing experience: emergency preparation, well systems, water-heater decisions and drain maintenance.</p></div></section><section class="section"><div class="container"><div class="grid-2">{''.join(cards)}</div></div></section><section class="section bg-alt"><div class="container" style="max-width:760px;text-align:center"><span class="label">Complete bundle</span><h2>All four digital guides — {BUNDLE_PRICE}</h2><p class="lead">The bundle keeps the same four guide URLs intact while providing one checkout for the complete set.</p><a class="btn btn-green btn-lg" href="{BUNDLE_URL}">Get the Complete Bundle →</a><p style="margin-top:14px;color:var(--ink3)">Checkout and digital delivery are handled by Gumroad.</p></div></section></main>'''
+    body = f'''<main><section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb">{build.breadcrumb_html(crumbs)}</nav><span class="badge" style="display:inline-flex;margin-bottom:14px">📚 Homeowner Education</span><h1 class="speakable-headline">Plumbing Guides for South Carolina Homeowners</h1><p class="speakable-summary">Practical digital references built from years of service-plumbing experience: emergency preparation, well systems, water-heater decisions and drain maintenance.</p></div></section><section class="section"><div class="container"><div class="grid-2">{''.join(cards)}</div></div></section><section class="section bg-alt"><div class="container" style="max-width:760px;text-align:center"><span class="label">Complete bundle</span><h2>All four digital guides — {BUNDLE_PRICE}</h2><p class="lead">The guides total $29 individually. The bundle saves $7.</p><p style="margin-top:14px;color:var(--ink3)">Bundle coming soon.</p></div></section></main>'''
     return h + build.nav() + body + build.FOOTER_HTML + "</body>\n</html>\n"
 
 

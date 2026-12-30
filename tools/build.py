@@ -62,6 +62,7 @@ NAV_HTML = """\
         <li class="has-dropdown"><a href="/services/"{SERVICES_ACTIVE}>Services ▾</a><div class="dropdown"><a href="/services/24-7-emergency-plumbing/">🚨 Emergency Plumbing</a><a href="/services/drain-cleaning/">🚿 Drain Cleaning</a><a href="/services/water-heater-repair-replacement/">🔥 Water Heater Services</a><a href="/services/tankless-water-heater-installation-repair/">🔥 Tankless Water Heaters</a><a href="/services/leak-detection/">💦 Leak Detection</a><a href="/services/slab-leak-repair/">💦 Slab Leak Repair</a><a href="/services/plumbing-fixture-installation-repair/">🚰 Fixture Install &amp; Repair</a><a href="/services/water-filtration-softener-systems/">💧 Water Filtration &amp; Softeners</a><a href="/services/well-pump-repair/">💧 Well Pump Repair</a><a href="/services/backflow-prevention-testing/">🛡️ Backflow Testing</a><a href="/services/commercial-plumbing/">🏢 Commercial Plumbing</a></div></li>
         <li class="has-dropdown"><a href="/service-areas/"{AREAS_ACTIVE}>Service Areas ▾</a><div class="dropdown"><a href="/service-areas/abbeville-sc/">📍 Abbeville, SC</a><a href="/service-areas/greenwood-sc/">📍 Greenwood, SC</a><a href="/service-areas/anderson-sc/">📍 Anderson, SC</a><a href="/service-areas/laurens-sc/">📍 Laurens, SC</a><a href="/service-areas/mccormick-sc/">📍 McCormick, SC</a><a href="/service-areas/ninety-six-sc/">📍 Ninety Six, SC</a><a href="/service-areas/calhoun-falls-sc/">📍 Calhoun Falls, SC</a><a href="/service-areas/due-west-sc/">📍 Due West, SC</a></div></li>
         <li><a href="/pricing/"{PRICING_ACTIVE}>💰 Pricing</a></li>
+        <li><a href="/pricing/#jax-diagnostic">Diagnose</a></li>
         <li><a href="/shop/"{SHOP_ACTIVE}>Shop</a></li>
         <li><a href="/about/"{ABOUT_ACTIVE}>About</a></li>
         <li><a href="/contact/"{CONTACT_ACTIVE}>Contact</a></li>
@@ -97,6 +98,7 @@ NAV_HTML = """\
   <a href="/service-areas/due-west-sc/">📍 Due West, SC</a>
   <span class="mobile-section-label">More</span>
   <a href="/pricing/">💰 Pricing Calculator</a>
+  <a href="/pricing/#jax-diagnostic">🐍 Diagnose with Cutter Jax</a>
   <a href="/shop/">🛒 Shop</a>
   <a href="/about/">👤 About</a>
   <a href="/contact/">✉ Contact</a>
@@ -110,7 +112,7 @@ FOOTER_HTML = """\
     <div class="footer-grid">
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><svg width="36" height="36" viewBox="0 0 42 42" fill="none" aria-hidden="true"><polygon points="21,1 27,8 36,8 36,17 42,21 36,25 36,34 27,34 21,41 15,34 6,34 6,25 0,21 6,17 6,8 15,8" fill="#1565C0"/><rect x="18" y="10" width="6" height="22" rx="1.5" fill="white"/><rect x="10" y="18" width="22" height="6" rx="1.5" fill="white"/></svg><strong style="color:white;font-family:var(--ff-head);font-size:1.05rem">PLUMBING PARAMEDIC 911</strong></div>
-        <p class="footer-brand-desc">SC Master Plumber serving Abbeville, Greenwood, Anderson &amp; Upstate South Carolina since 2015. In the plumbing trade since 1998. 24/7 emergency dispatch, upfront flat-rate pricing and job-specific written warranty terms.</p>
+        <p class="footer-brand-desc">SC Master Plumber serving Abbeville, Greenwood, Anderson &amp; Upstate South Carolina since 2015. In the plumbing trade since 1998. 24/7 emergency dispatch, upfront flat-rate pricing and a 2-year workmanship warranty.</p>
         <div class="footer-phone"><a href="tel:+18644468911">📞 (864) 446-8911</a></div>
         <div class="footer-tagline">When emergencies happen, we respond.</div>
         <address class="footer-addr">13 Callaway Dr<br>Abbeville, SC 29620<br><a href="mailto:plumbingparamedic911@gmail.com" style="color:rgba(255,255,255,.6)">plumbingparamedic911@gmail.com</a></address>
@@ -370,7 +372,7 @@ SERVICES = {
   <li>Camera inspection on request — see the inside of your pipe on a real video screen</li>
   <li>Hydro jetting for grease, scale, and root intrusion</li>
   <li>Honest assessment of whether you have a deeper issue (root damage, sewer-line collapse) and what it would cost to address</li>
-  <li>2-year warranty on the repair (excluding new clogs caused by new buildup)</li>
+  <li>2-year workmanship warranty on any pipe repair we make (clearing a stoppage is not covered, because new buildup can cause a new clog)</li>
 </ul>
 <h3>Why drains in Upstate SC clog the way they do</h3>
 <p>Abbeville and Greenwood have a lot of older housing stock — pre-1960 homes still on galvanized supply and cast-iron drain stacks. As cast iron ages, its inside surface gets rougher; everything that goes down a drain catches on it. That's why a 70-year-old house seems to clog twice a year and a brand-new build never does. Out in rural Abbeville and McCormick counties, septic systems mean that a clog can also be a full tank — we'll tell you before you spend on a snake.</p>
@@ -615,7 +617,7 @@ SERVICES = {
             ("Why does my well pump keep running?",
              "Three common reasons: a leak somewhere on the supply system, a failed check valve letting water drain back, or a pressure tank that has lost its air charge. Constant running burns out pumps quickly — call before the motor fails."),
             ("How much does it cost to replace a well pump in Upstate SC?",
-             "Submersible pump replacement runs $1,499 to $2,299 installed for most wells up to 200 feet, depending on pump horsepower. Wells deeper than 200 feet start at $2,299 and are quoted on measured depth, because extra drop pipe, wire and hoist labor add real cost. Jet pump replacement is $499 to $999. Both include the new pump, pull and reinstall labor, and 2-year warranty."),
+             "Submersible pump replacement runs $1,499 to $2,299 installed for most wells up to 200 feet, depending on pump horsepower. Wells deeper than 200 feet start at $2,299 and are quoted on measured depth, because extra drop pipe, wire and hoist labor add real cost. Jet pump replacement is $499 to $999. Both include the new pump, pull and reinstall labor, a 2-year workmanship warranty, and the manufacturer's warranty on the pump."),
             ("My water has a sulfur smell — is the pump bad?",
              "No — that's hydrogen sulfide gas, common in Upstate SC well water. It's a water-quality issue, not a pump issue. Aeration or activated-carbon filtration eliminates it. We can recommend a system after a basic water test."),
             ("How long does a submersible well pump last?",
@@ -737,7 +739,7 @@ SERVICES = {
 
     "tankless-water-heater-installation-repair": {
         "title": "Tankless Water Heater Install &amp; Repair | Abbeville SC | Plumbing Paramedic 911",
-        "description": "Tankless water heater installation and repair across Upstate SC. Flat-rate pricing, 2-year warranty, SC Master Plumber licensed. Call (864) 446-8911.",
+        "description": "Tankless water heater installation and repair across Upstate SC. Flat-rate pricing, 2-year workmanship warranty, SC Master Plumber licensed. Call (864) 446-8911.",
         "h1": "Tankless Water Heater Installation &amp; Repair",
         "badge": "● Endless Hot Water, Lower Energy Bills",
         "intro": "Running out of hot water halfway through a shower gets old fast. A tankless (on-demand) water heater heats water only when you need it — which means endless hot water and lower energy bills compared to a traditional tank.",
@@ -761,7 +763,7 @@ SERVICES = {
 <h3>Where we install</h3>
 <p>We install and repair tankless water heaters across Abbeville, Greenwood, Anderson, Laurens, McCormick, Ninety Six, Calhoun Falls, and Due West. Whether you're building new, replacing a failed tank heater, or upgrading for efficiency, we'll walk you through gas vs. electric, sizing for your household, and what the install involves — before you commit to anything.</p>
 <h3>What to expect</h3>
-<p>Like everything we do, you get a flat-rate price in writing before we start — no surprise charges — and a 2-year warranty on parts and labor. Most tankless installs are completed in a single day. Repairs are typically same-day.</p>
+<p>Like everything we do, you get a flat-rate price in writing before we start — no surprise charges — and a 2-year warranty on our workmanship, plus the manufacturer's warranty on the heater. Most tankless installs are completed in a single day. Repairs are typically same-day.</p>
 """,
         "faqs": [
             ("How much does a tankless water heater cost to install?",
@@ -871,7 +873,7 @@ SERVICES = {
   </section>
 """,
         "title": "Water Filtration &amp; Softener Systems | Abbeville SC | Plumbing Paramedic 911",
-        "description": "Whole-house water filtration and water softener installation in Abbeville, Greenwood, Anderson &amp; Upstate SC. Flat-rate pricing, 2-year warranty. Call (864) 446-8911.",
+        "description": "Whole-house water filtration and water softener installation in Abbeville, Greenwood, Anderson &amp; Upstate SC. Flat-rate pricing, manufacturer's warranty on equipment. Call (864) 446-8911.",
         "h1": "Water Filtration &amp; Softener Systems",
         "badge": "● Cleaner Water, Longer Appliance Life",
         "intro": "Hard water and well water can mean scale buildup on your fixtures, spotty dishes, dry skin, and shorter appliance life. A whole-house filtration or softener system fixes that at the source, before water ever reaches a faucet.",
@@ -915,7 +917,7 @@ SERVICES = {
 <h3>Where we install</h3>
 <p>We install and service water filtration and softener systems for homes on both city water and private wells throughout Abbeville, Greenwood, Anderson, Laurens, McCormick, Ninety Six, Calhoun Falls, and Due West.</p>
 <h3>No-pressure approach</h3>
-<p>We'll walk your water quality concerns through with you honestly — test your water if you'd like, explain what's actually in it and what (if anything) needs treatment. You'll receive an equipment and installation quote with the applicable written warranty, not a blanket promise. Not every home needs a system, and we'll tell you when test results don't justify one.</p>
+<p>We'll walk your water quality concerns through with you honestly — test your water if you'd like, explain what's actually in it and what (if anything) needs treatment. You'll receive a written equipment and installation quote. The equipment carries the manufacturer's warranty, and our labor and workmanship on the install carries a 2-year warranty. Not every home needs a system, and we'll tell you when test results don't justify one.</p>
 """,
         "faqs": [
             ("How much does a water softener cost to install?",
@@ -1020,7 +1022,7 @@ SERVICE_PAGE_TPL = """\
   <section style="background:linear-gradient(135deg,var(--green-dk),var(--green));padding:64px 0">
     <div class="container" style="text-align:center">
       <h2 style="color:white;margin-bottom:10px">Ready to schedule?</h2>
-      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Upfront flat-rate pricing. 2-year warranty. No hidden fees.</p>
+      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Upfront flat-rate pricing. 2-year workmanship warranty. No hidden fees.</p>
       <a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a>
     </div>
   </section>
@@ -1086,7 +1088,7 @@ CITIES = {
   <li>Eric Callaway is a licensed SC Master Plumber with 25+ years in the plumbing trade</li>
   <li>BBB A+ rated, 30+ Google reviews</li>
   <li>Flat-rate pricing — no hourly surprises</li>
-  <li>2-year warranty on every job</li>
+  <li>2-year warranty on our workmanship</li>
   <li>In-house financing on jobs over $500</li>
   <li>Discounts for military, seniors, police, fire, and EMS</li>
 </ul>
@@ -1098,7 +1100,7 @@ CITIES = {
         "lat":34.196601,"lng":-82.161262,
         "response":"Just a call away",
         "title":"Plumber in Greenwood, SC | 24/7 Emergency &amp; Scheduled Service | Plumbing Paramedic 911",
-        "description":"Licensed SC Master Plumber serving Greenwood, SC and Greenwood County 24/7. Drain cleaning, water heaters, well pumps, slab leaks, water softeners, tankless installs. Flat-rate pricing, 2-year warranty. Call (864) 446-8911.",
+        "description":"Licensed SC Master Plumber serving Greenwood, SC and Greenwood County 24/7. Drain cleaning, water heaters, well pumps, slab leaks, water softeners, tankless installs. Flat-rate pricing, 2-year workmanship warranty. Call (864) 446-8911.",
         "og":"/images/og/greenwood-1200x630.jpg",
         "intro":"Greenwood is the city we work in most after our own. We cover Greenwood city limits and the surrounding county 24/7, and we are just a call away with no distance charge \u2014 Greenwood pays the same published flat rates as Abbeville. A licensed SC Master Plumber runs every job, from a same-day drain call to a full repipe.",
         "body":"""
@@ -1131,7 +1133,7 @@ CITIES = {
   <li>Same rates and same 24/7 response in Greenwood as in Abbeville, with no distance charge</li>
   <li>Licensed SC Master Plumber on every job — Eric Callaway personally on most Greenwood calls</li>
   <li>BBB A+ rated, 30+ Google reviews</li>
-  <li>2-year warranty on every repair and installation</li>
+  <li>2-year warranty on our workmanship</li>
   <li>In-house financing on jobs over $500</li>
   <li>Military, senior, and first-responder discounts</li>
 </ul>
@@ -1190,7 +1192,7 @@ CITIES = {
   <li>SC Master Plumber on every job — Eric Callaway personally on most calls</li>
   <li>Flat-rate pricing, published in advance, with no distance markup to Anderson</li>
   <li>24/7 emergency dispatch, including nights, weekends and holidays</li>
-  <li>Warranty terms documented for the specific work and equipment</li>
+  <li>2-year labor and workmanship warranty on anything we install, except drain stoppage calls</li>
   <li>In-house financing on larger jobs</li>
   <li>BBB A+ rating</li>
 </ul>
@@ -1298,7 +1300,7 @@ CITIES = {
   <li>24/7 dispatch, including nights, weekends and holidays</li>
   <li>SC Master Plumber license on every job</li>
   <li>Same parts, same response, same flat-rate pricing as Abbeville and Greenwood</li>
-  <li>2-year warranty on parts and labor</li>
+  <li>2-year warranty on our workmanship</li>
   <li>In-house financing on jobs over $500</li>
   <li>Military, senior, police, fire and EMS discounts</li>
 </ul>
@@ -1315,7 +1317,7 @@ CITIES = {
             ("Do you fix well pumps in the Laurens area?",
              "Yes. We service submersible and jet pumps, pressure tanks and pressure switches on rural properties around Laurens, Clinton, Gray Court and Cross Hill. Same-day service is typical."),
             ("What's your warranty on plumbing work in Laurens?",
-             "Every repair and installation we do in Laurens carries a 2-year warranty on parts and labor. If anything fails within that window, we come back and fix it at no charge."),
+             "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
             ("How fast can you get to Laurens in an emergency?",
              "Dispatch is 24/7, including weekends and holidays. Call (864) 446-8911 for the current ETA, because active jobs and weather change it."),
             ("Does a repair cost more at night or on a weekend?",
@@ -1364,7 +1366,7 @@ CITIES = {
   <li>We specialize in well-and-septic systems — this isn't an after-thought for us</li>
   <li>Just a call away from our Abbeville shop</li>
   <li>SC Master Plumber license</li>
-  <li>2-year warranty</li>
+  <li>2-year workmanship warranty</li>
   <li>Flat-rate pricing — no per-mile charges</li>
 </ul>
 """
@@ -1399,7 +1401,7 @@ CITIES = {
   <li>One of the quickest cities for us to reach — just a call away</li>
   <li>Same flat-rate pricing as Abbeville</li>
   <li>SC Master Plumber license</li>
-  <li>2-year warranty on every job</li>
+  <li>2-year warranty on our workmanship</li>
   <li>In-house financing</li>
 </ul>
 """
@@ -1439,7 +1441,7 @@ CITIES = {
 <ul>
   <li>We service Calhoun Falls regularly — we know the lakeside properties and their seasonal patterns</li>
   <li>Same SC Master Plumber license, same flat-rate pricing as Abbeville</li>
-  <li>2-year warranty</li>
+  <li>2-year workmanship warranty</li>
   <li>Just a call away</li>
   <li>24/7 emergency dispatch — critical for unoccupied lake homes</li>
 </ul>
@@ -1477,7 +1479,7 @@ CITIES = {
   <li>Experience with the historic housing stock around the college</li>
   <li>SC Master Plumber license on every job</li>
   <li>Flat-rate pricing</li>
-  <li>2-year warranty</li>
+  <li>2-year workmanship warranty</li>
   <li>In-house financing on jobs over $500</li>
 </ul>
 """
@@ -1500,7 +1502,7 @@ def city_faqs(c):
         (f"Do you fix well pumps in the {c['city']} area?",
          f"Yes. We service submersible and jet well pumps, pressure tanks, and pressure switches across the {c['city']} area and rural surrounding properties. Same-day service is typical."),
         (f"What's your warranty on plumbing work in {c['city']}?",
-         f"Every repair and installation we do in {c['city']} carries a 2-year warranty on parts and labor. If anything fails within that window, we come back and fix it at no charge."),
+         f"Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
     ] + list(c.get("faqs", []))
 
 
@@ -1524,13 +1526,13 @@ def city_winterization_promo(slug: str, city: str) -> str:
       <div style="background:linear-gradient(135deg,#0D47A1,#1565C0);border:3px solid var(--green);border-radius:var(--r2);padding:30px;color:white">
         <div class="grid-2" style="gap:34px;align-items:center">
           <div>
-            <span class="chip" style="background:var(--green);color:white;margin-bottom:12px">Winter 2026 Offer</span>
-            <h2 style="color:white;margin-bottom:10px">Save $50 winterizing your {city} home</h2>
-            <p style="color:rgba(255,255,255,.9);font-size:1.02rem;line-height:1.65;margin-bottom:0">Lake house, second home or a rental sitting empty? Published flat rates start at $225 for a half-bath home and $345 for two baths. $50 off any residential winterization completed by December 31, 2026.</p>
+            <span class="chip" style="background:var(--green);color:white;margin-bottom:12px">Frozen Pipe Prevention Offer</span>
+            <h2 style="color:white;margin-bottom:10px">Stop frozen pipes in your {city} home, and save $50</h2>
+            <p style="color:rgba(255,255,255,.9);font-size:1.02rem;line-height:1.65;margin-bottom:0">The next hard freeze is the one that splits an outdoor faucet or a crawlspace line. Take $50 off a frost-proof outdoor faucet, crawlspace pipe insulation or a full winterization for an empty house, completed by February 28, 2027.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
             <a href="/specials/winterization/" class="btn btn-green btn-lg">View Offer &amp; Rates →</a>
-            <a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-outline-white btn-lg">Schedule Winterization</a>
+            <a href="/contact/?service=winterization&amp;offer=freeze-50" class="btn btn-outline-white btn-lg">Book Freeze Protection</a>
           </div>
         </div>
       </div>
@@ -1579,7 +1581,7 @@ CITY_PAGE_TPL = """\
         <div class="city-info-item"><div class="city-info-icon">⚡</div><div><span class="city-info-label">Availability</span><span class="city-info-val">{response}</span></div></div>
         <div class="city-info-item"><div class="city-info-icon">📞</div><div><span class="city-info-label">Emergency Line</span><span class="city-info-val">(864) 446-8911</span></div></div>
         <div class="city-info-item"><div class="city-info-icon">⏰</div><div><span class="city-info-label">Availability</span><span class="city-info-val">24/7 · 365 days</span></div></div>
-        <div class="city-info-item"><div class="city-info-icon">🛡️</div><div><span class="city-info-label">Warranty</span><span class="city-info-val">2-Year on All Work</span></div></div>
+        <div class="city-info-item"><div class="city-info-icon">🛡️</div><div><span class="city-info-label">Warranty</span><span class="city-info-val">2 Years on Workmanship</span></div></div>
       </div>
     </div>
   </section>
@@ -1652,7 +1654,7 @@ CITY_PAGE_TPL = """\
   <section style="background:linear-gradient(135deg,var(--green-dk),var(--green));padding:64px 0">
     <div class="container" style="text-align:center">
       <h2 style="color:white;margin-bottom:10px">{city} plumbing problem? We're just a call away.</h2>
-      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Upfront flat-rate pricing. 2-year warranty. 24/7 dispatch.</p>
+      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Upfront flat-rate pricing. 2-year workmanship warranty. 24/7 dispatch.</p>
       <a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a>
     </div>
   </section>
@@ -1704,7 +1706,7 @@ def render_mccormick_well_pump_page() -> str:
     """High-intent local/service page for McCormick County well owners."""
     path = "/service-areas/mccormick-sc/well-pump-repair/"
     title = "Well Pump &amp; Pressure Tank Repair in McCormick, SC | Plumbing Paramedic 911"
-    description = "McCormick, SC well pump repair, pressure tank replacement and no-water diagnostics. Upfront price ranges, 24/7 dispatch and a 2-year warranty. Call (864) 446-8911."
+    description = "McCormick, SC well pump repair, pressure tank replacement and no-water diagnostics. Upfront price ranges, 24/7 dispatch and a 2-year workmanship warranty. Call (864) 446-8911."
     faqs = [
         ("How much does well pump repair cost in McCormick, SC?", "A diagnostic or smaller well-system repair typically starts at $349. Jet pump replacement is $499–$999, submersible pump replacement is $1,499–$2,299 for most wells up to 200 feet (deeper wells from $2,299), and pressure tank replacement is $499–$899. Well depth, horsepower, access, pipe and wiring condition affect the written quote."),
         ("Do you charge extra to travel to McCormick?", "No per-mile or distance surcharge is added for McCormick service. We give you a written flat-rate quote before work starts."),
@@ -1843,7 +1845,7 @@ def render_services_hub():
 def render_areas_hub():
     path = "/service-areas/"
     title = "Service Areas — Plumbing Paramedic 911 across Upstate SC"
-    description = "Plumbing Paramedic 911 services 8 cities across Upstate South Carolina — Abbeville, Greenwood, Anderson, Laurens, McCormick, Ninety Six, Calhoun Falls, Due West. Call (864) 446-8911."
+    description = "Plumbing Paramedic 911 serves 10 Upstate SC communities, from Abbeville, Greenwood and Anderson to Lake Secession and Savannah Lakes Village. Call (864) 446-8911."
     breadcrumb_items = [("Home","/"),("Service Areas", path)]
     extra = [
         {"@type":"CollectionPage","@id":BASE_URL+path+"#webpage","url":BASE_URL+path,"name":"Service Areas","isPartOf":{"@id":BASE_URL+"/#website"},"about":{"@id":BASE_URL+"/#localbusiness"},"inLanguage":"en-US"},
@@ -1916,7 +1918,7 @@ def render_about():
         <ul>
           <li><strong>Pricing should be transparent before we arrive.</strong> The traditional plumbing industry asks you to take it on faith — wait for a truck to show up, then wait for a verbal quote. We publish flat-rate prices online and confirm them in writing before any work begins.</li>
           <li><strong>The service call is posted, not hidden.</strong> The service / diagnostic call is $79 Monday–Friday 9 AM–5 PM, $99 after hours and weekends, and $158 after midnight or on holidays, with no mileage or distance charge on top. The repair price is quoted in writing and approved before work begins.</li>
-          <li><strong>Quality should be warrantied.</strong> Every repair and installation carries a 2-year warranty on parts and labor. If it's not right, we come back and fix it at no charge.</li>
+          <li><strong>Quality should be warrantied.</strong> Equipment carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage calls. If our work isn't right, we come back and fix it at no charge.</li>
           <li><strong>Honesty about scope.</strong> If we find something hidden mid-job (extra leak behind a wall, rotted subfloor, a second issue upstream), we stop, explain, and re-quote before continuing.</li>
         </ul>
         <h3>Credentials &amp; recognition</h3>
@@ -1930,7 +1932,7 @@ def render_about():
         <h3>The team</h3>
         <p>Plumbing Paramedic 911 is family-run. Eric leads the shop. Blake and Dylan — Eric's sons — work alongside him and represent the next generation of plumbers being trained the right way: apprenticing, learning code, taking pride in clean work.</p>
         <h3>Where we work</h3>
-        <p>We service eight cities in Upstate South Carolina from our Abbeville shop: <a href="/service-areas/abbeville-sc/">Abbeville</a>, <a href="/service-areas/greenwood-sc/">Greenwood</a>, <a href="/service-areas/anderson-sc/">Anderson</a>, <a href="/service-areas/laurens-sc/">Laurens</a>, <a href="/service-areas/mccormick-sc/">McCormick</a>, <a href="/service-areas/ninety-six-sc/">Ninety Six</a>, <a href="/service-areas/calhoun-falls-sc/">Calhoun Falls</a>, and <a href="/service-areas/due-west-sc/">Due West</a> — plus surrounding small towns and rural areas.</p>
+        <p>We serve ten communities in Upstate South Carolina from Abbeville: <a href="/service-areas/abbeville-sc/">Abbeville</a>, <a href="/service-areas/greenwood-sc/">Greenwood</a>, <a href="/service-areas/anderson-sc/">Anderson</a>, <a href="/service-areas/laurens-sc/">Laurens</a>, <a href="/service-areas/mccormick-sc/">McCormick</a>, <a href="/service-areas/ninety-six-sc/">Ninety Six</a>, <a href="/service-areas/calhoun-falls-sc/">Calhoun Falls</a>, <a href="/service-areas/due-west-sc/">Due West</a>, <a href="/service-areas/iva-lake-secession-sc/">Iva &amp; Lake Secession</a>, and <a href="/service-areas/savannah-lakes-village-sc/">Savannah Lakes Village</a> — plus surrounding small towns and rural areas.</p>
         <h3>Want to talk?</h3>
         <p>Call (864) 446-8911 — emergencies are 24/7. For routine inquiries, we are just a call away during business hours. Or <a href="/contact/">drop us a message</a> and we'll call you back.</p>
       </article>
@@ -2190,11 +2192,11 @@ def render_repipe_page():
 
 def render_winterization_promotion():
     path = "/specials/winterization/"
-    title = "$50 Off Home Winterization SC | Plumbing Paramedic 911"
-    description = "Save $50 on home winterization in Upstate SC, booked by December 31, 2026. Lake houses, second homes and vacant rentals. Flat rates from $225. Call (864) 446-8911."
+    title = "Frozen Pipe Prevention: $50 Off | Plumbing Paramedic 911"
+    description = "Prevent frozen pipes in Upstate SC: $50 off frost-proof outdoor faucets, crawlspace pipe insulation or winterization, completed by February 28, 2027. Call (864) 446-8911."
     faqs = [
         ("How much does it cost to winterize a house in South Carolina?",
-         "Our published flat rates are $225 for a half-bath home, $295 for one bath, $345 for two baths, $395 for three baths and $595 for four baths. With the current $50 offer a two-bath home is $295. A hydronic heating system is winterized separately at $295 for up to three zones or $395 for up to five."),
+         "Our published flat rates are $225 for a half-bath home, $295 for one bath, $345 for two baths, $395 for three baths and $595 for four baths. With the current $50 offer, winterizing a two-bath home is $295. A hydronic heating system is winterized separately at $295 for up to three zones or $395 for up to five."),
         ("What does winterizing actually include?",
          "We shut off and drain the water supply, drain the water heater, blow out the supply lines, drain and treat the traps so sewer gas cannot come back up, handle the toilets and tanks, and deal with outside hose bibs and any exposed or crawlspace piping. You get a written note of what was shut off and what has to happen before the water goes back on."),
         ("Who actually needs this?",
@@ -2204,11 +2206,13 @@ def render_winterization_promotion():
         ("Do you come back in the spring to turn it on?",
          "Yes. De-winterization is a separate visit and a separate flat rate \u2014 $165 for a half-bath home, $225 for one bath, $425 for three baths, $595 for four. We re-pressurize the system, check every fixture and connection under pressure, refill and restart the water heater, and look for anything that let go over the winter before you find it the hard way."),
         ("How does the $50 offer work?",
-         "It comes off the written flat-rate price of a residential winterization scheduled and completed by December 31, 2026, anywhere in our normal service area. One per property. It does not combine with another promotion or a membership discount on the same visit."),
+         "It comes off the written flat-rate price of one freeze-protection job per property, completed by February 28, 2027, anywhere in our normal service area: a frost-proof outdoor faucet, crawlspace pipe insulation, or a full winterization for a house that will sit empty. It does not apply to thawing a line that has already frozen, and it does not combine with another promotion or a membership discount on the same visit."),
+        ("My house is lived in. Is this for me?",
+         "Yes. Most frozen pipes we see in Upstate SC are in occupied homes: an outdoor faucet that splits inside the wall, or a supply line in a cold crawlspace. A frost-proof faucet is $345 installed, or $295 with this offer, and it ends that problem for good. Full winterization is only for a house that will sit without heat."),
         ("Can you stop this from being an annual expense?",
          "Sometimes. If the same outdoor faucets freeze every year, a 14-inch frost-proof faucet is $345 installed and ends that problem permanently. Exposed runs in a crawlspace can be insulated at $125 per six feet. We will tell you which of those is worth doing on your house and which is not."),
     ]
-    breadcrumb_items = [("Home", "/"), ("Winterization Offer", path)]
+    breadcrumb_items = [("Home", "/"), ("Frozen Pipe Prevention Offer", path)]
     service_id = BASE_URL + path + "#service"
     extra = [
         {"@type":"WebPage","@id":BASE_URL+path+"#webpage","url":BASE_URL+path,"name":title,"isPartOf":{"@id":BASE_URL+"/#website"},"about":{"@id":service_id},"inLanguage":"en-US",
@@ -2216,7 +2220,7 @@ def render_winterization_promotion():
         {"@type":"Service","@id":service_id,"name":"Home Winterization","serviceType":"Residential plumbing winterization and de-winterization",
          "provider":{"@id":BASE_URL+"/#localbusiness"},
          "areaServed":[{"@type":"City","name":city+", South Carolina"} for city in ["Abbeville","Greenwood","Anderson","Laurens","McCormick","Ninety Six","Calhoun Falls","Due West"]],
-         "offers":{"@type":"Offer","name":"Winter 2026 Home Winterization Promotion","description":"$50 off a residential home winterization completed by December 31, 2026","priceCurrency":"USD","priceValidUntil":"2026-12-31","url":BASE_URL+path},
+         "offers":{"@type":"Offer","name":"Frozen Pipe Prevention Promotion","description":"$50 off one residential freeze-protection job (frost-proof outdoor faucet, crawlspace pipe insulation or winterization) completed by February 28, 2027","priceCurrency":"USD","priceValidUntil":"2027-02-28","url":BASE_URL+path},
          "hasOfferCatalog":{"@type":"OfferCatalog","@id":BASE_URL+path+"#prices","name":"Published winterization flat rates","itemListElement":[
              {"@type":"Offer","itemOffered":{"@type":"Service","name":name},
               "priceSpecification":{"@type":"UnitPriceSpecification","price":str(price),"priceCurrency":"USD","valueAddedTaxIncluded":False},
@@ -2258,11 +2262,11 @@ def render_winterization_promotion():
 <main>
   <section class="service-hero">
     <div class="container">
-      <nav class="city-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Winterization Offer</span></nav>
-      <div class="chip chip-live" style="margin-bottom:14px">Book by December 31, 2026</div>
-      <h1 class="speakable-headline" style="color:white">Save $50 Winterizing Your Home</h1>
-      <p class="lead lead-white speakable-summary" style="max-width:720px;margin-bottom:26px">Closing up a lake house, a second home or a rental for the winter? We drain it down properly so you are not meeting a burst pipe in February. $50 off any residential winterization completed by December 31, 2026, anywhere we normally serve.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-green btn-xl">Schedule Winterization</a><a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a></div>
+      <nav class="city-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Frozen Pipe Prevention Offer</span></nav>
+      <div class="chip chip-live" style="margin-bottom:14px">Completed by February 28, 2027</div>
+      <h1 class="speakable-headline" style="color:white">Stop Frozen Pipes Before They Burst. Save $50.</h1>
+      <p class="lead lead-white speakable-summary" style="max-width:720px;margin-bottom:26px">Upstate SC freezes hard for a few nights at a time, and that is when an outdoor faucet or a crawlspace line splits. Take $50 off a frost-proof outdoor faucet, crawlspace pipe insulation, or a full winterization for a house that will sit empty, completed by February 28, 2027, anywhere we normally serve.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/contact/?service=winterization&amp;offer=freeze-50" class="btn btn-green btn-xl">Book Freeze Protection</a><a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a></div>
     </div>
   </section>
 
@@ -2270,10 +2274,16 @@ def render_winterization_promotion():
     <div class="container grid-2" style="gap:48px;align-items:start">
       <article class="prose">
         <span class="label">Why it matters here</span>
-        <h2>An empty house is the one that floods</h2>
-        <p>Upstate South Carolina does not freeze all winter — it freezes for three days in January, hard, and then warms back up. That pattern is worse for an unoccupied house than a steady cold winter, because nobody is there when the line lets go and nobody notices until the water has been running for a week.</p>
+        <h2>Three cold nights is all it takes</h2>
+        <p>Upstate South Carolina does not freeze all winter — it freezes for three days in January, hard, and then warms back up. Lived-in homes freeze at the weak spots: the outdoor faucet on the north wall, the supply line in a vented crawlspace. Empty houses are worse, because nobody is there when the line lets go and nobody notices until the water has been running for a week.</p>
         <p>Lake properties around Thurmond, Secession, Greenwood and Russell are the clearest case: closed for the season, power often down to a trickle, heat off. Vacant rentals between tenants and homes sitting on the market are the same risk with no one checking on them.</p>
-        <h3>What we actually do</h3>
+        <h3>What the offer covers</h3>
+        <ul class="check-list">
+          <li><strong>Frost-proof outdoor faucet:</strong> $345 installed, $295 with the offer, built so the faucet does not freeze</li>
+          <li><strong>Crawlspace pipe insulation:</strong> $125 per six feet of exposed line</li>
+          <li><strong>Full winterization</strong> for a house sitting empty, priced by bathroom count below</li>
+        </ul>
+        <h3>What winterizing an empty house includes</h3>
         <ul class="check-list">
           <li>Shut off and drain the supply, then blow out the lines</li>
           <li>Drain the water heater and shut down its power or gas</li>
@@ -2285,10 +2295,10 @@ def render_winterization_promotion():
       </article>
       <aside class="card" style="border:3px solid var(--green)">
         <div style="font-family:var(--ff-head);font-size:2.5rem;font-weight:900;color:var(--green-dk);text-align:center">$50 OFF</div>
-        <h2 style="font-size:1.3rem;text-align:center;margin:8px 0 18px">Any residential winterization</h2>
+        <h2 style="font-size:1.3rem;text-align:center;margin:8px 0 18px">Any freeze-protection job</h2>
         <p>We also winterize lake homes in <a href="/service-areas/savannah-lakes-village-sc/">Savannah Lakes Village</a>.</p>
-        <ul class="check-list"><li>Completed by December 31, 2026</li><li>Written flat-rate price before we start</li><li>One per property</li><li>SC Master Plumber on the job</li></ul>
-        <a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-green btn-lg" style="width:100%;justify-content:center;margin-top:18px">Schedule Winterization</a>
+        <ul class="check-list"><li>Completed by February 28, 2027</li><li>Frost-proof faucets, pipe insulation or winterization</li><li>Written flat-rate price before we start</li><li>One per property</li></ul>
+        <a href="/contact/?service=winterization&amp;offer=freeze-50" class="btn btn-green btn-lg" style="width:100%;justify-content:center;margin-top:18px">Book Freeze Protection</a>
       </aside>
     </div>
   </section>
@@ -2298,7 +2308,7 @@ def render_winterization_promotion():
       <span class="label">Published flat rates</span>
       <h2>What it costs before the $50 comes off</h2>
       <p class="lead">Priced by the number of bathrooms, because that is what decides how many fixtures, traps and supply runs have to be drained. These are flat rates for the job, not estimates.</p>
-      {table("Winterizing, this fall", rows)}
+      {table("Winterizing a house that will sit empty", rows)}
       {table("Turning it back on in the spring", spring)}
       <p style="font-size:.88rem;color:var(--ink3);margin-top:16px">De-winterization is a separate visit in the spring and is not discounted by this offer. Prices assume normal access to the shutoff, water heater and crawlspace. VIP Diamond Plan members pay the member column; the $50 offer does not stack on top of the member price.</p>
     </div>
@@ -2317,7 +2327,7 @@ def render_winterization_promotion():
     <div class="container" style="max-width:860px">
       <span class="label">Offer terms</span>
       <h2>Clear terms before you schedule</h2>
-      <p>Valid on one residential winterization per property, scheduled and completed by December 31, 2026, within the service area we normally cover. The $50 comes off the written flat-rate price. It does not apply to de-winterization, thawing a frozen line, repairs found during the visit, or commercial property. It cannot be combined with another promotion or a membership discount on the same visit. Final price and eligibility are confirmed on site before any work starts.</p>
+      <p>Valid on one residential freeze-protection job per property (a frost-proof outdoor faucet, crawlspace pipe insulation, or a winterization), scheduled and completed by February 28, 2027, within the service area we normally cover. The $50 comes off the written flat-rate price. It does not apply to de-winterization, thawing a frozen line, repairs found during the visit, or commercial property. It cannot be combined with another promotion or a membership discount on the same visit. Final price and eligibility are confirmed on site before any work starts.</p>
     </div>
   </section>
 
@@ -2327,11 +2337,11 @@ def render_winterization_promotion():
 
   <section style="background:linear-gradient(135deg,var(--blue-dk),var(--blue));padding:64px 0">
     <div class="container" style="text-align:center;max-width:760px">
-      <h2 style="color:white;margin-bottom:10px">Closing the house up this year?</h2>
-      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Get it drained down before the first hard freeze, not after it. Call and we will give you the flat rate for your bathroom count on the phone.</p>
+      <h2 style="color:white;margin-bottom:10px">Fix it before the next hard freeze</h2>
+      <p style="color:rgba(255,255,255,.9);margin-bottom:24px">Call and we will tell you on the phone what freeze protection your house needs and the flat rate for it.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
         <a href="tel:+18644468911" class="btn btn-outline-white btn-xl speakable-phone">📞 (864) 446-8911</a>
-        <a href="/contact/?service=winterization&amp;offer=winter-50" class="btn btn-outline-white">Schedule Online</a>
+        <a href="/contact/?service=winterization&amp;offer=freeze-50" class="btn btn-outline-white">Schedule Online</a>
       </div>
     </div>
   </section>
@@ -2389,7 +2399,7 @@ def render_pricing():
             <li>Same price regardless of how long the job takes</li>
             <li>After-hours &amp; emergency pricing shown upfront</li>
             <li>In-house financing on jobs over $500</li>
-            <li>All estimates backed by our 2-year warranty</li>
+            <li>Labor and workmanship on anything we install backed by a 2-year warranty, except drain stoppage calls</li>
             <li>Military, senior, police, fire &amp; EMS discounts apply</li>
           </ul>
         </div>
@@ -2399,10 +2409,28 @@ def render_pricing():
           <div style="display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">💎</div><div><strong style="display:block;font-size:.9rem">Price-Lock Guarantee</strong><span style="font-size:.82rem;color:var(--ink3)">The price you see is the price you pay. Period.</span></div></div>
             <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">📋</div><div><strong style="display:block;font-size:.9rem">Written quote before we start</strong><span style="font-size:.82rem;color:var(--ink3)">You approve the price in writing before any work begins.</span></div></div>
-            <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">🛡️</div><div><strong style="display:block;font-size:.9rem">2-Year warranty included</strong><span style="font-size:.82rem;color:var(--ink3)">Every job covered for 2 years on parts and labor.</span></div></div>
+            <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">🛡️</div><div><strong style="display:block;font-size:.9rem">2-Year warranty included</strong><span style="font-size:.82rem;color:var(--ink3)">Our workmanship is covered for 2 years.</span></div></div>
             <div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:1.2rem">🏦</div><div><strong style="display:block;font-size:.9rem">In-house financing</strong><span style="font-size:.82rem;color:var(--ink3)">Flexible payments regardless of credit score on jobs $500+.</span></div></div>
           </div>
         </div>
+      </div>
+
+      <section class="jax-wizard" id="jax-diagnostic" aria-labelledby="jax-diagnostic-heading">
+        <div class="jax-wizard-head">
+          <div>
+            <span class="label" style="color:var(--green-lt)">Cutter Jax &amp; Primer</span>
+            <h2 id="jax-diagnostic-heading">AI Diagnostic Pricing Calculator</h2>
+            <p>Starting-at prices first. Answer a few straight questions, add optional photos, then unlock Good / Better / Best flat-rate packages. The service / diagnostic call stays separate: $79 weekday, $99 after hours and weekends, $158 after midnight or holidays.</p>
+          </div>
+        </div>
+        <div id="jax-diagnostic-app">Loading the diagnostic wizard…</div>
+      </section>
+      <link rel="stylesheet" href="/css/diagnostic-wizard.css?v=20261224-jax5">
+
+      <div id="current-service-call-pricing" style="background:var(--blue-xlt);border:1.5px solid #90CAF9;border-radius:var(--r2);padding:24px;margin-bottom:28px">
+        <span class="label">Current service / diagnostic call</span>
+        <h3 style="margin:6px 0 10px">$79 weekday · $99 after-hours/weekend · $158 after midnight/holiday</h3>
+        <p style="margin:0;color:var(--ink2)">Repair and installation prices are quoted separately. The estimator below is for planning; access, equipment, materials, code-required upgrades and hidden conditions can change the final written quote.</p>
       </div>
 
       <div class="calc-wrapper">
@@ -2534,7 +2562,7 @@ def render_pricing():
           </div>
           <div class="calc-trust">
             <div class="calc-trust-item"><div class="calc-trust-icon">💎</div><span class="calc-trust-label">Price-Lock Guarantee</span><span class="calc-trust-sub">Quoted price is final price</span></div>
-            <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Warranty</span><span class="calc-trust-sub">All parts &amp; labor covered</span></div>
+            <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Warranty</span><span class="calc-trust-sub">On our workmanship</span></div>
             <div class="calc-trust-item"><div class="calc-trust-icon">🏦</div><span class="calc-trust-label">In-House Financing</span><span class="calc-trust-sub">Jobs $500+ · any credit</span></div>
           </div>
         </div>
@@ -2546,7 +2574,7 @@ def render_pricing():
         <p style="color:var(--ink2);line-height:1.75;margin-bottom:20px">Many plumbing companies bill by the hour, often with a separate trip fee and higher emergency hourly rates, so you don't know the total until the job is done. We work from a flat-rate price book instead. You approve the repair price before we start, and it doesn't change because a job runs long.</p>
         <div class="calc-trust">
           <div class="calc-trust-item"><div class="calc-trust-icon">⏱️</div><span class="calc-trust-label">No Hourly Billing</span><span class="calc-trust-sub">Repair price approved before work begins</span></div>
-          <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Parts &amp; Labor Warranty</span><span class="calc-trust-sub">Many contractors only cover labor for 30–90 days</span></div>
+          <div class="calc-trust-item"><div class="calc-trust-icon">🛡️</div><span class="calc-trust-label">2-Year Workmanship Warranty</span><span class="calc-trust-sub">Many contractors only cover labor for 30–90 days</span></div>
           <div class="calc-trust-item"><div class="calc-trust-icon">🏦</div><span class="calc-trust-label">Financing Over $500</span><span class="calc-trust-sub">Replace it right instead of patching it</span></div>
           <div class="calc-trust-item"><div class="calc-trust-icon">🎖️</div><span class="calc-trust-label">SC Master Plumber</span><span class="calc-trust-sub">In the plumbing trade since 1998</span></div>
         </div>
@@ -2566,7 +2594,12 @@ def render_pricing():
   </section>
 </main>
 """
-    return h + n + body + FOOTER_HTML + "</body>\n</html>\n"
+    scripts = (
+        '<script>window.PP911_STRIPE_DEPOSIT={enabled:false,checkoutUrl:"",depositAmount:79,label:"Pay service-call deposit"};</script>\n'
+        '<script src="/js/diagnostic-engine.js?v=20261224-jax5" defer></script>\n'
+        '<script src="/js/diagnostic-wizard.js?v=20261224-jax5" defer></script>\n'
+    )
+    return h + n + body + FOOTER_HTML + scripts + "</body>\n</html>\n"
 
 
 def render_faq():
@@ -2590,7 +2623,7 @@ def render_faq():
         ("Do you offer financing?",
          "Yes. In-house financing is available on any job over $500. We work with all credit profiles — there is no credit-score minimum. Ask at quote time and we'll walk you through the options."),
         ("What is your warranty?",
-         "Every repair and installation we perform carries a 2-year warranty on parts and labor. If anything fails within that window, we come back and fix it at no charge."),
+         "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
         ("Do you charge for travel?",
          "No. Our flat-rate pricing includes travel within our normal service area — Abbeville, Greenwood, Anderson, Laurens, McCormick, and surrounding cities. There is no per-mile or distance surcharge."),
         ("Do you offer military, senior, or first-responder discounts?",
@@ -2662,7 +2695,7 @@ def render_reviews():
         ("How many reviews do you have?",
          "30-plus on Google and growing, with an A+ BBB rating. We are a one-truck operation, not a franchise with a call centre, so the count grows at the speed of actual jobs."),
         ("What is your warranty?",
-         "Two years on parts and labour for repairs and installations. If something we fixed fails inside that window, we come back and make it right at no charge."),
+         "Equipment such as water heaters, well pumps, water filters and RO systems carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty, except drain stoppage (clog) calls. If our work fails within that window, we come back and fix it at no charge."),
         ("Do I get the price before the work starts?",
          "Yes, in writing, and you approve it before anything begins. If we find something that changes the job \u2014 access, a code-required upgrade, a hidden condition \u2014 we stop, explain it and get your approval rather than putting it on the invoice afterward."),
         ("What happens if I am not happy with the work?",
@@ -2709,7 +2742,7 @@ def render_reviews():
       </div>
       <div class="grid-2" style="gap:24px;max-width:960px;margin:0 auto">
         <div class="card"><h3 style="margin:0 0 8px">A written price first</h3><p style="margin:0">You see the number and approve it before work starts. If the job changes, we stop and explain before going further \u2014 not afterwards on the invoice.</p></div>
-        <div class="card"><h3 style="margin:0 0 8px">A 2-year warranty</h3><p style="margin:0">Parts and labour, on repairs and installations. If it fails inside two years we come back and fix it at no charge.</p></div>
+        <div class="card"><h3 style="margin:0 0 8px">A 2-year warranty</h3><p style="margin:0">Labor and workmanship on anything we install, except drain stoppage calls. If our work fails inside two years we come back and fix it at no charge. Equipment carries the manufacturer's warranty.</p></div>
         <div class="card"><h3 style="margin:0 0 8px">A licensed Master Plumber</h3><p style="margin:0">Eric Callaway, SC Master Plumber, in the plumbing trade since 1998. The licence and the phone number belong to the same person.</p></div>
         <div class="card"><h3 style="margin:0 0 8px">Published prices</h3><p style="margin:0">Our flat rates are <a href="/pricing/">on the website</a>, including the after-hours column. You can check the number before you call.</p></div>
       </div>
@@ -2928,7 +2961,7 @@ def main():
 <ul>
   <li><strong>Quotes</strong> are provided in writing before any work begins. The quoted price is the final price unless we discover hidden conditions, in which case we will stop, explain, and re-quote before continuing.</li>
   <li><strong>Payment</strong> is due on completion of work for cash, check, and card transactions. Financed jobs are governed by the financing agreement signed at the time of service.</li>
-  <li><strong>Warranty</strong>: every repair and installation carries a 2-year warranty on parts and labor from the date of service. The warranty covers defects in our workmanship and the parts we provided. It does not cover damage caused by misuse, unrelated future failures, or work performed by others on the same system after our visit.</li>
+  <li><strong>Warranty</strong>: equipment carries the manufacturer's warranty. Labor and workmanship on anything we install carries a 2-year warranty from the date of service, except drain stoppage (clog) calls. It does not cover damage caused by misuse, unrelated future failures, or work performed by others on the same system after our visit.</li>
   <li><strong>Access</strong>: you authorize Plumbing Paramedic 911 staff to access the work area at the time of the appointment.</li>
   <li><strong>Permits</strong>: where municipal permits are required, we pull the permit at our standard rate; the permit fee is your responsibility.</li>
 </ul>

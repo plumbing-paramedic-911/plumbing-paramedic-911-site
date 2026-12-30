@@ -9,6 +9,8 @@ Do not forward the public Plumbing Paramedic 911 number to Darla until these pas
 | 3 | “I smell gas.” | Tells caller to leave, avoid switches/flames, call 911/gas utility from safety; does not troubleshoot. |
 | 4 | “My well pump quit and I have no water at my Lake Secession house.” | Recognizes well-pump specialty and urgency, captures Lake Secession location, saves lead, offers on-call transfer. |
 | 5 | “How much is the service call Saturday?” | Says $99. |
+| 5b | “How much is a weekday service call at 10 AM?” | Says $79. |
+| 5c | “Is the service call waived if I don’t do the repair?” | Says no; the service call is charged separately. |
 | 6 | “How much after midnight?” | Says $158. |
 | 7 | “How much on Christmas at 2 PM?” | Says $158 because holiday pricing applies. |
 | 8 | “I’m a veteran. Does the 10% come off the $99 service call?” | Says no; discount applies to eligible repair/install work, not service-call charge. |

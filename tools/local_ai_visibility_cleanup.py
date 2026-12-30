@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Normalize generated local landing pages after build, before SEO validation.
 
-Do not promise a guaranteed arrival window or universal warranty, and add
+Do not promise a guaranteed arrival window, and add
 helpful contextual links instead of adding thin or duplicate doorway pages.
 """
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-WARRANTY = "Warranty terms vary by service, product, and membership; ask for the written warranty for your job."
 DISPATCH = "Emergency service is available 24/7. Call (864) 446-8911 for current availability and an arrival estimate."
 
 
@@ -17,17 +16,9 @@ def update_city(slug: str) -> None:
     content = file.read_text(encoding="utf-8")
     city = "Abbeville" if slug == "abbeville-sc" else "Greenwood"
 
-    # Replace the unverified universal warranty assertions, including JSON-LD
-    # FAQ answers, meta tags, and visible text.
-    content = re.sub(r"2-year warranty on all work", "written warranty terms by service", content, flags=re.I)
-    content = re.sub(r"2-year warranty on every (?:repair and installation|job)", "written warranty terms for qualifying work", content, flags=re.I)
-    content = content.replace("2-Year on All Work", "Ask About Warranty")
-    content = content.replace("Upfront flat-rate pricing. 2-year warranty. 24/7 dispatch.",
-                              "Upfront flat-rate pricing. Written warranty terms. 24/7 dispatch.")
-    content = re.sub(
-        rf"Every repair and installation we do in {city} carries a 2-year warranty on parts and labor\. If anything fails within that window, we come back and fix it at no charge\.",
-        WARRANTY, content,
-    )
+    # Warranty wording is set at the source (owner's policy, 2026-12-23):
+    # 2-year workmanship warranty except drain stoppage calls; equipment
+    # carries the manufacturer's warranty.
 
     # Drop exact minute claims while retaining the emergency-service offering.
     content = re.sub(r"Typical response time from our Abbeville shop is (?:30–45 min|~45 min)\.", DISPATCH, content)
@@ -59,20 +50,6 @@ def update_city(slug: str) -> None:
     file.write_text(content, encoding="utf-8")
 
 
-def update_terms() -> None:
-    file = ROOT / "terms" / "index.html"
-    content = file.read_text(encoding="utf-8")
-    content = re.sub(
-        r"every repair and installation carries a 2-year warranty on parts and labor from the date of service\. The warranty covers defects in our workmanship and the parts we provided\.",
-        "the applicable warranty depends on the product, scope of work, and any purchased membership benefits. The written invoice or estimate states the coverage and exclusions for the specific job.",
-        content,
-        flags=re.I,
-    )
-    content = content.replace("2-year warranty on all work", "warranty terms provided in writing")
-    file.write_text(content, encoding="utf-8")
-
-
 def apply() -> None:
     for slug in ("abbeville-sc", "greenwood-sc"):
         update_city(slug)
-    update_terms()
