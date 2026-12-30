@@ -2,10 +2,11 @@
   async function loadAll(client){
     const items=[];
     const pageSize=500;
-    for(let start=0;;start+=pageSize){
-      const {data,error}=await client.from('price_book_items').select('*').eq('active',true).order('section_number').order('sku').range(start,start+pageSize-1);
+    for(let start=0;start<=20000;start+=pageSize){
+      const {data,error}=await client.from('price_book_items').select('*').eq('active',true).order('section_number').order('sku').order('id').range(start,start+pageSize-1);
       if(error)throw error;
       items.push(...(data||[]));
+      if(items.length>20000)throw new Error('Price book exceeds 20,000 services. Contact the administrator.');
       if(!data||data.length<pageSize)return items;
     }
   }
