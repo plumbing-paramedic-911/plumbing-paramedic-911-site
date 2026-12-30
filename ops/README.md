@@ -21,7 +21,7 @@ Private, installable owner dashboard for Plumbing Paramedic 911.
 Supabase project `wuwgvtjktppjueiykcww` is the system of record. Public website forms, AI receptionist workflows, dispatch, and the operations app are intended to converge on the canonical field-service tables: `customers`, `properties`, `leads`, `appointments`, `work_orders`, `estimates`, `invoices`, plus dispatch/call tables.
 
 ## Security
-The app uses Supabase Auth and RLS. The publishable browser key is intentionally public; privileged database credentials are never shipped to the browser. Initial owner activation is protected by a one-time server-side setup code. Future staff accounts remain inactive until approved by an owner/admin.
+The app uses Supabase Auth and RLS. The publishable browser key is intentionally public; privileged database credentials are never shipped to the browser. Owner activation is complete; the one-time owner claim RPC is no longer exposed to ordinary authenticated users. New staff logins remain inactive until approved by an owner/admin.
 
 ## Install
 Open `/ops/` in a supported mobile browser and use **Add to Home screen** / **Install app**. The PWA shell is cached, while live CRM data still requires a network connection.
@@ -62,7 +62,7 @@ Search is available on Leads, Customers, and Price Book. Active lists exclude te
 
 The Estimates tab builds a customer-ready estimate, prints it, and can save it to `estimates` / `estimate_items` after `docs/ops-field-service.sql` is applied.
 
-Lines come from three places: the production price book (searched from `price_book_items`, loaded the first time the tab is opened), the field calculators, or a custom line.
+Lines come from three places: the production price book (searched from `price_book_items`, loaded the first time the tab is opened; Refresh prices reloads the catalog without repricing existing estimate lines), the field calculators, or a custom line.
 
 Pricing basis is automatic. Book lines price from the book's own `standard_price`, `member_price`, `standard_ot_price` and `member_ot_price` columns. Custom and calculator lines fall back to the published VIP Diamond Plan rate of 15% and the book's 1.40x after-hours factor. The service/diagnostic call is a flat $79 / $99 / $158 fee by time of day and is never discounted or upcharged, because the time is already priced into the fee. The printed arithmetic reconciles on paper: standard subtotal plus the after-hours adjustment minus plan savings equals what is charged. A manual discount is capped at the work and spread across the taxable share, so tax is never charged on money the customer does not pay.
 

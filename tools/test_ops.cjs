@@ -71,3 +71,22 @@ test('pinned browser library matches its recorded checksum and CSP',()=>{
   assert.ok(scripts[0].endsWith(lock.file));
   for(const src of scripts)assert.ok(fs.existsSync(path.join(root,src.split('?')[0])));
 });
+
+test('activated owner is not replaced by a new owner setup flow; pending staff receives activation instructions',async()=>{
+  const {node}=setup({
+    auth:{getSession:async()=>({data:{session:{}}}),getUser:async()=>({data:{user:{id:'staff-test'}}}),onAuthStateChange:()=>{}},
+    from:table=>{assert.equal(table,'crm_users');return {select(){return this},eq(){return this},maybeSingle:async()=>({data:{active:false},error:null})}}
+  });
+  await settled();
+  assert.match(node('#authMsg').textContent,/activate staff access/);
+  assert.ok(node('#claimForm').classList.contains('hidden'));
+  assert.ok(node('#appView').classList.contains('hidden'));
+});
+test('price book has an explicitly bounded loader and stable unique tie-breaker',async()=>{
+  const order=[];
+  const query={select(){return this},eq(){return this},order(key){order.push(key);return this},async range(){return {data:[],error:null}}};
+  await priceBook.loadAll({from:()=>query});
+  assert.deepEqual(order,['section_number','sku','id']);
+  const repeated={...query,async range(){return {data:Array(500).fill({}),error:null}}};
+  await assert.rejects(priceBook.loadAll({from:()=>repeated}),/20,000 services/);
+});

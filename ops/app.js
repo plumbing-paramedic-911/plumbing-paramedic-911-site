@@ -19,7 +19,7 @@ function pill(v){return `<span class="pill ${esc(v)}">${esc(v||'—')}</span>`}
 function table(headers,rows){if(!rows.length)return empty();return `<div class="table-wrap"><table class="data-table"><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
 
 async function profile(){const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data,error}=await sb.from('crm_users').select('*').eq('id',user.id).maybeSingle();if(error)throw error;return data}
-async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){showAuth();return}try{const p=await profile();if(!p||!p.active){showAuth();$('#claimForm').classList.remove('hidden');msg('Your login exists. Enter the owner setup code to activate PP911 Operations.');return}showApp();await refreshAll()}catch(e){console.error(e);showAuth();msg(e.message||'Could not load account',true)}}
+async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){showAuth();return}try{const p=await profile();if(!p||!p.active){showAuth();$('#claimForm').classList.add('hidden');msg('Your login exists. Ask the PP911 owner or administrator to activate staff access.');return}showApp();await refreshAll()}catch(e){console.error(e);showAuth();msg(e.message||'Could not load account',true)}}
 function showAuth(){$('#authView').classList.remove('hidden');$('#appView').classList.add('hidden')}
 function showApp(){$('#authView').classList.add('hidden');$('#appView').classList.remove('hidden')}
 
@@ -33,7 +33,7 @@ async function authAction(action){
   finally{authBusy=false;buttons.forEach(b=>b.disabled=false)}
 }
 $('#authForm').addEventListener('submit',e=>{e.preventDefault();authAction(async()=>{msg('Signing in…');const email=$('#email').value.trim(),password=$('#password').value;const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await boot()})});
-$('#signupBtn').addEventListener('click',()=>{authAction(async()=>{const email=$('#email').value.trim(),password=$('#password').value,full_name=$('#fullName').value.trim()||'Owner';if(!email||password.length<8)return msg('Enter your email and a password of at least 8 characters.',true);if(!$('#authForm').reportValidity())return;msg('Creating your login…');const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/ops/',data:{full_name}}});if(error)throw error;if(!data.session)return msg('Login created. Check your email for the confirmation link, then come back and sign in.');$('#claimForm').classList.remove('hidden');msg('Login created. Enter the owner setup code below.')})});
+$('#signupBtn').addEventListener('click',()=>{authAction(async()=>{const email=$('#email').value.trim(),password=$('#password').value,full_name=$('#fullName').value.trim()||'Staff';if(!email||password.length<8)return msg('Enter your email and a password of at least 8 characters.',true);if(!$('#authForm').reportValidity())return;msg('Creating your login…');const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/ops/',data:{full_name}}});if(error)throw error;if(!data.session)return msg('Login created. Check your email for the confirmation link, then come back and sign in.');await boot()})});
 $('#claimForm').addEventListener('submit',e=>{e.preventDefault();authAction(async()=>{msg('Activating owner access…');const code=$('#claimCode').value.trim();const {error}=await sb.rpc('claim_ops_owner',{p_code:code});if(error)throw error;$('#claimCode').value='';$('#claimForm').classList.add('hidden');msg('Owner access activated. Loading PP911 Operations…');await boot()})});
 $('#signOutBtn').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
 $('#refreshBtn').addEventListener('click',refreshAll);
@@ -85,3 +85,4 @@ boot().catch(e=>msg(e.message||'Could not load account',true));
   console.error('PP911 Operations startup failed',e);
 }
 })();
+

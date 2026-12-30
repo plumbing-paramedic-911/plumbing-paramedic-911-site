@@ -89,7 +89,7 @@ function create(sb){
       renderAll();
       const failed=Object.keys(errors);
       info(failed.length?`${failed.map(k=>names[k]).join(', ')} could not refresh. Other sections remain available. Failed sections show a retry button.`:`Updated ${date(new Date())} Eastern.`,!!failed.length);
-    })().finally(()=>{refreshPromise=null;$('#refreshBtn').disabled=false;});
+    })().catch(error=>{console.error('PP911 refresh failed',error);info('Could not display all dashboard sections. Refresh again.',true);}).finally(()=>{refreshPromise=null;$('#refreshBtn').disabled=false;});
     return refreshPromise;
   }
   function filtered(key,rows){const term=(search[key]||'').toLowerCase();return term?rows.filter(x=>Object.values(x).some(v=>typeof v==='string'&&v.toLowerCase().includes(term))):rows;}
@@ -98,18 +98,25 @@ function create(sb){
     const leads=state.leads||[], customers=state.customers||[];
     const counts=[['Active leads',errors.leads?null:leads.filter(activeLead).length],['Active customers',errors.customers||errors.leads?null:visibleCustomers(customers,leads).length],['Open jobs',errors.jobs?null:(state.jobs||[]).filter(j=>!['completed','cancelled'].includes(j.status)).length],['Open dispatch',errors.dispatch?null:(state.dispatch||[]).filter(j=>!['completed','cancelled'].includes(j.status)).length]];
     $('#stats').innerHTML=counts.map(([l,n])=>`<div class="stat"><div class="num">${n??'—'}</div><div class="label">${l}</div></div>`).join('');
-    for(const key of Object.keys(sections))render(key);
+    for(const key of Object.keys(sections)){
+      try{render(key);}
+      catch(error){
+        console.error('PP911 section render failed',key,error);
+        errors[key]='Could not display the loaded records';
+        const host=$('#'+sections[key]);if(host)host.innerHTML=errorPanel(key);
+      }
+    }
     renderQueue();
     renderScheduleBoard();
     renderCustomerDetail();
     renderField();
     renderStaff();
     renderResponders();
-    $('#dashboardLeads').innerHTML=errors.leads?errorPanel('leads'):leads.filter(activeLead).sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,6).map(x=>`<article class="mini-item"><strong>${esc(x.caller_name||x.phone)}</strong>${details(x)}<p>${pill(x.urgency)} · ${date(x.created_at)}</p>${button('book',x.id,'Book appointment')}</article>`).join('')||'<p>No active leads.</p>';
-    $('#dashboardCalls').innerHTML=errors.calls?errorPanel('calls'):(state.calls||[]).sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,6).map(x=>`<article class="mini-item"><strong>${esc(x.caller_name||x.caller_phone||'Unknown caller')}</strong><p>${esc((x.ai_summary||x.disposition||'Call recorded').slice(0,220))}</p><small>${date(x.created_at)}</small></article>`).join('')||'<p>No calls yet.</p>';
+    $('#dashboardLeads').innerHTML=errors.leads?errorPanel('leads'):leads.filter(activeLead).sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''))).slice(0,6).map(x=>`<article class="mini-item"><strong>${esc(x.caller_name||x.phone)}</strong>${details(x)}<p>${pill(x.urgency)} · ${date(x.created_at)}</p>${button('book',x.id,'Book appointment')}</article>`).join('')||'<p>No active leads.</p>';
+    $('#dashboardCalls').innerHTML=errors.calls?errorPanel('calls'):(state.calls||[]).sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''))).slice(0,6).map(x=>`<article class="mini-item"><strong>${esc(x.caller_name||x.caller_phone||'Unknown caller')}</strong><p>${esc((x.ai_summary||x.disposition||'Call recorded').slice(0,220))}</p><small>${date(x.created_at)}</small></article>`).join('')||'<p>No calls yet.</p>';
   }
   function renderQueue(){
-    const queue=(state.leads||[]).filter(x=>followup(x)&&!x.acknowledged_at).sort((a,b)=>a.created_at.localeCompare(b.created_at));
+    const queue=(state.leads||[]).filter(x=>followup(x)&&!x.acknowledged_at).sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||'')));
     $('#followupQueue').innerHTML='<h3>Urgent follow-up</h3><p class="muted">On-screen acknowledgment reminders: emergency after 15 minutes; urgent after 60 minutes. Times are Eastern. Acknowledgment records staff review; it does not confirm dispatch.</p>'+(errors.leads?errorPanel('leads'):queue.map(x=>`<article class="attention-card"><strong>${esc(x.caller_name||x.phone)}</strong> ${pill(x.urgency)}<p class="${followup(x).startsWith('Overdue')?'overdue':''}">${followup(x)} · Received ${date(x.created_at)}</p>${details(x)}<p>Assigned: ${esc(staffName(x.assigned_to))}</p><div class="row gap">${phone(x.phone)}${button('ack',x.id,'Acknowledge')}${button('assign',x.id,'Assign staff')}${button('book',x.id,'Book appointment')}</div></article>`).join('')||'<p>No urgent leads awaiting acknowledgment.</p>');
   }
   function render(key){
@@ -117,7 +124,7 @@ function create(sb){
     let rows=[...(state[key]||[])];
     if(key==='leads'){
       rows=rows.filter(x=>filters.leads==='all'||filters.leads==='active'&&activeLead(x)||filters.leads==='urgent'&&!!followup(x)||x.status===filters.leads);
-      rows=filtered(key,rows).sort((a,b)=>b.created_at.localeCompare(a.created_at));
+      rows=filtered(key,rows).sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
       host.innerHTML=grid(['Customer','Phone','Issue','Urgency','Follow-up','Status','Actions'],rows.map(x=>[esc(x.caller_name||'Unknown caller'),phone(x.phone),details(x),pill(x.urgency),`${esc(followup(x)||'—')}<br>${esc(staffName(x.assigned_to))}${x.acknowledged_at?`<br><small>${date(x.acknowledged_at)} by ${esc(staffName(x.acknowledged_by))}</small>`:''}`,pill(x.status),`<div class="row gap">${button('lead-status',x.id,'Change status')}${button('assign',x.id,'Assign')}${activeLead(x)?button('book',x.id,'Book appointment'):''}${activeLead(x)&&!x.acknowledged_at?button('ack',x.id,'Acknowledge'):''}</div>`]),'No matching leads.');
     }else if(key==='customers'){
       if(filters.customers!=='all'&&!errors.leads)rows=visibleCustomers(rows,state.leads||[]);
@@ -140,7 +147,7 @@ function create(sb){
       }),'No matching imported records.')+`<div class="row gap"><button type="button" class="btn secondary" data-history-page="${historyPage-1}" ${historyPage===0?'disabled':''}>Previous</button><button type="button" class="btn secondary" data-history-page="${historyPage+1}" ${historyPage>=pages-1?'disabled':''}>Next</button></div>`;
     }else if(key==='appointments'){
       if(scheduleStaff)rows=rows.filter(a=>a.assigned_to===scheduleStaff);
-      rows.sort((a,b)=>a.scheduled_start.localeCompare(b.scheduled_start));
+      rows.sort((a,b)=>String(a.scheduled_start||'').localeCompare(String(b.scheduled_start||'')));
       host.innerHTML=grid(['Start (Eastern)','Customer','Staff','Status','Issue','Actions'],rows.map(a=>[date(a.scheduled_start),esc(customerName(a.customer_id)),esc(staffName(a.assigned_to)),pill(a.status),details(a),button('appointment',a.id,'Update appointment')+button('reschedule',a.id,'Reschedule')+button('job-create',a.id,'Open / create job')]),'No appointments. Use Book appointment to schedule an active lead.');
     }else if(key==='jobs'){
       host.innerHTML=grid(['Job','Customer','Technician','Status','Issue','Actions'],rows.map(j=>[`#${esc(j.work_order_number)}`,esc(customerName(j.customer_id)),esc(staffName(j.technician_id)),pill(j.status),`${details(j)}${j.po_number?`<div class="muted">PO ${esc(j.po_number)}</div>`:''}${j.store_number?`<div class="muted">Store ${esc(j.store_number)}</div>`:''}${j.nte_amount!=null?`<div class="muted">NTE ${money(j.nte_amount)}</div>`:''}`,button('job',j.id,'Update job')+button('invoice',j.id,'Draft invoice')+button('field-open',j.id,'Field view')]),'No jobs. Booking a lead creates a linked appointment and job.');
@@ -152,7 +159,7 @@ function create(sb){
         return [`#${esc(i.invoice_number)}`,esc(customerName(i.customer_id)),esc(i.title),pill(status),money(i.total),money(i.amount_paid),esc(i.due_date||'—'),`<div class="row gap">${button('invoice-edit',i.id,'Edit')}${button('invoice-print',i.id,'Print')}${i.status!=='void'&&i.status!=='paid'?button('invoice-sent',i.id,'Mark sent'):''}${i.status!=='void'&&i.status!=='paid'?button('invoice-pay',i.id,'Record payment'):''}${i.status!=='void'&&i.status!=='paid'?button('invoice-void',i.id,'Void'):''}</div>`];
       }),'No invoices. Create a draft from a job. Draft creation does not send an invoice or charge a customer.');
     }else if(key==='calls'){
-      host.innerHTML=grid(['Caller','Phone','Status','Summary','Started'],rows.sort((a,b)=>b.created_at.localeCompare(a.created_at)).map(c=>[esc(c.caller_name||'Unknown caller'),phone(c.caller_phone),pill(c.status),details(c),date(c.started_at||c.created_at)]));
+      host.innerHTML=grid(['Caller','Phone','Status','Summary','Started'],rows.sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''))).map(c=>[esc(c.caller_name||'Unknown caller'),phone(c.caller_phone),pill(c.status),details(c),date(c.started_at||c.created_at)]));
     }else if(key==='prices'){
       const category=$('[data-filter="prices"]');
       const categories=[...new Set(rows.map(p=>p.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b));

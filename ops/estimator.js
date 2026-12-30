@@ -332,7 +332,7 @@ function create(sb){
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h3>Add from the price book</h3></div>
+      <div class="panel-head"><h3>Add from the price book</h3><button type="button" class="btn secondary compact" data-est="reload-prices">Refresh prices</button></div>
       <div class="filter-bar">
         <label>Search services<input type="search" data-est-search placeholder="Code, service, or keyword"></label>
         <label>Category<select data-est-category><option value="">All categories</option></select></label>
@@ -442,7 +442,7 @@ function create(sb){
 
   function renderPrices(){
     if(pricesError){pricesHost.innerHTML=`<div class="msg error" role="alert">The price book could not load: ${esc(pricesError)} <button type="button" class="btn secondary compact" data-est="reload-prices">Retry</button></div>`;return;}
-    if(!prices){pricesHost.innerHTML='<p class="muted">Loading the price book…</p>';return;}
+    if(loading||!prices){pricesHost.innerHTML='<p class="muted">Loading the price book…</p>';return;}
     const query=view.querySelector('[data-est-search]').value;
     const category=view.querySelector('[data-est-category]').value;
     const matches=root.PP911PriceBook.filter(prices,query,category);
@@ -490,14 +490,17 @@ function create(sb){
     </div>${tiers.length?`<div class="est-totals">${tiers.map(([level,row])=>row.total?`<div><span>${esc(level)} option</span><span>${money(row.total)}</span></div>`:'').join('')}</div>`:''}`;
   }
 
-  async function loadPrices(){
-    if(loading||prices)return;
+  async function loadPrices(force=false){
+    if(loading||(!force&&prices))return;
     loading=true;pricesError='';renderPrices();
     try{
       prices=await root.PP911PriceBook.loadAll(sb);
       const categories=[...new Set(prices.map(p=>p.category).filter(Boolean))].sort();
-      view.querySelector('[data-est-category]').insertAdjacentHTML('beforeend',categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(''));
-    }catch(e){pricesError=e.message||'Connection failed';}
+      const select=view.querySelector('[data-est-category]');
+      const chosen=select.value;
+      select.innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      select.value=categories.includes(chosen)?chosen:'';
+    }catch(e){prices=null;pricesError=e.message||'Connection failed';}
     finally{loading=false;renderPrices();}
   }
 
@@ -702,11 +705,11 @@ function create(sb){
       else if(action==='approve')await approveEstimate();
       else if(action==='convert')await convertEstimate();
       else if(action==='open-saved')await openSaved(button.dataset.id);
-      else if(action==='reload-prices'){prices=null;await loadPrices();}
+      else if(action==='reload-prices'){await loadPrices(true);}
       else if(action==='remove'){est.lines=est.lines.filter(l=>String(l.id)!==button.dataset.id);renderLines();}
       else if(action==='add-price'){
         const item=(prices||[]).find(p=>String(p.id)===button.dataset.sku);
-        if(!item)throw new Error('That service is no longer in the loaded price book. Refresh and try again.');
+        if(loading||pricesError||!item)throw new Error('That service is no longer in the loaded price book. Refresh and try again.');
             addLine({code:item.sku||'',name:item.service_name,std:item.standard_price,mem:item.member_price,
           stdOt:item.standard_ot_price,memOt:item.member_ot_price,taxable:item.taxable!==false,
           option_level:normalizeOption(item.option_level),priceBookId:item.id});
