@@ -1,4 +1,4 @@
-// Darla lead capture, version 2.
+// Darla lead capture, version 3.
 // Accepts the current Vapi apiRequest body and nested Vapi server/tool envelopes.
 // Writes receptionist_intake + call_sessions, then process_receptionist_intake.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
@@ -39,7 +39,7 @@ function unwrapPayload(raw:unknown){
  const nestedArgs=asObject(root.arguments);
  const flat=Object.keys(toolArgs).length?toolArgs:Object.keys(nestedArgs).length?nestedArgs:root;
  const callId=clean(flat.call_id||root.call_id||message.callId||call.id,80);
- const customerNumber=clean(flat.customer_number||customer.number||root.customer_number,40);
+ const customerNumber=phoneText(flat.customer_number)||phoneText(customer.number)||phoneText(root.customer_number);
  return {
   name:flat.name??root.name,
   phone:phoneText(flat.phone)||phoneText(root.phone),
@@ -57,7 +57,7 @@ function unwrapPayload(raw:unknown){
 }
 
 Deno.serve(async(req:Request)=>{
- if(req.method==="GET")return reply({ok:true,service:"darla-lead-capture",version:2});
+ if(req.method==="GET")return reply({ok:true,service:"darla-lead-capture",version:3});
  if(req.method!=="POST")return reply({ok:false,error:"Method not allowed"},405);
  const token=(req.headers.get("authorization")||"").replace(/^Bearer\s+/i,"").trim();
  if(!token)return reply({ok:false,error:"Unauthorized"},401);
@@ -71,7 +71,10 @@ Deno.serve(async(req:Request)=>{
  let parsed;try{parsed=JSON.parse(raw)}catch{return reply({ok:false,error:"Invalid JSON"},400)}
  const b=unwrapPayload(parsed);
  const providedPhone=phoneText(b.phone);
- const digits=providedPhone?usDigits(providedPhone):usDigits(b.customer_number);
+ // Only clearly missing placeholders may fall back to caller ID. A nonempty
+ // invalid callback (e.g. one with an extension) still requires correction.
+ const missingCallback=!providedPhone||/^(unknown|not provided|not available|unavailable|n\/?a|none|null|no number)$/i.test(providedPhone);
+ const digits=missingCallback?usDigits(b.customer_number):usDigits(providedPhone);
  if(!digits)return reply({ok:false,error:"A valid US callback number is required"},400);
  const phone="+1"+digits, message=clean(b.message,3000),service=clean(b.service,100),name=clean(b.name,120)||"Unknown Caller";
  if(!message)return reply({ok:false,error:"Issue summary is required"},400);
@@ -88,8 +91,16 @@ Deno.serve(async(req:Request)=>{
  const {data:existingSession,error:sessionLookupError}=await sb.from("call_sessions").select("id,ai_summary,caller_name,caller_phone,emergency,status,raw_payload").eq("external_call_id",externalCallId).maybeSingle();
  if(sessionLookupError)throw sessionLookupError;
  const priorSummary=clean(existingSession?.ai_summary,3000);
+ const existingPayload=asObject(existingSession?.raw_payload);
+ // Hash each exact issue independently. Delimiters inside a customer's words
+ // no longer cause retries to append the issue again.
+ const priorHashes=Array.isArray(existingPayload.darla_issue_hashes)
+  ?existingPayload.darla_issue_hashes.filter((v):v is string=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v)).slice(-50):[];
+ const issueHash=await hash(issue);
  const priorParts=priorSummary?priorSummary.split(" | "):[];
- const mergedSummary=!priorSummary?issue:priorParts.includes(issue)?priorSummary:clean(priorSummary+" | "+issue,3000);
+ const alreadyCaptured=priorHashes.includes(issueHash)||priorSummary===issue||priorParts.includes(issue);
+ const mergedSummary=!priorSummary?issue:alreadyCaptured?priorSummary:clean(priorSummary+" | "+issue,3000);
+ const issueHashes=[...new Set([...priorHashes,issueHash])].slice(-50);
  const mergedName=name!=="Unknown Caller"?name:(clean(existingSession?.caller_name,120)||name);
  const {data:session,error:se}=await sb.from("call_sessions").upsert({
   organization_id:org.id,
@@ -106,7 +117,8 @@ Deno.serve(async(req:Request)=>{
    source:"darla-lead-capture",
    form_id:clean(b.form_id,80)||"darla_vapi_receptionist",
    source_page:clean(b.source_page,120)||"vapi://darla-inbound",
-   call_id:callId||null
+   call_id:callId||null,
+   darla_issue_hashes:issueHashes
   }
  },{onConflict:"external_call_id"}).select("id").single();if(se)throw se;
  if(!intake){
