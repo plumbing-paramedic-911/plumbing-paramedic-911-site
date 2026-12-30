@@ -143,7 +143,7 @@ test("different issue, address, and caller do not reuse the original intake", as
 
 test("health check reports the current Darla intake version", async () => {
   const source = fs.readFileSync(path.join(__dirname, "../supabase/functions/darla-lead-capture/index.ts"), "utf8");
-  assert.match(source, /version:2/);
+  assert.match(source, /version:3/);
   assert.match(source, /unwrapPayload/);
   assert.match(source, /process_receptionist_intake/);
   assert.match(source, /call_sessions/);
@@ -282,4 +282,23 @@ test("different Vapi call ids do not reuse another call's intake", async () => {
   assert.equal(h.sessions.size, 2);
   assert.equal(h.intakes[0].call_session_id, first.body.call_session_id);
   assert.equal(h.intakes[1].call_session_id, second.body.call_session_id);
+});
+
+
+test("known missing callback placeholders fall back to the Vapi caller number", async () => {
+  const h=harness();
+  const result=await h.send({...payload,phone:"not provided",customer_number:8645550198,call_id:"call_placeholder"});
+  assert.equal(result.status,200);
+  assert.equal(h.intakes[0].phone,"+18645550198");
+});
+test("an issue containing the summary delimiter remains deduplicated on retry",async()=>{
+  const h=harness();
+  const call_id="call_delimiter";
+  await h.send({...payload,call_id});
+  const issue="Kitchen leak | upstairs drain blocked";
+  await h.send({...payload,call_id,message:issue});
+  await h.send({...payload,call_id,message:issue});
+  const session=h.sessions.get("vapi:"+call_id);
+  assert.equal(session.ai_summary.split(issue).length-1,1);
+  assert.equal(session.raw_payload.darla_issue_hashes.length,2);
 });
