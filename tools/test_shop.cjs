@@ -73,3 +73,21 @@ test('shop page is generated from the catalog and keeps the affiliate disclosure
   assert.match(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'), /https:\/\/plumbingparamedic911\.com\/shop\//);
   assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'), /href="\/shop\/"/);
 });
+
+test('guide catalog AI reference, prelaunch pricing and public pages agree',()=>{
+  const references=['llms-full.txt','tools/ai_reference.py'].map(f=>fs.readFileSync(path.join(root,f),'utf8'));
+  for(const reference of references){
+    assert.match(reference,/Homeowner’s Essential Plumbing Guide \(27 pages, Eric Callaway\) — \$9/);
+    assert.match(reference,/Owner's Manual \(planned\) — \$8/);
+    assert.match(reference,/SC Homes \(planned\) — \$7/);
+    assert.match(reference,/Drain Maintenance Playbook \(planned\) — \$5/);
+    assert.match(reference,/four-guide bundle \(planned\) — \$22/);
+    assert.match(reference,/none of the paid guides or bundle are available for checkout yet/);
+    assert.doesNotMatch(reference,/13 Callaway Dr/);
+  }
+  const mainGuide=fs.readFileSync(path.join(root,'guides/sc-homeowner-plumbing-survival-guide/index.html'),'utf8');
+  assert.match(mainGuide,/Digital PDF · 27 pages/);
+  const planned=fs.readFileSync(path.join(root,'guides/well-pump-owners-manual-upstate-sc/index.html'),'utf8');
+  assert.match(planned,/Planned digital guide/);
+  assert.doesNotMatch(planned,/Digital PDF · Planned guide/);
+});
